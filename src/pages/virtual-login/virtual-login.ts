@@ -35,7 +35,7 @@ export class VirtualLogin {
     try {
       await this.accountService.initVirtualSession(token);
       this.localStorageService.markDirty();
-      await this.syncService.fullSync(true);
+      await this.syncService.fullSync();
     } catch (e) {
       this.errorService.logError(e);
       return;
