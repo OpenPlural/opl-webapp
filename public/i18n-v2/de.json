@@ -194,6 +194,9 @@
       "create": "Fronteintrag erstellen",
       "delete": "Fronteintrag löschen"
     },
+    "prompts": {
+      "delete": "Willst du diesen Fronteintrag wirklich löschen?"
+    },
     "labels": {
       "graphical": "Grafisch",
       "textual": "Textuell",

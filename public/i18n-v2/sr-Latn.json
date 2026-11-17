@@ -194,6 +194,9 @@
       "create": "Kreiraj unos fronta",
       "delete": "Izbriši unos fronta"
     },
+    "prompts": {
+      "delete": "Da li zaista želite da izbrišete ovaj unos fronta?"
+    },
     "labels": {
       "empty": "Trenutno niko nije na frontu.",
       "comment": "Prilagođen status (npr. Co-fronting)",
