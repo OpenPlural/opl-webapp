@@ -11,43 +11,34 @@ export type TargetField = 'id' | 'remoteId';
 type LocalRemoteIdPair = { id: bigint; remoteId: bigint | null };
 
 export function translateFolder(localStorageService: LocalStorageService, additionalFolders: Folder[], folder: Folder, target: TargetField): Folder {
-  folder = Object.assign({}, folder);
-  translateFolders(localStorageService, additionalFolders, folder, ['parentId'], target);
+  translateFolders(localStorageService, additionalFolders, folder, ['parentId'], 'Folder', target);
   return folder;
 }
 
 export function translateMember(localStorageService: LocalStorageService, member: Member, target: TargetField): Member {
-  const folders = localStorageService.folders();
-  const source = getOpposite(target);
-  return {
-    ...member,
-    folders: member.folders.map((folderId) => resolve(folders, folderId, source)[target]!),
-  };
+  translateFolders(localStorageService, [], member, ['folders'], 'Member', target);
+  return member;
 }
 
 export function translateFrontEntry(localStorageService: LocalStorageService, frontEntry: FrontEntry, target: TargetField): FrontEntry {
-  frontEntry = Object.assign({}, frontEntry);
-  translateMembers(localStorageService, frontEntry, ['member'], target);
+  translateMembers(localStorageService, frontEntry, ['member'], 'FrontEntry', target);
   return frontEntry;
 }
 
 export function translatePhotoAlbum(localStorageService: LocalStorageService, album: PhotoAlbum, target: TargetField): PhotoAlbum {
-  album = Object.assign({}, album);
-  translateMembers(localStorageService, album, ['memberId'], target);
+  translateMembers(localStorageService, album, ['memberId'], 'PhotoAlbum', target);
   return album;
 }
 
 export function translateCustomFieldDataValue(localStorageService: LocalStorageService, customFieldDataValue: CustomFieldDataValue, target: TargetField): CustomFieldDataValue {
-  customFieldDataValue = Object.assign({}, customFieldDataValue);
-  translateCustomFields(localStorageService, customFieldDataValue, ['fieldId'], target);
-  translateMembers(localStorageService, customFieldDataValue, ['memberId'], target);
+  translateCustomFields(localStorageService, customFieldDataValue, ['fieldId'], 'CustomFieldDataValue', target);
+  translateMembers(localStorageService, customFieldDataValue, ['memberId'], 'CustomFieldDataValue', target);
   return customFieldDataValue;
 }
 
 export function translatePollAnswer(localStorageService: LocalStorageService, pollAnswer: PollAnswer, target: TargetField): PollAnswer {
-  pollAnswer = Object.assign({}, pollAnswer);
-  translatePolls(localStorageService, pollAnswer, ['pollId'], target);
-  translateMembers(localStorageService, pollAnswer, ['memberId'], target);
+  translatePolls(localStorageService, pollAnswer, ['pollId'], 'PollAnswer', target);
+  translateMembers(localStorageService, pollAnswer, ['memberId'], 'PollAnswer', target);
   return pollAnswer;
 }
 
@@ -57,43 +48,51 @@ export function translatePrivacyBucket(localStorageService: LocalStorageService,
   const source = getOpposite(target);
   return {
     ...privacyBucket,
-    folders: privacyBucket.folders.map((folderId) => resolve(folders, folderId, source)[target]!),
-    members: privacyBucket.members.map((memberId) => resolve(members, memberId, source)[target]!),
+    folders: privacyBucket.folders.map((folderId) => resolve(folders, folderId, 'PrivacyBucket', source)[target]!),
+    members: privacyBucket.members.map((memberId) => resolve(members, memberId, 'PrivacyBucket', source)[target]!),
   };
 }
 
-function translateFolders(localStorageService: LocalStorageService, additionalFolders: Folder[], obj: any, fieldNames: string[], target: TargetField) {
-  translateFields([...localStorageService.folders(), ...additionalFolders], obj, fieldNames, target);
+function translateFolders(localStorageService: LocalStorageService, additionalFolders: Folder[], obj: any, fieldNames: string[], objectName: string, target: TargetField) {
+  translateFields([...localStorageService.folders(), ...additionalFolders], obj, fieldNames, objectName, target);
 }
 
-function translateMembers(localStorageService: LocalStorageService, obj: any, fieldNames: string[], target: TargetField) {
-  translateFields(localStorageService.members(), obj, fieldNames, target);
+function translateMembers(localStorageService: LocalStorageService, obj: any, fieldNames: string[], objectName: string, target: TargetField) {
+  translateFields(localStorageService.members(), obj, fieldNames, objectName, target);
 }
 
-function translateCustomFields(localStorageService: LocalStorageService, obj: any, fieldNames: string[], target: TargetField) {
-  translateFields(localStorageService.customFields(), obj, fieldNames, target);
+function translateCustomFields(localStorageService: LocalStorageService, obj: any, fieldNames: string[], objectName: string, target: TargetField) {
+  translateFields(localStorageService.customFields(), obj, fieldNames, objectName, target);
 }
 
-function translatePolls(localStorageService: LocalStorageService, obj: any, fieldNames: string[], target: TargetField) {
-  translateFields(localStorageService.polls(), obj, fieldNames, target);
+function translatePolls(localStorageService: LocalStorageService, obj: any, fieldNames: string[], objectName: string, target: TargetField) {
+  translateFields(localStorageService.polls(), obj, fieldNames, objectName, target);
 }
 
-function translateFields(array: LocalRemoteIdPair[], obj: any, fieldNames: string[], target: TargetField) {
+function translateFields(array: LocalRemoteIdPair[], obj: any, fieldNames: string[], objectName: string, target: TargetField) {
   const source = getOpposite(target);
   for (const fieldName of fieldNames) {
     const id = obj[fieldName] as bigint | null;
     if (id) {
-      obj[fieldName] = resolve(array, id, source)[target];
+      const resolved = resolve(array, id, objectName + "." + fieldName, source)[target];
+      if (resolved) {
+        obj[fieldName] = resolved;
+      } else {
+        // usually this means the object doesn't have a remoteId yet
+        const err = new Error('Resource object with empty ID found when translating ' + objectName + "." + fieldName + '. Tried to find id ' + id + ' by field ' + source);
+        Object.defineProperty(err, 'ContinueSyncingAnyway', { value: true });
+        throw err;
+      }
     }
   }
 }
 
-function resolve<T extends LocalRemoteIdPair>(array: T[], id: bigint, fieldName: TargetField): T {
+function resolve<T extends LocalRemoteIdPair>(array: T[], id: bigint, objectName: string, fieldName: TargetField): T {
   const obj = array.find((item) => item[fieldName] === id);
   if (obj) {
     return obj;
   }
-  throw new Error('Resource object not found. Tried to find id ' + id + ' by field ' + fieldName + ' in array: ' + JSON.stringify(array));
+  throw new Error('Resource object not found when translating ' + objectName + '. Tried to find id ' + id + ' by field ' + fieldName);
 }
 
 function getOpposite(target: TargetField): TargetField {

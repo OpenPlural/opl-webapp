@@ -67,7 +67,7 @@ export class SyncService {
 
       const front = this.localStorageService.front();
       const syncResponse = await this.webService.syncFront({
-        front: this.getTranslatedItems(front, (frontEntry) =>
+        front: this.getTranslatedItems({ repeat: false }, front, (frontEntry) =>
           translateFrontEntry(this.localStorageService, frontEntry, 'remoteId'),
         ),
       });
@@ -104,12 +104,17 @@ export class SyncService {
     await this.fullSync();
   }
 
-  async fullSync(): Promise<void> {
+  async fullSync(recurse: number = 0): Promise<void> {
     const syncInProgress = this.syncInProgress();
     if (!this.localStorageService.ready() || !this.localStorageService.dirty() || syncInProgress) {
       if (syncInProgress) {
         this._syncQueued.set(true);
       }
+      return;
+    }
+
+    if (recurse > 10) {
+      console.error('[SyncService] Full sync failed after 10 recursive attempts. Giving up.');
       return;
     }
 
@@ -144,6 +149,9 @@ export class SyncService {
       const { known: knownPhotoAlbums, updated: updatedPhotoAlbums } = this.getKnownAndUpdated(photoAlbums, lastSyncTime, doServerUpdates);
 
       const deleted = doServerUpdates ? await this.localStorageService.getDeletions() : [];
+      const frontState = {
+        repeat: false,
+      };
 
       const syncResponse = await this.webService.sync({
         time: new Date(lastSyncTime).toISOString(),
@@ -157,13 +165,13 @@ export class SyncService {
           photoAlbums: knownPhotoAlbums,
         },
         updated: this.skipEmptyObject({
-          folders: this.getTranslatedItems(updatedFolders, (folder) => translateFolder(this.localStorageService, updatedFolders, folder, 'remoteId')),
-          members: this.getTranslatedItems(updatedMembers, (member) => translateMember(this.localStorageService, member, 'remoteId')),
-          fields: this.getTranslatedItems(updatedFields, (field) => field),
-          fieldValues: this.getTranslatedItems(updatedFieldValues, (value) => translateCustomFieldDataValue(this.localStorageService, value, 'remoteId')),
-          polls: this.getTranslatedItems(updatedPolls, (poll) => poll),
-          pollAnswers: this.getTranslatedItems(updatedPollAnswers, (answer) => translatePollAnswer(this.localStorageService, answer, 'remoteId')),
-          photoAlbums: this.getTranslatedItems(updatedPhotoAlbums, (album) => translatePhotoAlbum(this.localStorageService, album, 'remoteId')),
+          folders: this.getTranslatedItems(frontState, updatedFolders, (folder) => translateFolder(this.localStorageService, updatedFolders, folder, 'remoteId')),
+          members: this.getTranslatedItems(frontState, updatedMembers, (member) => translateMember(this.localStorageService, member, 'remoteId')),
+          fields: this.getTranslatedItems(frontState, updatedFields, (field) => field),
+          fieldValues: this.getTranslatedItems(frontState, updatedFieldValues, (value) => translateCustomFieldDataValue(this.localStorageService, value, 'remoteId')),
+          polls: this.getTranslatedItems(frontState, updatedPolls, (poll) => poll),
+          pollAnswers: this.getTranslatedItems(frontState, updatedPollAnswers, (answer) => translatePollAnswer(this.localStorageService, answer, 'remoteId')),
+          photoAlbums: this.getTranslatedItems(frontState, updatedPhotoAlbums, (album) => translatePhotoAlbum(this.localStorageService, album, 'remoteId')),
         }),
         deleted: this.skipEmptyObject({
           folders: deleted.filter((d) => d.resourceType === 'folder').map((d) => d.resourceId),
@@ -174,7 +182,7 @@ export class SyncService {
           pollAnswers: deleted.filter((d) => d.resourceType === 'poll-answer').map((d) => d.resourceId),
           photoAlbums: deleted.filter((d) => d.resourceType === 'photo-album').map((d) => d.resourceId),
         }),
-        front: this.getTranslatedItems(front, (frontEntry) =>
+        front: this.getTranslatedItems(frontState, front, (frontEntry) =>
           translateFrontEntry(this.localStorageService, frontEntry, 'remoteId'),
         ),
       });
@@ -259,14 +267,20 @@ export class SyncService {
       frontSyncRequired = await this.syncFront(front, syncResponse.assignFront, syncResponse.front);
 
       this.accountService.updateAccountFromSync(syncResponse.user, syncResponse.friendCode);
-      await this.localStorageService.finalizeSync(Date.parse(syncResponse.time));
+      if (frontState.repeat) {
+        this._syncQueued.set(true);
 
-      console.log('[SyncService] Sync complete');
+        console.log('[SyncService] Synced to the server, but another sync is required...');
+      } else {
+        await this.localStorageService.finalizeSync(Date.parse(syncResponse.time));
 
-      if (this.settingsService.settings().showSyncToast) {
-        const syncFinished = this.syncFinished();
-        if (syncFinished) {
-          this.toastService.sendToast(syncFinished, 'alert-success');
+        console.log('[SyncService] Sync complete');
+
+        if (this.settingsService.settings().showSyncToast) {
+          const syncFinished = this.syncFinished();
+          if (syncFinished) {
+            this.toastService.sendToast(syncFinished, 'alert-success');
+          }
         }
       }
     } catch (e) {
@@ -281,7 +295,7 @@ export class SyncService {
         if (this._syncQueued()) {
           this._syncQueued.set(false);
           this.localStorageService.markDirty();
-          this.fullSync();
+          this.fullSync(recurse + 1);
         } else if (frontSyncRequired) {
           this.frontSync();
         }
@@ -313,11 +327,23 @@ export class SyncService {
   }
 
   private getTranslatedItems<T extends Syncable>(
+    frontState: { repeat: boolean },
     items: T[],
     translateLocalItem: (item: T) => T,
   ): T[] {
     return items.map((i) => {
-      i = translateLocalItem(i);
+      try {
+        i = translateLocalItem({
+          ...i
+        });
+      } catch (e) {
+        if (e instanceof Error && 'ContinueSyncingAnyway' in e && e.ContinueSyncingAnyway === true) {
+          frontState.repeat = true;
+          return;
+        } else {
+          throw e;
+        }
+      }
       if (i.remoteId) {
         i.id = i.remoteId;
       } else {
@@ -326,7 +352,7 @@ export class SyncService {
       // @ts-ignore
       i.remoteId = undefined;
       return i;
-    });
+    }).filter((i) => i !== undefined);
   }
 
   private async doLocalUpdates<T extends Syncable>(
@@ -340,14 +366,6 @@ export class SyncService {
     updateLocal: (item: T) => Promise<void>,
     removeLocal: (id: bigint) => Promise<void>,
   ) {
-    if (remove) {
-      await Promise.all(
-        remove.map((id) => {
-          return removeLocal(id);
-        }),
-      );
-    }
-
     if (assign) {
       let nextIndex = 0;
       for (const item of localUpdated) {
@@ -384,6 +402,17 @@ export class SyncService {
         }),
       );
     }
+
+    if (remove) {
+      await Promise.all(
+        remove.map(async (remoteId) => {
+          const localId = localKnown.find((l) => l.remoteId === remoteId);
+          if (localId) {
+            await removeLocal(localId.id);
+          }
+        }),
+      );
+    }
   }
 
   private async syncFront(
@@ -407,7 +436,9 @@ export class SyncService {
     let frontSyncRequired = false;
     for (let remoteEntry of remoteFront) {
       const localEntry = localFront.find((f) => f.remoteId === remoteEntry.id);
-      remoteEntry = translateFrontEntry(this.localStorageService, remoteEntry, 'id');
+      remoteEntry = translateFrontEntry(this.localStorageService, {
+        ...remoteEntry
+      }, 'id');
       if (localEntry) {
         if (localEntry.endedAt && !remoteEntry.endedAt) {
           frontSyncRequired = true;
