@@ -84,8 +84,6 @@ export class HistoricFrontEntry {
   protected async updateFronter(selection: MemberId[]) {
     this.changingFronter.set(false);
 
-    console.log(selection);
-
     const frontEntry = this.frontEntry();
     await this.webService.updateFrontEntry({
       ...frontEntry,
