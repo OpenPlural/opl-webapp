@@ -1,0 +1,518 @@
+{
+  "app": {
+    "name": "Open Plural",
+    "loading": "Open Plural se učitava, molim Vas da čekajte…",
+    "language": "Izaberite svoj jezik",
+    "update": "Ažuriraj na {version}",
+    "version": "Verzija {version}"
+  },
+  "sync": {
+    "failed": "Sinkronizacija nije uspjela",
+    "finished": "Uspešno sinkronizirano",
+    "trigger": "Sinkroniraj"
+  },
+  "error": {
+    "misrouted": "Resurs s ovim ID-om nije pronađen."
+  },
+  "format": {
+    "time": {
+      "am": "AM",
+      "pm": "PM"
+    }
+  },
+  "actions": {
+    "goBack": "Nazad",
+    "close": "Zatvori",
+    "cancel": "Otkaži",
+    "delete": "Izbriši",
+    "undo": "Poništi",
+    "save": "Spremi",
+    "confirm": "Potvrdi",
+    "search": "Traži",
+    "unhide": "Kliknite da vidite",
+    "loadMore": "Učitaj više",
+    "copy": "Kopiraj u međuspremnik",
+    "selectAll": "Izaberi sve",
+    "changeAvatar": "Promijeni avatara",
+    "selectColor": "Izaberite svoju boju",
+    "privacy": {
+      "load": "Učitaj kante za privatnost",
+      "change": "Promeni kante za privatnost"
+    },
+    "reorder": {
+      "start": "Počni preurediti",
+      "stop": "Završi preurediti"
+    }
+  },
+  "confirm": {
+    "no": "Ne",
+    "yes": "Da",
+    "yesCounted": "Da ({count} / {total})"
+  },
+  "labels": {
+    "error": "Pogrješka",
+    "fileTooLarge": "Datoteka je prevelika (max. {maxSize} MiB)",
+    "createdAt": "Stvoreno u {date}",
+    "update": {
+      "available": "Ažuriranje je dostupno",
+      "prompt": "Ažurirajte aplikaciju za najnovije značajke i ispravke pogrješki."
+    },
+    "id": {
+      "local": "Lokalni ID: {id}",
+      "remote": "Udaljeni ID: {id}"
+    }
+  },
+  "fields": {
+    "name": "Ime",
+    "pronouns": "Zamjenice",
+    "description": "Opis",
+    "customFields": "Prilagođena polja",
+    "emoji": "Emoji",
+    "color": "Boja",
+    "avatarUrl": "URL avatara",
+    "photoUrl": "URL slike",
+    "info": "Info",
+    "sort": "Broj za sortiranje",
+    "language": "Jezik",
+    "creationDate": "Datum stvaranja (na Open Plural)",
+    "email": "Email",
+    "username": "Korisničko ime",
+    "password": {
+      "password": "Lozinka",
+      "old": "Stara lozinka",
+      "new": "Nova lozinka",
+      "confirm": "Ponovite lozinku"
+    }
+  },
+  "navigation": {
+    "dashboard": "Glavna stranica",
+    "members": "Članovi",
+    "profile": "Profil",
+    "gallery": "Galerija",
+    "messageBoard": "Ploča za poruke",
+    "notes": "Bilješke",
+    "fronters": "Fronteri",
+    "customFront": "Prilagođen front",
+    "frontHistory": "Povijest fronta",
+    "analytics": "Analitika",
+    "chat": "Razgovor",
+    "polls": "Ankete",
+    "friends": "Prijatelji",
+    "friendRequests": "Zahtjevi za prijateljstvo",
+    "friendSettings": "Podešavanja za prijatelja",
+    "account": "Račun",
+    "privacyBuckets": "Kante za privatnost",
+    "customFields": "Prilagođena polja",
+    "apiKeys": "API Ključevi",
+    "sessions": "Sesije",
+    "accountSettings": "Podešavanja za račun",
+    "options": "Opcije",
+    "dataImport": "Uvoz",
+    "dataExport": "Izvoz",
+    "dataImportExport": "Uvoz & Izvoz",
+    "pluralkit": "PluralKit",
+    "massDelete": "Masovno brisanje",
+    "social": "Društvene mreže",
+    "legal": "Pravno",
+    "setup": "Podešavanje"
+  },
+  "folders": {
+    "actions": {
+      "create": "Stvori mapu",
+      "edit": "Uredi mapu",
+      "delete": "Izbriši mapu",
+      "assignMembers": "Dodijeli članove",
+      "move": "Premjesti mapu",
+      "moveToRoot": "Premjesti u korijen",
+      "show": "Pokaži mape",
+      "hide": "Sakrij mape",
+      "viewDescription": "Prikaži opis",
+      "goToParent": "Idi u nadređenu mapu",
+      "goToRoot": "Idi u korijen"
+    },
+    "prompts": {
+      "changePrivacy": "Izaberite kante za ovu mapu",
+      "recursivePrivacy": "Želite li koristiti iste kante za privatnost za sve podmape?",
+      "delete": "Želite li zaista izbrisati mapu {folderName} i njezine podmape?"
+    },
+    "labels": {
+      "root": "Korijen",
+      "totalMembers": {
+        "header": "Broj članova",
+        "value": "{count, plural, one {# član} few {# člana} other {# članova}} i {archivedCount, plural, one {# arhiviran član} few {# arhivirana člana} other {# arhiviranih članova}}"
+      }
+    }
+  },
+  "members": {
+    "actions": {
+      "create": "Stvori člana",
+      "delete": "Izbriši člana",
+      "changeFolders": "Promijeni mape",
+      "editCustomFields": "Uredi prilagođena polja",
+      "gallery": {
+        "open": "Otvori galeriju",
+        "album": {
+          "create": "Stvori foto album",
+          "delete": "Izbriši foto album",
+          "edit": "Uredi foto album"
+        },
+        "photo": {
+          "add": "Dodaj sliku",
+          "delete": "Izbriši sliku",
+          "moveUp": "Pomjeri sliku nagore",
+          "moveDown": "Pomjeri sliku nadolje"
+        }
+      }
+    },
+    "prompts": {
+      "changePrivacy": "Izaberite kante za ovog člana",
+      "delete": "Želite li zaista izbrisati člana {memberName}?",
+      "gallery": {
+        "changePrivacy": "Izaberite kante za ovaj foto album",
+        "deleteAlbum": "Želite li zaista izbrisati foto album {albumName} i njegove slike?"
+      }
+    },
+    "labels": {
+      "folders": "Mape",
+      "searchOptions": "Opcije pretraživanja",
+      "archived": "Arhiviran",
+      "pkId": "PluralKit ID",
+      "options": {
+        "archived": {
+          "name": "Arhiviran",
+          "description": "Ne vidite arhivirane članove u normalnoj listi članova, osim kada ih tražite"
+        }
+      }
+    }
+  },
+  "front": {
+    "actions": {
+      "front": "Dodaj na front",
+      "unfront": "Ukloni sa fronta",
+      "changeTime": "Promijeni vrijeme fronta",
+      "changeMember": "Promijeni frontera",
+      "create": "Stvori unos fronta",
+      "delete": "Izbriši unos fronta"
+    },
+    "prompts": {
+      "delete": "Želite li zaista izbrisati ovaj unos fronta?"
+    },
+    "labels": {
+      "empty": "Trenutno nitko nije na frontu.",
+      "comment": "Prilagođen status (npr. Co-fronting)",
+      "current": "Aktuelni fronteri",
+      "time": "Vrijeme",
+      "startTime": "Vrijeme početka",
+      "endTime": "Vrijeme završetka",
+      "history": {
+        "graphical": "Grafičko",
+        "textual": "Tekstualno",
+        "ongoing": "Aktuelno",
+        "noMoreEntries": "Nema više unosa u povijesti"
+      }
+    }
+  },
+  "customFields": {
+    "actions": {
+      "create": "Stvori prilagođeno polje",
+      "delete": "Izbriši prilagođeno polje"
+    },
+    "prompts": {
+      "changePrivacy": "Izaberite kante za ovo polje",
+      "delete": "Želite li zaista izbrisati polje {fieldName} i njegove vrijednosti?"
+    },
+    "labels": {
+      "type": {
+        "type": "Vrsta",
+        "text": "Tekst",
+        "color": "Boja",
+        "date": "Datum",
+        "time": "Doba dana",
+        "datetime": "Datum & Doba dana",
+        "daymonth": "Dan & Mjesec",
+        "namedscale": "Imenovana skala"
+      }
+    }
+  },
+  "polls": {
+    "actions": {
+      "create": "Stvori anketu",
+      "edit": "Uredi anketu",
+      "delete": "Izbriši anketu",
+      "vote": "Glasaj",
+      "addCustomOption": "Dodaj prilagođenu opciju"
+    },
+    "prompts": {
+      "delete": "Želite li zaista izbrisati anketu {pollName}?"
+    },
+    "labels": {
+      "yes": "Da",
+      "no": "Ne",
+      "abstain": "Apstiniraj",
+      "veto": "Veto",
+      "comment": "Komentar",
+      "type": "Vrsta",
+      "openUntil": "Otvoreno do",
+      "expired": "Isteklo",
+      "totalVotes": "{count, plural, one {# glas} few {# glasa} other {# glasova}}",
+      "yesNo": "Da / Ne",
+      "custom": "Prilagođeno",
+      "customOptions": "Prilagođene opcije",
+      "allow": {
+        "abstain": "Dozvoli apstiniranje",
+        "veto": "Dozvoli veto"
+      }
+    }
+  },
+  "pluralkit": {
+    "actions": {
+      "link": "Poveži PluralKit",
+      "sync": {
+        "push": "Sinkroniziraj s PluralKit-om",
+        "pull": "Uvezi iz PluralKit-a"
+      }
+    },
+    "labels": {
+      "token": "PluralKit Token",
+      "displayName": "Prikazano ime za članove",
+      "displayNameEmpty": "Ostavite prazno ako ne želite postaviti prikazana imena"
+    }
+  },
+  "analytics": {
+    "labels": {
+      "frontCount": "Na frontu {count, plural, one {# put} other {# puta}}",
+      "frontTime": "{days, plural, one {# dan} other {# dana}} i {hours, plural, one {# sat} few {# sata} other {# sati}}"
+    }
+  },
+  "privacyBuckets": {
+    "actions": {
+      "create": "Stvori kantu za privatnost",
+      "delete": "Izbriši kantu za privatnost",
+      "assignMembers": "Dodijeli članove"
+    },
+    "prompts": {
+      "delete": "Želite li zaista izbrisati kantu {bucketName}?"
+    },
+    "labels": {
+      "assignedFriends": "Dodijeljeno {count, plural, one {# prijatelju} other {# prijateljima}}"
+    }
+  },
+  "friends": {
+    "actions": {
+      "changeCode": "Promijeni kod prijateljstva",
+      "unfriend": "Ukloni prijatelja",
+      "requests": {
+        "send": "Pošalji zahtjev za prijateljstvo",
+        "cancel": "Otkaži zahtjev za prijateljstvo",
+        "accept": "Prihvati zahtjev za prijateljstvo",
+        "decline": "Odbijaj zahtjev za prijateljstvo"
+      }
+    },
+    "prompts": {
+      "changePrivacy": "Izaberite koje kante ovi prijatelj može vidjeti",
+      "unfriend": "Želite li zaista ukloniti prijatelja {friendName}?"
+    },
+    "labels": {
+      "code": "Kod prijateljstva",
+      "notifyMe": "Dobivajte obavijesti čim se promijene fronteri",
+      "notifyReplacing": "Zamijeni starije obavijesti o frontu",
+      "fronters": "Fronteri",
+      "permissions": {
+        "select": {
+          "members": "Mogu vidjeti Vaše dijeljene članove",
+          "front": "Mogu vidjeti tko je na frontu",
+          "notify": "Mogu primiti obavijesti o promjenama na frontu"
+        },
+        "denied": {
+          "members": "Nemate dozvolu da vidite članove",
+          "front": "Nemate dozvolu da vidite front"
+        }
+      },
+      "requests": {
+        "incoming": "Dolazni",
+        "incomingCounted": "Dolazni ({count})",
+        "outgoing": "Odlazni",
+        "outgoingCounted": "Odlazni ({count})"
+      }
+    }
+  },
+  "apiKeys": {
+    "actions": {
+      "create": "Stvori API ključ",
+      "delete": "Izbriši API ključ"
+    },
+    "labels": {
+      "title": "API Ključevi",
+      "readOnly": "Samo smije čitati",
+      "writeDelete": "Smije pisati i izbrisati",
+      "onlyOnce": "Ključ možete vidjeti samo jednom"
+    }
+  },
+  "sessions": {
+    "actions": {
+      "invalidate": "Poništi sesiju"
+    },
+    "labels": {
+      "title": "Sesije",
+      "expired": "Sesija je istekla. Molim Vas da se ponovo prijavite.",
+      "lastUsage": "Zadnje korišteno u {date}"
+    }
+  },
+  "account": {
+    "actions": {
+      "delete": "Izbriši račun",
+      "changePassword": "Promjena lozinke"
+    },
+    "prompts": {
+      "delete": "Želite li zaista izbrisati račun {accountName} i sve njegove podatke?",
+      "error": {
+        "delete": "Račun nije izbrisan! Molim Vas da provjerite je li Vaša lozinka ispravna.",
+        "changePassword": "Lozinka nije promijenjena! Molim Vas da provjerite je li Vaša stara lozinka ispravna."
+      }
+    },
+    "labels": {
+      "options": {
+        "system": {
+          "name": "Ovaj račun je sustav",
+          "description": "Kada nije aktivirano, mape, članovi, ankete, itd. su kriveni u aplikaciji. Vaši podatci će se vratiti kada ovo ponovo aktivirate."
+        }
+      }
+    }
+  },
+  "options": {
+    "actions": {
+      "requestNotificationPermissions": "Zahtijevaj dozvole za obavijesti"
+    },
+    "titles": {
+      "general": "Opća podešavanja",
+      "member": "Podešavanja članova",
+      "group": "Podešavanja grupe",
+      "notification": "Podešavanja obavijesti",
+      "advanced": "Napredna podešavanja"
+    },
+    "labels": {
+      "defaultPage": "Zadana stranica",
+      "theme": "Tema",
+      "lightThemes": "Svijetle teme",
+      "darkThemes": "Tamne teme",
+      "dateFormat": "Format datuma",
+      "dateFormatExample": "Primjer datuma je 1. novembar 2024",
+      "timeFormat": "Format vremena",
+      "timeFormat12": "12 sata",
+      "timeFormat24": "24 sata",
+      "notificationsUnsupported": "Ovaj preglednik ne podržava obavijesti",
+      "loadAvatars": {
+        "name": "Učitaj avatare",
+        "description": "Kada je aktivirano, moći ćete vidjeti avatare mapa, članova i prijatelja"
+      },
+      "useNativeColorPicker": {
+        "name": "Koristi nativni odabirač boja",
+        "description": "Kada je aktivirano, aplikacija koristi odabirač boja Vašog sustava"
+      },
+      "showSyncToast": {
+        "name": "Prikaži tost-obavijest nakon uspješne sinkronizacije",
+        "description": "Kada je aktivirano, vidjet ćete tost-obavijest o uspješnim sinkronizacijama"
+      },
+      "useNavMenu": {
+        "name": "Koristi meni za navigaciju",
+        "description": "Kada je aktivirano, dugme u gornjoj traci otvara meni za navigaciju"
+      },
+      "customSortEditor": {
+        "name": "Prikaži urednik za sortiranje",
+        "description": "Kada je aktivirano, moći ćete promijeniti redoslijed mapa i članova promjenom njihovih brojeva za sortiranje"
+      },
+      "hideRootMembers": {
+        "name": "Sakrij članove iz korijena ako su dio mape",
+        "description": "Kada je aktivirano, članovi koji se nalaze u bilo kojoj mapi se ne pojavljuju u korijenu"
+      },
+      "currentFrontNotify": {
+        "name": "Prikaži stalnu obavijest o aktuelnim frontom",
+        "description": "Kada je aktivirano, vidjet ćete stalnu obavijest sa Vašim aktuelnim fronterima"
+      },
+      "showIds": {
+        "name": "Prikaži ID-ove",
+        "description": "Kada je aktivirano, vidjet ćete ID-ove mapa, članova, anketa, itd."
+      }
+    }
+  },
+  "setup": {
+    "actions": {
+      "continueWithoutEmail": "Nastavi bez email-a"
+    },
+    "labels": {
+      "email": {
+        "prompt": "Postavite email adresu da biste mogli resetirati lozinku ako je zaboravite.",
+        "identity": "Kada trebate podršku, koristimo Vašu email da bismo potvrdili da ste Vi vlasnik ovog računa.",
+        "optional": "Ako nastavite bez email-a, nećete moći povratiti pristup računu ako se ne možete prijaviti!"
+      }
+    }
+  },
+  "dataImport": {
+    "actions": {
+      "import": "Uvezi"
+    },
+    "labels": {
+      "simplyPlural": "Uvezi iz Simply Plural-a",
+      "openPlural": "Uvezi iz Open Plural-a",
+      "file": "Datoteka (.json)",
+      "flags": "Opcije",
+      "folders": "Uvezi mape",
+      "members": "Uvezi članove",
+      "customFront": "Uvezi prilagođen front",
+      "customFields": "Uvezi prilagođena polja",
+      "polls": "Uvezi ankete",
+      "privacyBuckets": "Uvezi kante za privatnost",
+      "userProfile": "Uvezi korisnički profil",
+      "truncate": "Skrati sve što je predugo"
+    }
+  },
+  "dataExport": {
+    "actions": {
+      "export": "Izvezi"
+    },
+    "labels": {
+      "openPlural": "Izvezi u Open Plural",
+      "text": "Izvoz podataka je namijenjen da imate kopiju svojih podataka. Možete ih ponovo uvesti u Open Plural ili koristiti u drugim aplikacijama.",
+      "cooldown": "Možete izvesti svoje podatke jednom svakih 6 sati."
+    }
+  },
+  "massDelete": {
+    "actions": {
+      "delete": "Izbriši izabrano"
+    },
+    "prompts": {
+      "delete": "Želite li zaista izbrisati {folderCount, plural, one {# mapu} few {# mape} other {# mapa}} i {memberCount, plural, one {# član} few {# člana} other {# članova}}?"
+    }
+  },
+  "social": {
+    "text": {
+      "discord": "Ovo je naša glavna zajednica. Ovdje možete postavljati pitanja, davati povratne informacije i razgovarati s drugim ljudima. Također objavljujemo zapisnik promjena ažuriranja, informacije o prekidima rada servera i druge važne informacije.",
+      "stoat": "Ovo je alternativa Discord-u. Većina kanala na ovom serveru je povezana s Discord serverom.",
+      "github": "Ovdje se nalazi kod za Open Plural. Ako ste programer, možete doprinijeti projektu ovdje."
+    }
+  },
+  "legal": {
+    "labels": {
+      "title": "Linkovi na pravne dokumente"
+    }
+  },
+  "auth": {
+    "actions": {
+      "login": "Prijava",
+      "logout": "Odjava",
+      "register": "Registriraj me",
+      "registerInstead": "Napravite novi račun",
+      "loginInstead": "Već imam račun",
+      "forgotPassword": "Zaboravljena lozinka",
+      "resetPassword": "Resetiraj lozinku"
+    },
+    "prompts": {
+      "logout": "Želite li se zaista odjavite? Ovo će obrisati sve lokalne podatke!"
+    },
+    "labels": {
+      "system": "Registriraj me kao sustav",
+      "resetToken": "Token za resetovanje lozinke",
+      "noResetToken": "Ako nemate token za resetovanje, pošaljite email na openplural@webbiii.cc s email adrese koju ste koristili za račun."
+    }
+  }
+}

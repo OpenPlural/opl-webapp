@@ -41,7 +41,7 @@
     },
     "reorder": {
       "start": "Počni preurediti",
-      "stop": "Zaustavi preurediti"
+      "stop": "Završi preurediti"
     }
   },
   "confirm": {
@@ -67,7 +67,7 @@
     "pronouns": "Zamenice",
     "description": "Opis",
     "customFields": "Prilagođena polja",
-    "emoji": "Emotikon",
+    "emoji": "Emoji",
     "color": "Boja",
     "avatarUrl": "URL avatara",
     "photoUrl": "URL slike",
@@ -180,7 +180,7 @@
       "options": {
         "archived": {
           "name": "Arhiviran",
-          "description": "Ne videte arhivirane članove u normalnoj listi članova, osim kada ih tražite"
+          "description": "Ne vidite arhivirane članove u normalnoj listi članova, osim kada ih tražite"
         }
       }
     }
@@ -403,7 +403,7 @@
       "notificationsUnsupported": "Ovaj pregledač ne podržava obavesti",
       "loadAvatars": {
         "name": "Učitaj avatare",
-        "description": "Kada je aktivirano, moći ćete da videte avatare fascikla, članova i prijatelja"
+        "description": "Kada je aktivirano, moći ćete da vidite avatare fascikla, članova i prijatelja"
       },
       "useNativeColorPicker": {
         "name": "Koristi nativni odabirač boja",
@@ -486,7 +486,7 @@
   },
   "social": {
     "text": {
-      "discord": "Ovo je naša glavna zajednica. Ovde možete postavljati pitanja, davati povratne informacije i ćaskati sa drugim ljudima. Takođe objavljujemo evidenciju promena ažuriranja, informacije o prekide rada servera i druge važne informacije.",
+      "discord": "Ovo je naša glavna zajednica. Ovde možete postavljati pitanja, davati povratne informacije i ćaskati sa drugim ljudima. Takođe objavljujemo zapisnik promena ažuriranja, informacije o prekidima rada servera i druge važne informacije.",
       "stoat": "Ovo je alternativa Diskordu. Većina kanala na ovom serveru je povezana sa Diskord serverom.",
       "github": "Ovde se nalazi kod za Open Plural. Ako ste programer, možete doprineti projektu ovde."
     }
