@@ -5,6 +5,7 @@ import { FrontEntry, FrontEntryId } from './Front';
 import { CustomField, CustomFieldDataId, CustomFieldDataValue, CustomFieldId } from './Field';
 import { Poll, PollAnswer, PollAnswerId, PollId } from './Poll';
 import { PhotoAlbum, PhotoAlbumId } from './Gallery';
+import { Chat, ChatId, ChatMessage, ChatMessageId } from './Chat';
 
 export interface SyncRequest {
   time: string;
@@ -33,6 +34,8 @@ export interface SyncIds {
   polls: PollId[];
   pollAnswers: PollAnswerId[];
   photoAlbums: PhotoAlbumId[];
+  chatChannels: ChatId[];
+  chatMessages: ChatMessageId[];
 }
 
 export interface SyncUpdates {
@@ -43,6 +46,8 @@ export interface SyncUpdates {
   polls: Poll[];
   pollAnswers: PollAnswer[];
   photoAlbums: PhotoAlbum[];
+  chatChannels: Chat[];
+  chatMessages: ChatMessage[];
 }
 
 export interface FrontSyncRequest {

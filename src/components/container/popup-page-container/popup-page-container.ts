@@ -1,9 +1,9 @@
-import { Component, effect, inject, input, output, signal } from '@angular/core';
+import { Component, effect, inject, input, output, signal, viewChild } from '@angular/core';
 import { PageContainer } from '../page-container/page-container';
-import {Location, NgClass} from '@angular/common';
+import { Location, NgClass } from '@angular/common';
 import { IconButton } from '../../icon-button/icon-button';
 import { VerticalCenter } from '../../vertical-center/vertical-center';
-import {ToggleIconButton} from '../../toggle-icon-button/toggle-icon-button';
+import { ToggleIconButton } from '../../toggle-icon-button/toggle-icon-button';
 import { RouteHistoryService } from '../../../services/RouteHistoryService';
 import { Router } from '@angular/router';
 
@@ -24,10 +24,11 @@ export class PopupPageContainer {
   readonly searchText = output<string | null>();
 
   protected readonly searching = signal(false);
+  private readonly container = viewChild.required(PageContainer);
 
   constructor() {
     effect(() => {
-      const searchQuery= this.searchQuery();
+      const searchQuery = this.searchQuery();
       if (searchQuery) {
         this.searching.set(true);
       }
@@ -47,7 +48,11 @@ export class PopupPageContainer {
     if (this.routeHistoryService.getPreviousUrl()) {
       this.location.back();
     } else {
-      this.router.navigate(['app'], {replaceUrl: true});
+      this.router.navigate(['app'], { replaceUrl: true });
     }
+  }
+
+  public scrollToBottom() {
+    this.container().scrollToBottom();
   }
 }

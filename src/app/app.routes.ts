@@ -34,6 +34,8 @@ import { Poll } from '../pages/app/poll/poll';
 import { Analytics } from '../pages/app/analytics/analytics';
 import { Pluralkit } from '../pages/app/pluralkit/pluralkit';
 import { VirtualLogin } from '../pages/virtual-login/virtual-login';
+import { Chats } from '../pages/app/chats/chats';
+import { Chat } from '../pages/app/chat/chat';
 
 export const appRoutes: Routes = [
   {
@@ -66,6 +68,13 @@ export const appRoutes: Routes = [
     path: 'analytics',
     component: Analytics,
     data: { name: 'navigation.analytics', systemNavigable: true }
+  }, {
+    path: 'chats',
+    component: Chats,
+    data: { name: 'navigation.chat', systemNavigable: true }
+  }, {
+    path: 'chat/:id',
+    component: Chat
   }, {
     path: 'polls',
     component: Polls,

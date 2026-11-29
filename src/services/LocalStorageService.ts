@@ -8,9 +8,10 @@ import { Deletion } from './model/Deletion';
 import { generateLocalId } from '../util/IdGenerator';
 import { Poll, PollAnswer, PollId } from './model/Poll';
 import { PhotoAlbum, PhotoAlbumId } from './model/Gallery';
+import { Chat, ChatId, ChatMessage } from './model/Chat';
 
 const WARN_NON_PERSISTENT = !isDevMode();
-const IDB_VERSION = 3;
+const IDB_VERSION = 4;
 const IDB_NAME = "OpenPlural";
 const IDB_FOLDERS = "folders";
 const IDB_MEMBERS = "members";
@@ -20,6 +21,8 @@ const IDB_CUSTOM_FIELD_VALUES = "customFieldValues";
 const IDB_POLLS = "polls";
 const IDB_POLL_ANSWERS = "pollAnswers";
 const IDB_PHOTO_ALBUMS = "photoAlbums";
+const IDB_CHATS = "chats";
+const IDB_CHAT_MESSAGES = "chatMessages";
 const IDB_METADATA = "metadata";
 const IDB_DELETIONS = "deletions";
 
@@ -41,6 +44,8 @@ export class LocalStorageService {
   private readonly _polls: WritableSignal<Poll[]> = signal([]);
   private readonly _pollAnswers: WritableSignal<PollAnswer[]> = signal([]);
   private readonly _photoAlbums: WritableSignal<PhotoAlbum[]> = signal([]);
+  private readonly _chats: WritableSignal<Chat[]> = signal([]);
+  private readonly _chatMessages: WritableSignal<ChatMessage[]> = signal([]);
 
   readonly folders = this._folders.asReadonly();
   readonly members = this._members.asReadonly();
@@ -51,6 +56,8 @@ export class LocalStorageService {
   readonly polls = this._polls.asReadonly();
   readonly pollAnswers = this._pollAnswers.asReadonly();
   readonly photoAlbums = this._photoAlbums.asReadonly();
+  readonly chats = this._chats.asReadonly();
+  readonly chatMessages = this._chatMessages.asReadonly();
 
   readonly ready = this._ready.asReadonly();
   readonly dirty = this._dirty.asReadonly();
@@ -68,6 +75,8 @@ export class LocalStorageService {
         this._polls.set([]);
         this._pollAnswers.set([]);
         this._photoAlbums.set([]);
+        this._chats.set([]);
+        this._chatMessages.set([]);
       });
     });
 
@@ -98,8 +107,13 @@ export class LocalStorageService {
         case 1: // Added polls and poll answers
           db.createObjectStore(IDB_POLLS, { keyPath: 'id' });
           db.createObjectStore(IDB_POLL_ANSWERS, { keyPath: 'id' });
+        // @ts-ignore
         case 2: // Added photo albums
           db.createObjectStore(IDB_PHOTO_ALBUMS, { keyPath: 'id' });
+        // @ts-ignore
+        case 3: // Added chats and chat messages
+          db.createObjectStore(IDB_CHATS, { keyPath: 'id' });
+          db.createObjectStore(IDB_CHAT_MESSAGES, { keyPath: 'id' });
       }
     };
     req.onsuccess = () => {
@@ -115,9 +129,11 @@ export class LocalStorageService {
         this.readAll<Poll>(IDB_POLLS).then((p) => p.map(this.deserializePoll)),
         this.readAll<PollAnswer>(IDB_POLL_ANSWERS).then((pa) => pa.map(this.deserializePollAnswer)),
         this.readAll<PhotoAlbum>(IDB_PHOTO_ALBUMS).then((pa) => pa.map(this.deserializePhotoAlbum)),
+        this.readAll<Chat>(IDB_CHATS).then((c) => c.map(this.deserializeChat)),
+        this.readAll<ChatMessage>(IDB_CHAT_MESSAGES).then((cm) => cm.map(this.deserializeChatMessage)),
         this.getMetadata<string>('lastSyncTime'),
       ])
-        .then(([folders, members, front, customFields, customFieldValues, polls, pollAnswers, photoAlbums, lastSyncTime]) => {
+        .then(([folders, members, front, customFields, customFieldValues, polls, pollAnswers, photoAlbums, chats, chatMessages, lastSyncTime]) => {
           this._folders.set(folders);
           this._members.set(members);
           this._front.set(front);
@@ -126,6 +142,8 @@ export class LocalStorageService {
           this._polls.set(polls);
           this._pollAnswers.set(pollAnswers);
           this._photoAlbums.set(photoAlbums);
+          this._chats.set(chats);
+          this._chatMessages.set(chatMessages);
           if (lastSyncTime) {
             this.lastSyncTime = parseInt(lastSyncTime);
           }
@@ -147,6 +165,8 @@ export class LocalStorageService {
     await this.clearAll(IDB_POLLS);
     await this.clearAll(IDB_POLL_ANSWERS);
     await this.clearAll(IDB_PHOTO_ALBUMS);
+    await this.clearAll(IDB_CHATS);
+    await this.clearAll(IDB_CHAT_MESSAGES);
     await this.clearAll(IDB_METADATA);
     await this.clearAll(IDB_DELETIONS);
   }
@@ -203,6 +223,18 @@ export class LocalStorageService {
     this.ngZone.run(() => this._photoAlbums.update((albums) => [...albums, album]));
   }
 
+  async addChat(chat: Chat): Promise<void> {
+    await this.writeValue(IDB_CHATS, this.serializeChat(chat));
+    this._dirty.set(true);
+    this.ngZone.run(() => this._chats.update((chats) => [...chats, chat]));
+  }
+
+  async addChatMessage(chatMessage: ChatMessage): Promise<void> {
+    await this.writeValue(IDB_CHAT_MESSAGES, this.serializeChatMessage(chatMessage));
+    this._dirty.set(true);
+    this.ngZone.run(() => this._chatMessages.update((chatMessages) => [...chatMessages, chatMessage]));
+  }
+
   async updateFolder(folder: Folder): Promise<void> {
     await this.writeValue(IDB_FOLDERS, this.serializeFolder(folder));
     this._dirty.set(true);
@@ -249,6 +281,18 @@ export class LocalStorageService {
     await this.writeValue(IDB_PHOTO_ALBUMS, this.serializePhotoAlbum(album));
     this._dirty.set(true);
     this.ngZone.run(() => this._photoAlbums.update((albums) => albums.map((a) => a.id === album.id ? album : a)));
+  }
+
+  async updateChat(chat: Chat): Promise<void> {
+    await this.writeValue(IDB_CHATS, this.serializeChat(chat));
+    this._dirty.set(true);
+    this.ngZone.run(() => this._chats.update((chats) => chats.map((c) => c.id === chat.id ? chat : c)));
+  }
+
+  async updateChatMessage(chatMessage: ChatMessage): Promise<void> {
+    await this.writeValue(IDB_CHAT_MESSAGES, this.serializeChatMessage(chatMessage));
+    this._dirty.set(true);
+    this.ngZone.run(() => this._chatMessages.update((chatMessages) => chatMessages.map((cm) => cm.id === chatMessage.id ? chatMessage : cm)));
   }
 
   async removeFolderRecursively(folderId: FolderId, remoteId: bigint | null): Promise<void> {
@@ -373,6 +417,32 @@ export class LocalStorageService {
     }
     this._dirty.set(true);
     this.ngZone.run(() => this._photoAlbums.update((albums) => albums.filter((album) => album.id !== photoAlbumId)));
+  }
+
+  async removeChat(chatId: ChatId, remoteId: ChatId | null): Promise<void> {
+    await this.deleteValue(IDB_CHATS, chatId.toString());
+    if (remoteId) {
+      await this.writeValue(IDB_DELETIONS, this.serializeDeletion({
+        id: generateLocalId(),
+        resourceId: remoteId,
+        resourceType: 'chat',
+      }));
+    }
+    this._dirty.set(true);
+    this.ngZone.run(() => this._chats.update((chats) => chats.filter((chat) => chat.id !== chatId)));
+  }
+
+  async removeChatMessage(chatMessageId: ChatId, remoteId: ChatId | null): Promise<void> {
+    await this.deleteValue(IDB_CHAT_MESSAGES, chatMessageId.toString());
+    if (remoteId) {
+      await this.writeValue(IDB_DELETIONS, this.serializeDeletion({
+        id: generateLocalId(),
+        resourceId: remoteId,
+        resourceType: 'chat-message',
+      }));
+    }
+    this._dirty.set(true);
+    this.ngZone.run(() => this._chatMessages.update((chatMessages) => chatMessages.filter((chatMessage) => chatMessage.id !== chatMessageId)));
   }
 
   async setMetadata(key: string, value: any): Promise<void> {
@@ -549,6 +619,42 @@ export class LocalStorageService {
       remoteId: album.remoteId ? BigInt(album.remoteId) : null,
       memberId: BigInt(album.memberId),
       sort: BigInt(album.sort),
+    };
+  }
+
+  private serializeChat(chat: Chat): any {
+    return {
+      ...chat,
+      id: chat.id.toString(),
+      remoteId: chat.remoteId?.toString() || null,
+    };
+  }
+
+  private deserializeChat(chat: any): Chat {
+    return {
+      ...chat,
+      id: BigInt(chat.id),
+      remoteId: chat.remoteId ? BigInt(chat.remoteId) : null,
+    };
+  }
+
+  private serializeChatMessage(chatMessage: ChatMessage): any {
+    return {
+      ...chatMessage,
+      id: chatMessage.id.toString(),
+      remoteId: chatMessage.remoteId?.toString() || null,
+      chatId: chatMessage.chatId.toString(),
+      memberId: chatMessage.memberId.toString(),
+    };
+  }
+
+  private deserializeChatMessage(chatMessage: any): ChatMessage {
+    return {
+      ...chatMessage,
+      id: BigInt(chatMessage.id),
+      remoteId: chatMessage.remoteId ? BigInt(chatMessage.remoteId) : null,
+      chatId: BigInt(chatMessage.chatId),
+      memberId: BigInt(chatMessage.memberId),
     };
   }
 

@@ -1,0 +1,22 @@
+@let msg = this.message();
+@let mem = this.member();
+
+<div class="chat" [class.chat-start]="msg.left" [class.chat-end]="!msg.left">
+  <div class="chat-image">
+    <app-profile-picture [avatarUrl]="mem.avatar" size="w-10"/>
+  </div>
+  <div class="chat-header">
+    <div class="flex space-x-1.5 items-end">
+      <span class="opacity-60">{{formatDate(msg.sentAt, false)}}</span>
+      <span class="text-sm">{{mem.name}}</span>
+    </div>
+  </div>
+  <div class="chat-bubble">
+    {{msg.content}}
+  </div>
+  @if (msg.editedAt) {
+    <div class="chat-footer">
+      <span class="opacity-60">{{'chat.labels.edited' | translate:{date: formatDate(msg.editedAt, true)} }}</span>
+    </div>
+  }
+</div>

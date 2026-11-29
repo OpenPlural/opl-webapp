@@ -1,0 +1,39 @@
+@let chat = this.chat();
+@if (chat) {
+  <app-popup-page-container [title]="chat.name" [footer]="true">
+    <main>
+      @if (canLoadOlderMessages()) {
+        @let loading = loadingOlderMessages();
+        <div class="m-2">
+          <button class="w-full btn" [disabled]="loading" (click)="loadOlderMessages()">
+            {{'actions.loadMore' | translate}}
+            @if (loading) {
+              <span class="loading loading-spinner"></span>
+            }
+          </button>
+        </div>
+      }
+      @for (msg of messages(); track msg.id) {
+        <app-chat-bubble [message]="msg" [member]="msg.member!!" [fullDate]="shouldRenderFullDate($index)" />
+      }
+    </main>
+    <footer>
+      <div class="m-3">
+        <form class="w-full flex space-x-3 items-center" (submit)="onChatMessage($event)">
+          <button type="button" class="btn btn-ghost btn-circle" (click)="changingMember.set(true)">
+            <app-profile-picture [avatarUrl]="selectedMember()?.avatar || null" size="w-10"/>
+          </button>
+          <input name="message" type="text" class="grow input" enterkeyhint="send">
+          <app-icon-button name="chat.actions.send" [buttonDisabled]="!selectedMemberId()" icon="fa-paper-plane" buttonClass="btn-accent" buttonSize="btn-md" buttonType="submit" />
+        </form>
+      </div>
+    </footer>
+  </app-popup-page-container>
+
+  @if (changingMember()) {
+    <app-member-selector dialogId="chatMemberPrompt" title="chat.actions.changeMember" [selectMultiple]="false" [frontingFirst]="true"
+                         (submitSelection)="selectMember($event)" (forceClose)="changingMember.set(false)" />
+  }
+} @else {
+  <app-misrouted />
+}

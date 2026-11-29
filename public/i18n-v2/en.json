@@ -278,6 +278,22 @@
       }
     }
   },
+  "chat": {
+    "actions": {
+      "create": "Create chat",
+      "delete": "Delete chat",
+      "rename": "Rename chat",
+      "send": "Send message",
+      "changeMember": "Change member"
+    },
+    "prompts": {
+      "deleteChat": "Do you really want to delete the chat {chatName}?",
+      "deleteMessage": "Do you really want to delete this message?"
+    },
+    "labels": {
+      "edited": "Edited at {date}"
+    }
+  },
   "pluralkit": {
     "actions": {
       "link": "Link PluralKit",
