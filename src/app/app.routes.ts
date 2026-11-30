@@ -145,9 +145,13 @@ export const appRoutes: Routes = [
     component: DataExport,
     data: { name: 'navigation.dataExport', format: 'openPlural' }
   }, {
-    path: 'pluralkit',
+    path: 'pluralkit/import',
     component: Pluralkit,
-    data: { name: 'navigation.pluralkit' }
+    data: { name: 'navigation.pluralkit', direction: 'Pull' }
+  }, {
+    path: 'pluralkit/export',
+    component: Pluralkit,
+    data: { name: 'navigation.pluralkit', direction: 'Push' }
   }, {
     path: 'mass-delete',
     component: MassDelete,

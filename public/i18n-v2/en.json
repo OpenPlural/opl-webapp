@@ -302,11 +302,12 @@
   },
   "pluralkit": {
     "actions": {
-      "link": "Link PluralKit",
-      "sync": {
-        "push": "Sync with PluralKit",
-        "pull": "Import from PluralKit"
-      }
+      "push": "Export to PluralKit",
+      "pull": "Import from PluralKit"
+    },
+    "prompts": {
+      "push": "Do you really want to push members to PluralKit? This will overwrite existing profiles on PluralKit.",
+      "pull": "Do you really want to pull members from PluralKit? This will overwrite existing profiles on Open Plural."
     },
     "labels": {
       "token": "PluralKit Token",

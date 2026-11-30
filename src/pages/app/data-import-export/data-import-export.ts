@@ -22,7 +22,11 @@ export class DataImportExport {
     this.router.navigate(['app', 'data-export', format]);
   }
 
-  protected goToPluralKitSettings() {
-    this.router.navigate(['app', 'pluralkit']);
+  protected pkImport() {
+    this.router.navigate(['app', 'pluralkit', 'import']);
+  }
+
+  protected pkExport() {
+    this.router.navigate(['app', 'pluralkit', 'export']);
   }
 }
