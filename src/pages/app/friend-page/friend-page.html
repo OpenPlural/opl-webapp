@@ -3,7 +3,7 @@
 <app-popup-page-container [footer]="user ? user.user.system : false" [title]="user ? user.user.name : ''" [searchable]="tab === 'members'" [searchQuery]="searchQuery()" (searchText)="searchQuery.set($event); updateSearch()">
   @if (tab === 'account') {
     <app-vertical-center class="header-buttons">
-      <app-icon-button name="navigation.friendSettings" icon="fa-cog" (click)="gotoFriendSettings()" />
+      <app-icon-button name="navigation.friendSettings" icon="fa-cog" (action)="gotoFriendSettings()" />
     </app-vertical-center>
   }
   <div class="search-options">
