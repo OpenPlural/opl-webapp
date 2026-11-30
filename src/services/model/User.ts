@@ -1,5 +1,5 @@
 import { Folder } from './Folder';
-import { Member } from './Member';
+import { Member, MemberId } from './Member';
 import { FrontEntry } from './Front';
 
 export type UserId = bigint;
@@ -19,4 +19,5 @@ export interface ExtendedUserInfo {
   folders: Folder[] | undefined;
   members: Member[] | undefined;
   front: FrontEntry[] | undefined;
+  galleries: MemberId[] | undefined;
 }

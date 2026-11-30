@@ -20,6 +20,7 @@ import {forgetRememberedPath, getRememberedFriendPath} from '../../../util/Remem
 import {compareCustomSort} from '../../../util/CustomSort';
 import { defaultSearchFlags, SearchFlags, SearchOptions } from '../../../components/search-options/search-options';
 import { forgetRememberedSearch, getRememberedFriendSearch, rememberFriendSearch } from '../../../util/RememberSearch';
+import { getRememberedFriendUserInfo, rememberFriendUserInfo } from '../../../util/RememberFriend';
 
 @Component({
   selector: 'app-friend-page',
@@ -75,23 +76,31 @@ export class FriendPage {
   );
 
   constructor() {
+    const userInfoLoaded = (user: ExtendedUserInfo) => {
+      const rememberedPath = getRememberedFriendPath(user.user.id);
+      const rememberedSearch = getRememberedFriendSearch(user.user.id);
+      if (rememberedPath !== null || rememberedSearch !== null) {
+        this.selectedTab.set('members');
+      }
+      if (rememberedSearch) {
+        this.searchQuery.set(rememberedSearch.query);
+        if (rememberedSearch.flags) {
+          this.searchFlags.set(rememberedSearch.flags);
+        }
+      }
+      this.user.set(user);
+      rememberFriendUserInfo(user);
+    };
+
     effect(() => {
       const id = this.id();
       if (id) {
-        this.webService.getUser(id).then((user) => {
-          const rememberedPath = getRememberedFriendPath(id);
-          const rememberedSearch = getRememberedFriendSearch(id);
-          if (rememberedPath !== null || rememberedSearch !== null) {
-            this.selectedTab.set('members');
-          }
-          if (rememberedSearch) {
-            this.searchQuery.set(rememberedSearch.query);
-            if (rememberedSearch.flags) {
-              this.searchFlags.set(rememberedSearch.flags);
-            }
-          }
-          this.user.set(user);
-        });
+        const rememberedUserInfo = getRememberedFriendUserInfo(id);
+        if (rememberedUserInfo) {
+          userInfoLoaded(rememberedUserInfo);
+        } else {
+          this.webService.getUser(id).then((user) => userInfoLoaded(user));
+        }
       } else {
         this.user.set(null);
       }
