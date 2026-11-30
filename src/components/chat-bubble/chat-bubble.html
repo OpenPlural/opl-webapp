@@ -11,12 +11,21 @@
       <span class="text-sm">{{mem.name}}</span>
     </div>
   </div>
-  <div class="chat-bubble">
+  <div class="chat-bubble" (click)="$event.stopPropagation(); clickMessageBody.emit()">
     {{msg.content}}
   </div>
-  @if (msg.editedAt) {
+  @if (selected()) {
+    <div class="chat-footer bg-base-100" [class.rounded-r-3xl]="msg.left" [class.rounded-bl-3xl]="msg.left" [class.rounded-l-3xl]="!msg.left" [class.rounded-br-3xl]="!msg.left">
+      <app-icon-button name="actions.copy" [icon]="copied() ? 'fa-check' : 'fa-clipboard'" size="fa-lg" (action)="copyMessage()" />
+      <app-icon-button name="chat.actions.message.edit" icon="fa-pencil" size="fa-lg" [buttonDisabled]="true" />
+      <app-icon-button name="chat.actions.message.delete" icon="fa-trash" size="fa-lg" buttonClass="btn-error" (action)="openDialog('chatMessageDeletePrompt-' + msg.id)" />
+    </div>
+  } @else if (msg.editedAt) {
     <div class="chat-footer">
       <span class="opacity-60">{{'chat.labels.edited' | translate:{date: formatDate(msg.editedAt, true)} }}</span>
     </div>
   }
 </div>
+<app-popup-confirm [dialogId]="'chatMessageDeletePrompt-' + msg.id" title="chat.actions.message.delete" (confirm)="deleteMessage()">
+  {{'chat.prompts.deleteMessage' | translate }}
+</app-popup-confirm>

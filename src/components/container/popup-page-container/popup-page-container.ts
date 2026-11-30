@@ -22,6 +22,7 @@ export class PopupPageContainer {
   readonly searchable = input<boolean>(false);
   readonly searchQuery = input<string | null>(null);
   readonly searchText = output<string | null>();
+  readonly clickBackground = output();
 
   protected readonly searching = signal(false);
   private readonly container = viewChild.required(PageContainer);

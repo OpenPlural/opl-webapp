@@ -7,7 +7,7 @@ import { map } from 'rxjs';
 import { Misrouted } from '../../../components/misrouted/misrouted';
 import { ChatBubble } from '../../../components/chat-bubble/chat-bubble';
 import { IconButton } from '../../../components/icon-button/icon-button';
-import { ChatMessage, makeChatMessage } from '../../../services/model/Chat';
+import { ChatMessage, ChatMessageId, makeChatMessage } from '../../../services/model/Chat';
 import { MemberId } from '../../../services/model/Member';
 import { ProfilePicture } from '../../../components/profile-picture/profile-picture';
 import { MemberSelector } from '../../../components/selector/member-selector/member-selector';
@@ -43,6 +43,7 @@ export class Chat implements AfterViewInit {
     ),
     { initialValue: null },
   );
+  protected readonly selectedMessage = signal<ChatMessageId>(0n);
   protected readonly loadingOlderMessages = signal(false);
   protected readonly canLoadOlderMessages = signal(false);
   protected readonly olderMessages = signal<ChatMessage[]>([]);
@@ -171,4 +172,6 @@ export class Chat implements AfterViewInit {
       this.loadingOlderMessages.set(false);
     }
   }
+
+  protected readonly BigInt = BigInt;
 }

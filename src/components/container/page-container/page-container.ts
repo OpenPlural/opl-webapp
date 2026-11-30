@@ -12,6 +12,7 @@ export class PageContainer {
   readonly fab = input<boolean>(false);
   readonly scrollable = input<boolean>(true);
   readonly fabAction = output();
+  readonly clickBackground = output();
 
   private readonly container = viewChild.required<ElementRef<HTMLDivElement>>('container');
 

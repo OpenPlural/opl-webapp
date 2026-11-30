@@ -1,7 +1,7 @@
 @let chat = this.chat();
 @if (chat) {
-  <app-popup-page-container [title]="chat.name" [footer]="true">
-    <main>
+  <app-popup-page-container [title]="chat.name" [footer]="true" (clickBackground)="this.selectedMessage.set(BigInt(0))">
+    <main class="min-h-full">
       @if (canLoadOlderMessages()) {
         @let loading = loadingOlderMessages();
         <div class="m-2">
@@ -13,8 +13,10 @@
           </button>
         </div>
       }
+      @let selectedMessage = this.selectedMessage();
       @for (msg of messages(); track msg.id) {
-        <app-chat-bubble [message]="msg" [member]="msg.member!!" [fullDate]="shouldRenderFullDate($index)" />
+        <app-chat-bubble [message]="msg" [member]="msg.member!!" [fullDate]="shouldRenderFullDate($index)" [selected]="selectedMessage === msg.id"
+                         (clickMessageBody)="this.selectedMessage.set(msg.id)"/>
       }
     </main>
     <footer>
@@ -24,7 +26,7 @@
             <app-profile-picture [avatarUrl]="selectedMember()?.avatar || null" size="w-10"/>
           </button>
           <input name="message" type="text" class="grow input" enterkeyhint="send">
-          <app-icon-button name="chat.actions.send" [buttonDisabled]="!selectedMemberId()" icon="fa-paper-plane" buttonClass="btn-accent" buttonSize="btn-md" buttonType="submit" />
+          <app-icon-button name="chat.actions.message.send" [buttonDisabled]="!selectedMemberId()" icon="fa-paper-plane" buttonClass="btn-accent" buttonSize="btn-md" buttonType="submit" />
         </form>
       </div>
     </footer>

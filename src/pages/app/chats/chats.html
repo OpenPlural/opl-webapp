@@ -17,7 +17,7 @@
             </app-vertical-center>
             @if (editing()) {
               <app-vertical-center>
-                <app-icon-button name="chat.actions.rename" icon="fa-pencil" size="fa-lg" (action)="editingChat.set(chat); openDialog('chatRenamePrompt')" />
+                <app-icon-button name="chat.actions.channel.rename" icon="fa-pencil" size="fa-lg" (action)="editingChat.set(chat); openDialog('chatRenamePrompt')" />
               </app-vertical-center>
               <app-vertical-center>
                 <app-icon-button name="actions.delete" icon="fa-trash" size="fa-lg" buttonClass="btn-error" (action)="editingChat.set(chat); openDialog('chatDeletePrompt')" />
@@ -31,8 +31,8 @@
   <i class="fa fa-plus"></i>
 </app-nav-page-container>
 
-<app-popup-input dialogId="chatNamePrompt" title="chat.actions.create" label="fields.name" (submitValue)="createChat($event)" />
-<app-popup-input dialogId="chatRenamePrompt" [initialValue]="editingChat()?.name || ''" title="chat.actions.rename" label="fields.name" (submitValue)="renameChat($event)" />
-<app-popup-confirm dialogId="chatDeletePrompt" title="chat.actions.delete" (confirm)="deleteChat()">
+<app-popup-input dialogId="chatNamePrompt" title="chat.actions.channel.create" label="fields.name" (submitValue)="createChat($event)" />
+<app-popup-input dialogId="chatRenamePrompt" [initialValue]="editingChat()?.name || ''" title="chat.channel.actions.rename" label="fields.name" (submitValue)="renameChat($event)" />
+<app-popup-confirm dialogId="chatDeletePrompt" title="chat.actions.channel.delete" (confirm)="deleteChat()">
   {{'chat.prompts.deleteChat' | translate:{ chatName: editingChat()?.name } }}
 </app-popup-confirm>

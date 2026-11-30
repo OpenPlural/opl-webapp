@@ -280,10 +280,16 @@
   },
   "chat": {
     "actions": {
-      "create": "Create chat",
-      "delete": "Delete chat",
-      "rename": "Rename chat",
-      "send": "Send message",
+      "channel": {
+        "create": "Create chat",
+        "delete": "Delete chat",
+        "rename": "Rename chat"
+      },
+      "message": {
+        "send": "Send message",
+        "edit": "Edit message",
+        "delete": "Delete message"
+      },
       "changeMember": "Change member"
     },
     "prompts": {
