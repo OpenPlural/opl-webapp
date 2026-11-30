@@ -7,13 +7,18 @@ import { Loading } from '../../../components/loading/loading';
 import { PkConfig } from '../../../services/model/PluralKit';
 import { SyncService } from '../../../services/SyncService';
 import { LocalStorageService } from '../../../services/LocalStorageService';
+import { ActivatedRoute } from '@angular/router';
+import { Subscription } from 'rxjs';
+import { PopupConfirm } from '../../../components/popup-confirm/popup-confirm';
+import { openDialog } from '../../../util/CommonFunctions';
 
 @Component({
   selector: 'app-pluralkit',
-  imports: [NavPageContainer, TranslatePipe, Loading],
+  imports: [NavPageContainer, TranslatePipe, Loading, PopupConfirm],
   templateUrl: './pluralkit.html',
 })
 export class Pluralkit implements OnInit {
+  private readonly route = inject(ActivatedRoute);
   private readonly localStorageService = inject(LocalStorageService);
   private readonly syncService = inject(SyncService);
   private readonly webService = inject(WebService);
@@ -22,10 +27,22 @@ export class Pluralkit implements OnInit {
   protected readonly loading = signal<boolean>(false);
   protected readonly loadingType = signal<'save' | 'sync' | null>(null);
 
+  private readonly subscription = signal<Subscription | null>(null);
+  protected readonly direction = signal<'Push' | 'Pull' | null>(null);
+
   ngOnInit() {
     this.webService.getPkConfig().then((config) => {
       this.config.set(config);
     });
+    this.subscription.set(
+      this.route.data.subscribe((data) => {
+        this.direction.set(data['direction']);
+      }),
+    );
+  }
+
+  ngOnDestroy() {
+    this.subscription()?.unsubscribe();
   }
 
   protected async updatePkConfig(event: SubmitEvent) {
@@ -51,15 +68,17 @@ export class Pluralkit implements OnInit {
     }
   }
 
-  protected async sync(direction: 'Push' | 'Pull') {
+  protected async sync() {
     try {
       this.loadingType.set('sync');
       this.loading.set(true);
-      await this.webService.syncPk(direction);
+      await this.webService.syncPk(this.direction()!);
       this.localStorageService.markDirty();
       await this.syncService.fullSync();
     } finally {
       this.loading.set(false);
     }
   }
+
+  protected readonly openDialog = openDialog;
 }
