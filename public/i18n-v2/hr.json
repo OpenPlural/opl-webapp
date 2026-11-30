@@ -507,7 +507,7 @@
       "resetPassword": "Resetiraj lozinku"
     },
     "prompts": {
-      "logout": "Želite li se zaista odjavite? Ovo će obrisati sve lokalne podatke!"
+      "logout": "Želite li se zaista odjaviti? Ovo će obrisati sve lokalne podatke!"
     },
     "labels": {
       "system": "Registriraj me kao sustav",
