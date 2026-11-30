@@ -14,6 +14,7 @@ import { toColor } from '../../../util/ColorConvert';
 import { PrivacyBucketList } from '../../../components/privacy-bucket-list/privacy-bucket-list';
 import {compareCustomSort} from '../../../util/CustomSort';
 import { Ids } from '../../../components/ids/ids';
+import { openDialog } from '../../../util/CommonFunctions';
 
 @Component({
   selector: 'app-friend-settings-page',
@@ -169,5 +170,5 @@ export class FriendSettingsPage {
   }
 
   protected readonly toColor = toColor;
-  protected readonly open = open;
+  protected readonly openDialog = openDialog;
 }
