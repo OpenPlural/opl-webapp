@@ -1,5 +1,5 @@
 @let username = this.username();
-<app-edit-page-container [title]="username || ''" (delete)="open('unfriendPrompt')" (save)="save()">
+<app-edit-page-container [title]="username || ''" (delete)="openDialog('unfriendPrompt')" (save)="save()">
   @let permissionLevel = this.permissionLevel();
   @let notifyMe = this.notifyMe();
   @let notifyWithTag = this.notifyWithTag();

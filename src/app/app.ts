@@ -17,6 +17,7 @@ import { VERSION } from '../environment';
 import { forgetRememberedSearch } from '../util/RememberSearch';
 import { IconButton } from '../components/icon-button/icon-button';
 import { VerticalCenter } from '../components/vertical-center/vertical-center';
+import { forgetRememberedFriendUserInfo } from '../util/RememberFriend';
 
 @Component({
   selector: 'app-root',
@@ -83,6 +84,9 @@ export class App implements OnInit {
         ) {
           forgetRememberedPath();
           forgetRememberedSearch();
+        }
+        if (!event.url.startsWith("/app/friend/")) {
+          forgetRememberedFriendUserInfo();
         }
       }
     });
