@@ -14,5 +14,6 @@ export class IconButton {
   readonly buttonSize = input<string>('btn-lg');
   readonly buttonClass = input<string>('');
   readonly buttonDisabled = input<boolean>(false);
+  readonly buttonType = input<'button' | 'submit' | 'reset'>('button');
   readonly action = output();
 }

@@ -6,6 +6,7 @@ import { CustomFieldDataValue } from '../services/model/Field';
 import { PrivacyBucket } from '../services/model/Privacy';
 import { PollAnswer } from '../services/model/Poll';
 import { PhotoAlbum } from '../services/model/Gallery';
+import { ChatMessage } from '../services/model/Chat';
 
 export type TargetField = 'id' | 'remoteId';
 type LocalRemoteIdPair = { id: bigint; remoteId: bigint | null };
@@ -28,6 +29,12 @@ export function translateFrontEntry(localStorageService: LocalStorageService, fr
 export function translatePhotoAlbum(localStorageService: LocalStorageService, album: PhotoAlbum, target: TargetField): PhotoAlbum {
   translateMembers(localStorageService, album, ['memberId'], 'PhotoAlbum', target);
   return album;
+}
+
+export function translateChatMessage(localStorageService: LocalStorageService, chatMessage: ChatMessage, target: TargetField): ChatMessage {
+  translateChats(localStorageService, chatMessage, ['chatId'], 'ChatMessage', target);
+  translateMembers(localStorageService, chatMessage, ['memberId'], 'ChatMessage', target);
+  return chatMessage;
 }
 
 export function translateCustomFieldDataValue(localStorageService: LocalStorageService, customFieldDataValue: CustomFieldDataValue, target: TargetField): CustomFieldDataValue {
@@ -67,6 +74,10 @@ function translateCustomFields(localStorageService: LocalStorageService, obj: an
 
 function translatePolls(localStorageService: LocalStorageService, obj: any, fieldNames: string[], objectName: string, target: TargetField) {
   translateFields(localStorageService.polls(), obj, fieldNames, objectName, target);
+}
+
+function translateChats(localStorageService: LocalStorageService, obj: any, fieldNames: string[], objectName: string, target: TargetField) {
+  translateFields(localStorageService.chats(), obj, fieldNames, objectName, target);
 }
 
 function translateFields(array: LocalRemoteIdPair[], obj: any, fieldNames: string[], objectName: string, target: TargetField) {

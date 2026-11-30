@@ -30,6 +30,7 @@ import { PhotoAlbum } from './model/Gallery';
 import { UploadResponse } from './model/Cdn';
 import { PkConfig } from './model/PluralKit';
 import { IS_STAGING } from '../environment';
+import { ChatId, ChatMessage, ChatMessageId } from './model/Chat';
 
 export const BASE_URL: string = isDevMode() ? 'https://localhost:4200' : (IS_STAGING ? 'https://opl-staging-api.webbiii.cc' : 'https://opl-api.webbiii.cc');
 
@@ -97,6 +98,10 @@ export class WebService {
     frontEntry = translateFrontEntry(this.localStorageService, frontEntry, 'remoteId');
     const id = useRemoteId ? frontEntry.remoteId : frontEntry.id;
     await firstValueFrom(this.http.patch(`${BASE_URL}/api/v1/front/${id}`, frontEntry));
+  }
+
+  async loadOlderChatMessages(chatId: ChatId, before: ChatMessageId, limit: number): Promise<ChatMessage[]> {
+    return firstValueFrom(this.http.get<ChatMessage[]>(`${BASE_URL}/api/v1/chat/${chatId}/messages?before=${before}&limit=${limit}`));
   }
 
   async createPrivacyBucket(privacyBucket: PrivacyBucket): Promise<PrivacyBucketId> {

@@ -4,12 +4,13 @@ import { LocalStorageService } from './LocalStorageService';
 import { AccountService } from './AccountService';
 import { generateLocalId } from '../util/IdGenerator';
 import {
+  translateChatMessage,
   translateCustomFieldDataValue,
   translateFolder,
   translateFrontEntry,
   translateMember,
   translatePhotoAlbum,
-  translatePollAnswer
+  translatePollAnswer,
 } from '../util/IdTranslator';
 import { TranslateService } from '@ngx-translate/core';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -138,6 +139,8 @@ export class SyncService {
       const polls = this.localStorageService.polls();
       const pollAnswers = this.localStorageService.pollAnswers();
       const photoAlbums = this.localStorageService.photoAlbums();
+      const chats = this.localStorageService.chats();
+      const chatMessages = this.localStorageService.chatMessages();
       const front = this.localStorageService.front();
 
       const { known: knownFolders, updated: updatedFolders } = this.getKnownAndUpdated(folders, lastSyncTime, doServerUpdates);
@@ -147,6 +150,8 @@ export class SyncService {
       const { known: knownPolls, updated: updatedPolls } = this.getKnownAndUpdated(polls, lastSyncTime, doServerUpdates);
       const { known: knownPollAnswers, updated: updatedPollAnswers } = this.getKnownAndUpdated(pollAnswers, lastSyncTime, doServerUpdates);
       const { known: knownPhotoAlbums, updated: updatedPhotoAlbums } = this.getKnownAndUpdated(photoAlbums, lastSyncTime, doServerUpdates);
+      const { known: knownChats, updated: updatedChats } = this.getKnownAndUpdated(chats, lastSyncTime, doServerUpdates);
+      const { known: knownChatMessages, updated: updatedChatMessages } = this.getKnownAndUpdated(chatMessages, lastSyncTime, doServerUpdates);
 
       const deleted = doServerUpdates ? await this.localStorageService.getDeletions() : [];
       const frontState = {
@@ -163,6 +168,8 @@ export class SyncService {
           polls: knownPolls,
           pollAnswers: knownPollAnswers,
           photoAlbums: knownPhotoAlbums,
+          chatChannels: knownChats,
+          chatMessages: knownChatMessages,
         },
         updated: this.skipEmptyObject({
           folders: this.getTranslatedItems(frontState, updatedFolders, (folder) => translateFolder(this.localStorageService, updatedFolders, folder, 'remoteId')),
@@ -172,6 +179,8 @@ export class SyncService {
           polls: this.getTranslatedItems(frontState, updatedPolls, (poll) => poll),
           pollAnswers: this.getTranslatedItems(frontState, updatedPollAnswers, (answer) => translatePollAnswer(this.localStorageService, answer, 'remoteId')),
           photoAlbums: this.getTranslatedItems(frontState, updatedPhotoAlbums, (album) => translatePhotoAlbum(this.localStorageService, album, 'remoteId')),
+          chatChannels: this.getTranslatedItems(frontState, updatedChats, (chat) => chat),
+          chatMessages: this.getTranslatedItems(frontState, updatedChatMessages, (chatMessage) => translateChatMessage(this.localStorageService, chatMessage, 'remoteId')),
         }),
         deleted: this.skipEmptyObject({
           folders: deleted.filter((d) => d.resourceType === 'folder').map((d) => d.resourceId),
@@ -181,6 +190,8 @@ export class SyncService {
           polls: deleted.filter((d) => d.resourceType === 'poll').map((d) => d.resourceId),
           pollAnswers: deleted.filter((d) => d.resourceType === 'poll-answer').map((d) => d.resourceId),
           photoAlbums: deleted.filter((d) => d.resourceType === 'photo-album').map((d) => d.resourceId),
+          chatChannels: deleted.filter((d) => d.resourceType === 'chat').map((d) => d.resourceId),
+          chatMessages: deleted.filter((d) => d.resourceType === 'chat-message').map((d) => d.resourceId),
         }),
         front: this.getTranslatedItems(frontState, front, (frontEntry) =>
           translateFrontEntry(this.localStorageService, frontEntry, 'remoteId'),
@@ -263,6 +274,28 @@ export class SyncService {
         async (photoAlbum) => await this.localStorageService.addPhotoAlbum(photoAlbum),
         async (photoAlbum) => await this.localStorageService.updatePhotoAlbum(photoAlbum),
         async (photoAlbumId) => await this.localStorageService.removePhotoAlbum(photoAlbumId, null),
+      );
+      await this.doLocalUpdates(
+        chats,
+        updatedChats,
+        syncResponse.delete?.chatChannels,
+        syncResponse.assign?.chatChannels,
+        syncResponse.update?.chatChannels,
+        (chat) => chat,
+        async (chat) => await this.localStorageService.addChat(chat),
+        async (chat) => await this.localStorageService.updateChat(chat),
+        async (chatId) => await this.localStorageService.removeChat(chatId, null),
+      );
+      await this.doLocalUpdates(
+        chatMessages,
+        updatedChatMessages,
+        syncResponse.delete?.chatMessages,
+        syncResponse.assign?.chatMessages,
+        syncResponse.update?.chatMessages,
+        (chatMessage) => translateChatMessage(this.localStorageService, chatMessage, 'id'),
+        async (chatMessage) => await this.localStorageService.addChatMessage(chatMessage),
+        async (chatMessage) => await this.localStorageService.updateChatMessage(chatMessage),
+        async (chatMessageId) => await this.localStorageService.removeChatMessage(chatMessageId, null),
       );
       frontSyncRequired = await this.syncFront(front, syncResponse.assignFront, syncResponse.front);
 
