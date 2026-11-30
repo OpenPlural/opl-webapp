@@ -50,6 +50,10 @@ const languages = [
     code: 'de',
     name: 'Deutsch'
   }, {
+    id: 'hr',
+    code: 'sh',
+    name: 'Hrvatski'
+  }, {
     id: 'sr-Latn',
     code: 'sh',
     name: 'Srpski (Latinica)'
