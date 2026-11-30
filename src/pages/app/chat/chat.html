@@ -25,7 +25,7 @@
           <button type="button" class="btn btn-ghost btn-circle" (click)="changingMember.set(true)">
             <app-profile-picture [avatarUrl]="selectedMember()?.avatar || null" size="w-10"/>
           </button>
-          <input name="message" type="text" class="grow input" enterkeyhint="send">
+          <input name="message" type="text" class="grow input" maxlength="1000" enterkeyhint="send">
           <app-icon-button name="chat.actions.message.send" [buttonDisabled]="!selectedMemberId()" icon="fa-paper-plane" buttonClass="btn-accent" buttonSize="btn-md" buttonType="submit" />
         </form>
       </div>

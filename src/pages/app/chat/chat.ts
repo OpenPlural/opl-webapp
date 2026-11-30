@@ -135,8 +135,10 @@ export class Chat implements AfterViewInit {
 
     const form = event.target as HTMLFormElement;
     const formData = new FormData(form);
-    const message = formData.get('message')?.toString().trim();
+    let message = formData.get('message')?.toString().trim();
     if (!message) return;
+    message = message.trim();
+    if (message.length === 0 || message.length > 1000) return;
 
     const memberId = this.selectedMemberId();
     if (!memberId) return;
