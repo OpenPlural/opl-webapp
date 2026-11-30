@@ -78,6 +78,7 @@ export class Chats {
     }
     const chat = makeChat(name);
     await this.localStorageService.addChat(chat);
+    this.syncService.fullSync();
     this.router.navigate(['app', 'chat', chat.id]);
   }
 
@@ -93,6 +94,11 @@ export class Chats {
       ...chat,
       name,
     });
+    try {
+      await this.syncService.fullSync();
+    } catch (e) {
+      this.errorService.logError(e);
+    }
   }
 
   protected async deleteChat() {
