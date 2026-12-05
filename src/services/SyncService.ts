@@ -9,6 +9,7 @@ import {
   translateFolder,
   translateFrontEntry,
   translateMember,
+  translateMemberNote,
   translatePhotoAlbum,
   translatePollAnswer,
 } from '../util/IdTranslator';
@@ -134,6 +135,7 @@ export class SyncService {
 
       const folders = this.localStorageService.folders();
       const members = this.localStorageService.members();
+      const memberNotes = this.localStorageService.memberNotes();
       const customFields = this.localStorageService.customFields();
       const customFieldValues = this.localStorageService.customFieldValues();
       const polls = this.localStorageService.polls();
@@ -145,6 +147,7 @@ export class SyncService {
 
       const { known: knownFolders, updated: updatedFolders } = this.getKnownAndUpdated(folders, lastSyncTime, doServerUpdates);
       const { known: knownMembers, updated: updatedMembers } = this.getKnownAndUpdated(members, lastSyncTime, doServerUpdates);
+      const { known: knownMemberNotes, updated: updatedMemberNotes } = this.getKnownAndUpdated(memberNotes, lastSyncTime, doServerUpdates);
       const { known: knownFields, updated: updatedFields } = this.getKnownAndUpdated(customFields, lastSyncTime, doServerUpdates);
       const { known: knownFieldValues, updated: updatedFieldValues } = this.getKnownAndUpdated(customFieldValues, lastSyncTime, doServerUpdates);
       const { known: knownPolls, updated: updatedPolls } = this.getKnownAndUpdated(polls, lastSyncTime, doServerUpdates);
@@ -163,6 +166,7 @@ export class SyncService {
         known: {
           folders: knownFolders,
           members: knownMembers,
+          memberNotes: knownMemberNotes,
           fields: knownFields,
           fieldValues: knownFieldValues,
           polls: knownPolls,
@@ -174,6 +178,7 @@ export class SyncService {
         updated: this.skipEmptyObject({
           folders: this.getTranslatedItems(frontState, updatedFolders, (folder) => translateFolder(this.localStorageService, updatedFolders, folder, 'remoteId')),
           members: this.getTranslatedItems(frontState, updatedMembers, (member) => translateMember(this.localStorageService, member, 'remoteId')),
+          memberNotes: this.getTranslatedItems(frontState, updatedMemberNotes, (note) => translateMemberNote(this.localStorageService, note, 'remoteId')),
           fields: this.getTranslatedItems(frontState, updatedFields, (field) => field),
           fieldValues: this.getTranslatedItems(frontState, updatedFieldValues, (value) => translateCustomFieldDataValue(this.localStorageService, value, 'remoteId')),
           polls: this.getTranslatedItems(frontState, updatedPolls, (poll) => poll),
@@ -185,6 +190,7 @@ export class SyncService {
         deleted: this.skipEmptyObject({
           folders: deleted.filter((d) => d.resourceType === 'folder').map((d) => d.resourceId),
           members: deleted.filter((d) => d.resourceType === 'member').map((d) => d.resourceId),
+          memberNotes: deleted.filter((d) => d.resourceType === 'member-note').map((d) => d.resourceId),
           fields: deleted.filter((d) => d.resourceType === 'field').map((d) => d.resourceId),
           fieldValues: deleted.filter((d) => d.resourceType === 'field-value').map((d) => d.resourceId),
           polls: deleted.filter((d) => d.resourceType === 'poll').map((d) => d.resourceId),
@@ -219,6 +225,17 @@ export class SyncService {
         async (member) => await this.localStorageService.addMember(member),
         async (member) => await this.localStorageService.updateMember(member),
         async (memberId) => await this.localStorageService.removeMember(memberId, null),
+      );
+      await this.doLocalUpdates(
+        memberNotes,
+        updatedMemberNotes,
+        syncResponse.delete?.memberNotes,
+        syncResponse.assign?.memberNotes,
+        syncResponse.update?.memberNotes,
+        (note) => translateMemberNote(this.localStorageService, note, 'id'),
+        async (note) => await this.localStorageService.addMemberNote(note),
+        async (note) => await this.localStorageService.updateMemberNote(note),
+        async (noteId) => await this.localStorageService.removeMemberNote(noteId, null),
       );
       await this.doLocalUpdates(
         customFields,
