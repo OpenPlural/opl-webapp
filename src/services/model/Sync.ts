@@ -1,6 +1,7 @@
 import { UserInfo } from './User';
 import { Folder, FolderId } from './Folder';
 import { Member, MemberId } from './Member';
+import { MemberNote, MemberNoteId } from './MemberNote';
 import { FrontEntry, FrontEntryId } from './Front';
 import { CustomField, CustomFieldDataId, CustomFieldDataValue, CustomFieldId } from './Field';
 import { Poll, PollAnswer, PollAnswerId, PollId } from './Poll';
@@ -29,6 +30,7 @@ export interface SyncResponse {
 export interface SyncIds {
   folders: FolderId[];
   members: MemberId[];
+  memberNotes: MemberNoteId[];
   fields: CustomFieldId[];
   fieldValues: CustomFieldDataId[];
   polls: PollId[];
@@ -41,6 +43,7 @@ export interface SyncIds {
 export interface SyncUpdates {
   folders: Folder[];
   members: Member[];
+  memberNotes: MemberNote[];
   fields: CustomField[];
   fieldValues: CustomFieldDataValue[];
   polls: Poll[];

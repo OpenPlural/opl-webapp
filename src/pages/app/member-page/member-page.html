@@ -10,7 +10,7 @@
       }
       <app-toggle-icon-button name="navigation.frontHistory" icon="fa-history" size="fa-lg" [toggled]="tab === 'frontHistory'" (toggle)="selectedTab.set('frontHistory')" />
       @if (!member.custom) {
-        <app-toggle-icon-button name="navigation.notes" icon="fa-sticky-note" size="fa-lg" [disabled]="true" [toggled]="tab === 'notes'" (toggle)="selectedTab.set('notes')" />
+        <app-toggle-icon-button name="navigation.notes" icon="fa-sticky-note" size="fa-lg" [toggled]="tab === 'notes'" (toggle)="selectedTab.set('notes')" />
       }
       <app-toggle-icon-button name="navigation.options" icon="fa-cog" size="fa-lg" [toggled]="tab === 'options'" (toggle)="selectedTab.set('options')" />
     </app-pager>
@@ -35,6 +35,9 @@
           }
           @case ('frontHistory') {
             <app-member-front-history-page [member]="member" />
+          }
+          @case ('notes') {
+            <app-member-notes-page [member]="member" />
           }
           @case ('options') {
             <app-member-options-page [member]="member" (updateArchived)="updatedArchived.set($event)"

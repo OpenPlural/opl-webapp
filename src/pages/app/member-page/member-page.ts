@@ -19,6 +19,7 @@ import { CustomFieldDataUpdate, MemberCustomFieldsPage } from '../member-custom-
 import { FolderId } from '../../../services/model/Folder';
 import { truncateCurrentDate } from '../../../util/DateTruncate';
 import { MemberFrontHistoryPage } from '../member-front-history-page/member-front-history-page';
+import { MemberNotesPage } from '../member-notes-page/member-notes-page';
 import { compareCustomSort, sortNestedFolders } from '../../../util/CustomSort';
 import { MemberGallery } from '../../../components/member-gallery/member-gallery';
 import { CdkScrollable } from '@angular/cdk/scrolling';
@@ -37,6 +38,7 @@ import { nullableField } from '../../../util/NullString';
     MemberOptionsPage,
     MemberCustomFieldsPage,
     MemberFrontHistoryPage,
+    MemberNotesPage,
     MemberGallery,
     CdkScrollable,
   ],

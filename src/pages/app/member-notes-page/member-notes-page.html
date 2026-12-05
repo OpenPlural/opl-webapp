@@ -1,0 +1,18 @@
+<div class="text-right -mt-5">
+  <app-toggle-icon-button name="actions.reorder.start" toggledName="actions.reorder.stop" icon="fa-sort" [toggled]="reorder()" (toggle)="toggleReorder()" />
+</div>
+<div class="flex flex-col gap-5" cdkDropList cdkDropListAutoScrollStep="20" [cdkDropListDisabled]="!reorder()" (cdkDropListDropped)="reorderNotes($event)">
+  @for (note of notes(); track note.id) {
+    @if (!reorder() || !$last) {
+      <div class="flex flex-row gap-2" cdkDrag>
+        @if ($even) {
+          <div class="w-10 min-h-full rounded-l-2xl bg-accent">&nbsp;</div>
+        }
+        <app-markdown-box class="grow" [textareaName]="'noteText-' + note.id" [useTextarea]="$last" [markdown]="note.text" [editable]="!reorder()" (markdownChange)="noteChanged(note.id, $event)" />
+        @if ($odd) {
+          <div class="w-10 min-h-full rounded-r-2xl bg-accent">&nbsp;</div>
+        }
+      </div>
+    }
+  }
+</div>
