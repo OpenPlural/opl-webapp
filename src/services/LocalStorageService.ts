@@ -371,7 +371,7 @@ export class LocalStorageService {
     this.ngZone.run(() => this._members.update((members) => members.filter((member) => member.id !== memberId)));
   }
 
-  async removeMemberNote(noteId: MemberNoteId, remoteId: MemberId | null): Promise<void> {
+  async removeMemberNote(noteId: MemberNoteId, remoteId: MemberNoteId | null): Promise<void> {
     await this.deleteValue(IDB_MEMBER_NOTES, noteId.toString());
     if (remoteId) {
       await this.writeValue(IDB_DELETIONS, this.serializeDeletion({
@@ -551,6 +551,7 @@ export class LocalStorageService {
       ...note,
       id: note.id.toString(),
       remoteId: note.remoteId?.toString() || null,
+      memberId: note.memberId.toString(),
       sort: note.sort.toString(),
     };
   }
@@ -560,6 +561,7 @@ export class LocalStorageService {
       ...note,
       id: BigInt(note.id),
       remoteId: note.remoteId ? BigInt(note.remoteId) : null,
+      memberId: BigInt(note.memberId),
       sort: note.sort ? BigInt(note.sort) : 0n,
     };
   }
