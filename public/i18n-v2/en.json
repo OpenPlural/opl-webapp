@@ -173,6 +173,11 @@
           "moveUp": "Move photo up",
           "moveDown": "Move photo down"
         }
+      },
+      "messageBoard": {
+        "selectAuthor": "Select the author of this message",
+        "formulateText": "Formulate the message",
+        "markRead": "Mark message as read"
       }
     },
     "prompts": {
@@ -193,6 +198,11 @@
           "name": "Archived",
           "description": "Marking a member as archived will hide them from the normal member list unless you use the search tool"
         }
+      },
+      "messageBoard": {
+        "message": "Message",
+        "empty": "There are no messages on this member's board.",
+        "unread": "Unread"
       }
     }
   },

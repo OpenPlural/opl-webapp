@@ -9,6 +9,7 @@ import {
   translateFolder,
   translateFrontEntry,
   translateMember,
+  translateMemberBoardMessage,
   translateMemberNote,
   translatePhotoAlbum,
   translatePollAnswer,
@@ -135,6 +136,7 @@ export class SyncService {
 
       const folders = this.localStorageService.folders();
       const members = this.localStorageService.members();
+      const memberBoardMessages = this.localStorageService.memberBoardMessages();
       const memberNotes = this.localStorageService.memberNotes();
       const customFields = this.localStorageService.customFields();
       const customFieldValues = this.localStorageService.customFieldValues();
@@ -147,6 +149,7 @@ export class SyncService {
 
       const { known: knownFolders, updated: updatedFolders } = this.getKnownAndUpdated(folders, lastSyncTime, doServerUpdates);
       const { known: knownMembers, updated: updatedMembers } = this.getKnownAndUpdated(members, lastSyncTime, doServerUpdates);
+      const { known: knownMemberBoardMessages, updated: updatedMemberBoardMessages } = this.getKnownAndUpdated(memberBoardMessages, lastSyncTime, doServerUpdates);
       const { known: knownMemberNotes, updated: updatedMemberNotes } = this.getKnownAndUpdated(memberNotes, lastSyncTime, doServerUpdates);
       const { known: knownFields, updated: updatedFields } = this.getKnownAndUpdated(customFields, lastSyncTime, doServerUpdates);
       const { known: knownFieldValues, updated: updatedFieldValues } = this.getKnownAndUpdated(customFieldValues, lastSyncTime, doServerUpdates);
@@ -166,6 +169,7 @@ export class SyncService {
         known: {
           folders: knownFolders,
           members: knownMembers,
+          memberBoardMessages: knownMemberBoardMessages,
           memberNotes: knownMemberNotes,
           fields: knownFields,
           fieldValues: knownFieldValues,
@@ -178,6 +182,7 @@ export class SyncService {
         updated: this.skipEmptyObject({
           folders: this.getTranslatedItems(frontState, updatedFolders, (folder) => translateFolder(this.localStorageService, updatedFolders, folder, 'remoteId')),
           members: this.getTranslatedItems(frontState, updatedMembers, (member) => translateMember(this.localStorageService, member, 'remoteId')),
+          memberBoardMessages: this.getTranslatedItems(frontState, updatedMemberBoardMessages, (message) => translateMemberBoardMessage(this.localStorageService, message, 'remoteId')),
           memberNotes: this.getTranslatedItems(frontState, updatedMemberNotes, (note) => translateMemberNote(this.localStorageService, note, 'remoteId')),
           fields: this.getTranslatedItems(frontState, updatedFields, (field) => field),
           fieldValues: this.getTranslatedItems(frontState, updatedFieldValues, (value) => translateCustomFieldDataValue(this.localStorageService, value, 'remoteId')),
@@ -190,6 +195,7 @@ export class SyncService {
         deleted: this.skipEmptyObject({
           folders: deleted.filter((d) => d.resourceType === 'folder').map((d) => d.resourceId),
           members: deleted.filter((d) => d.resourceType === 'member').map((d) => d.resourceId),
+          memberBoardMessages: deleted.filter((d) => d.resourceType === 'member-board-message').map((d) => d.resourceId),
           memberNotes: deleted.filter((d) => d.resourceType === 'member-note').map((d) => d.resourceId),
           fields: deleted.filter((d) => d.resourceType === 'field').map((d) => d.resourceId),
           fieldValues: deleted.filter((d) => d.resourceType === 'field-value').map((d) => d.resourceId),
@@ -225,6 +231,17 @@ export class SyncService {
         async (member) => await this.localStorageService.addMember(member),
         async (member) => await this.localStorageService.updateMember(member),
         async (memberId) => await this.localStorageService.removeMember(memberId, null),
+      );
+      await this.doLocalUpdates(
+        memberBoardMessages,
+        updatedMemberBoardMessages,
+        syncResponse.delete?.memberBoardMessages,
+        syncResponse.assign?.memberBoardMessages,
+        syncResponse.update?.memberBoardMessages,
+        (message) => translateMemberBoardMessage(this.localStorageService, message, 'id'),
+        async (message) => await this.localStorageService.addMemberBoardMessage(message),
+        async (message) => await this.localStorageService.updateMemberBoardMessage(message),
+        async (messageId) => await this.localStorageService.removeMemberBoardMessage(messageId, null),
       );
       await this.doLocalUpdates(
         memberNotes,

@@ -1,6 +1,7 @@
 import { computed, inject, Injectable, isDevMode, NgZone, signal, WritableSignal } from '@angular/core';
 import { Folder, FolderId } from './model/Folder';
 import { Member, MemberId } from './model/Member';
+import { MemberBoardMessage, MemberBoardMessageId } from './model/MemberBoard';
 import { MemberNote, MemberNoteId } from './model/MemberNote';
 import { FrontEntry, FrontEntryId } from './model/Front';
 import { CustomField, CustomFieldDataId, CustomFieldDataValue, CustomFieldId } from './model/Field';
@@ -12,10 +13,11 @@ import { PhotoAlbum, PhotoAlbumId } from './model/Gallery';
 import { Chat, ChatId, ChatMessage } from './model/Chat';
 
 const WARN_NON_PERSISTENT = !isDevMode();
-const IDB_VERSION = 5;
+const IDB_VERSION = 6;
 const IDB_NAME = "OpenPlural";
 const IDB_FOLDERS = "folders";
 const IDB_MEMBERS = "members";
+const IDB_MEMBER_BOARD_MESSAGES = "memberBoardMessages";
 const IDB_MEMBER_NOTES = "memberNotes";
 const IDB_FRONT = "front";
 const IDB_CUSTOM_FIELDS = "customFields";
@@ -40,6 +42,7 @@ export class LocalStorageService {
 
   private readonly _folders: WritableSignal<Folder[]> = signal([]);
   private readonly _members: WritableSignal<Member[]> = signal([]);
+  private readonly _memberBoardMessages: WritableSignal<MemberBoardMessage[]> = signal([]);
   private readonly _memberNotes: WritableSignal<MemberNote[]> = signal([]);
   private readonly _front: WritableSignal<FrontEntry[]> = signal([]); // This only contains entries that are not synced yet or are still ongoing
   private readonly _customFields: WritableSignal<CustomField[]> = signal([]);
@@ -52,6 +55,7 @@ export class LocalStorageService {
 
   readonly folders = this._folders.asReadonly();
   readonly members = this._members.asReadonly();
+  readonly memberBoardMessages = this._memberBoardMessages.asReadonly();
   readonly memberNotes = this._memberNotes.asReadonly();
   readonly front = this._front.asReadonly();
   readonly ongoingFront = computed(() => this.front().filter((entry) => !entry.endedAt));
@@ -73,6 +77,7 @@ export class LocalStorageService {
       this.ngZone.run(() => {
         this._folders.set([]);
         this._members.set([]);
+        this._memberBoardMessages.set([]);
         this._memberNotes.set([]);
         this._front.set([]);
         this._customFields.set([]);
@@ -122,6 +127,9 @@ export class LocalStorageService {
         // @ts-ignore
         case 4: // Added member notes
           db.createObjectStore(IDB_MEMBER_NOTES, { keyPath: 'id' });
+        // @ts-ignore
+        case 5: // Added member board messages
+          db.createObjectStore(IDB_MEMBER_BOARD_MESSAGES, { keyPath: 'id' });
       }
     };
     req.onsuccess = () => {
@@ -131,6 +139,7 @@ export class LocalStorageService {
       Promise.all([
         this.readAll<any>(IDB_FOLDERS).then((f) => f.map(this.deserializeFolder)),
         this.readAll<any>(IDB_MEMBERS).then((m) => m.map(this.deserializeMember)),
+        this.readAll<MemberBoardMessage>(IDB_MEMBER_BOARD_MESSAGES).then((n) => n.map(this.deserializeMemberBoardMessage)),
         this.readAll<MemberNote>(IDB_MEMBER_NOTES).then((n) => n.map(this.deserializeMemberNote)),
         this.readAll<FrontEntry>(IDB_FRONT).then((f) => f.map(this.deserializeFrontEntry)),
         this.readAll<CustomField>(IDB_CUSTOM_FIELDS).then((f) => f.map(this.deserializeCustomField)),
@@ -142,9 +151,10 @@ export class LocalStorageService {
         this.readAll<ChatMessage>(IDB_CHAT_MESSAGES).then((cm) => cm.map(this.deserializeChatMessage)),
         this.getMetadata<string>('lastSyncTime'),
       ])
-        .then(([folders, members, memberNotes, front, customFields, customFieldValues, polls, pollAnswers, photoAlbums, chats, chatMessages, lastSyncTime]) => {
+        .then(([folders, members, memberBoardMessages, memberNotes, front, customFields, customFieldValues, polls, pollAnswers, photoAlbums, chats, chatMessages, lastSyncTime]) => {
           this._folders.set(folders);
           this._members.set(members);
+          this._memberBoardMessages.set(memberBoardMessages);
           this._memberNotes.set(memberNotes);
           this._front.set(front);
           this._customFields.set(customFields);
@@ -169,6 +179,7 @@ export class LocalStorageService {
   async clear(): Promise<void> {
     await this.clearAll(IDB_FOLDERS);
     await this.clearAll(IDB_MEMBERS);
+    await this.clearAll(IDB_MEMBER_BOARD_MESSAGES);
     await this.clearAll(IDB_MEMBER_NOTES);
     await this.clearAll(IDB_FRONT);
     await this.clearAll(IDB_CUSTOM_FIELDS);
@@ -196,6 +207,12 @@ export class LocalStorageService {
     await this.writeValue(IDB_MEMBERS, this.serializeMember(member));
     this._dirty.set(true);
     this.ngZone.run(() => this._members.update((members) => [...members, member]));
+  }
+
+  async addMemberBoardMessage(message: MemberBoardMessage): Promise<void> {
+    await this.writeValue(IDB_MEMBER_BOARD_MESSAGES, this.serializeMemberBoardMessage(message));
+    this._dirty.set(true);
+    this.ngZone.run(() => this._memberBoardMessages.update((messages) => [...messages, message]));
   }
 
   async addMemberNote(note: MemberNote): Promise<void> {
@@ -262,6 +279,12 @@ export class LocalStorageService {
     await this.writeValue(IDB_MEMBERS, this.serializeMember(member));
     this._dirty.set(true);
     this.ngZone.run(() => this._members.update((members) => members.map((m) => m.id === member.id ? member : m)));
+  }
+
+  async updateMemberBoardMessage(message: MemberBoardMessage): Promise<void> {
+    await this.writeValue(IDB_MEMBER_BOARD_MESSAGES, this.serializeMemberBoardMessage(message));
+    this._dirty.set(true);
+    this.ngZone.run(() => this._memberBoardMessages.update((messages) => messages.map((m) => m.id === message.id ? message : m)));
   }
 
   async updateMemberNote(note: MemberNote): Promise<void> {
@@ -369,6 +392,19 @@ export class LocalStorageService {
     }
     this._dirty.set(true);
     this.ngZone.run(() => this._members.update((members) => members.filter((member) => member.id !== memberId)));
+  }
+
+  async removeMemberBoardMessage(messageId: MemberBoardMessageId, remoteId: MemberBoardMessageId | null): Promise<void> {
+    await this.deleteValue(IDB_MEMBER_BOARD_MESSAGES, messageId.toString());
+    if (remoteId) {
+      await this.writeValue(IDB_DELETIONS, this.serializeDeletion({
+        id: generateLocalId(),
+        resourceId: remoteId,
+        resourceType: 'member-board-message',
+      }));
+    }
+    this._dirty.set(true);
+    this.ngZone.run(() => this._memberBoardMessages.update((messages) => messages.filter((message) => message.id !== messageId)));
   }
 
   async removeMemberNote(noteId: MemberNoteId, remoteId: MemberNoteId | null): Promise<void> {
@@ -543,6 +579,26 @@ export class LocalStorageService {
       pkId: member.pkId || null,
       folders: member.folders.map((f: string) => BigInt(f)),
       sort: member.sort ? BigInt(member.sort) : 0n,
+    };
+  }
+
+  private serializeMemberBoardMessage(message: MemberBoardMessage): any {
+    return {
+      ...message,
+      id: message.id.toString(),
+      remoteId: message.remoteId?.toString() || null,
+      memberId: message.memberId.toString(),
+      authorId: message.authorId.toString(),
+    };
+  }
+
+  private deserializeMemberBoardMessage(message: any): MemberBoardMessage {
+    return {
+      ...message,
+      id: BigInt(message.id),
+      remoteId: message.remoteId ? BigInt(message.remoteId) : null,
+      memberId: BigInt(message.memberId),
+      authorId: BigInt(message.authorId),
     };
   }
 

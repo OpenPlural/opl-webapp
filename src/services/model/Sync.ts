@@ -1,6 +1,7 @@
 import { UserInfo } from './User';
 import { Folder, FolderId } from './Folder';
 import { Member, MemberId } from './Member';
+import { MemberBoardMessage, MemberBoardMessageId } from './MemberBoard';
 import { MemberNote, MemberNoteId } from './MemberNote';
 import { FrontEntry, FrontEntryId } from './Front';
 import { CustomField, CustomFieldDataId, CustomFieldDataValue, CustomFieldId } from './Field';
@@ -30,6 +31,7 @@ export interface SyncResponse {
 export interface SyncIds {
   folders: FolderId[];
   members: MemberId[];
+  memberBoardMessages: MemberBoardMessageId[];
   memberNotes: MemberNoteId[];
   fields: CustomFieldId[];
   fieldValues: CustomFieldDataId[];
@@ -43,6 +45,7 @@ export interface SyncIds {
 export interface SyncUpdates {
   folders: Folder[];
   members: Member[];
+  memberBoardMessages: MemberBoardMessage[];
   memberNotes: MemberNote[];
   fields: CustomField[];
   fieldValues: CustomFieldDataValue[];
