@@ -1,6 +1,7 @@
 import { Folder } from '../services/model/Folder';
 import { LocalStorageService } from '../services/LocalStorageService';
 import { Member } from '../services/model/Member';
+import { MemberBoardMessage } from '../services/model/MemberBoard';
 import { MemberNote } from '../services/model/MemberNote';
 import { FrontEntry } from '../services/model/Front';
 import { CustomFieldDataValue } from '../services/model/Field';
@@ -20,6 +21,11 @@ export function translateFolder(localStorageService: LocalStorageService, additi
 export function translateMember(localStorageService: LocalStorageService, member: Member, target: TargetField): Member {
   translateFolders(localStorageService, [], member, ['folders'], 'Member', target);
   return member;
+}
+
+export function translateMemberBoardMessage(localStorageService: LocalStorageService, message: MemberBoardMessage, target: TargetField): MemberBoardMessage {
+  translateMembers(localStorageService, message, ['memberId', 'authorId'], 'MemberBoardMessage', target);
+  return message;
 }
 
 export function translateMemberNote(localStorageService: LocalStorageService, note: MemberNote, target: TargetField): MemberNote {
