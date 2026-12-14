@@ -44,6 +44,10 @@ export class NativeService {
     this.ifNative((native) => native.notifyCurrentFront(title, fronters));
   }
 
+  notifyBoardMessages(title: string, message: string) {
+    this.ifNative((native) => native.notifyBoardMessages(title, message));
+  }
+
   getAppVersion(): string | undefined {
     return this.ifNative((native) => native.getAppVersion());
   }

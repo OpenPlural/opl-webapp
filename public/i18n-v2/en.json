@@ -200,6 +200,10 @@
         }
       },
       "messageBoard": {
+        "unreadMessages": {
+          "title": "Unread board messages",
+          "text": "{memberName} has {count, plural, one {# unread message} other {# unread messages}} on their board."
+        },
         "message": "Message",
         "empty": "There are no messages on this member's board.",
         "unread": "Unread"
