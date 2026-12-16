@@ -12,6 +12,31 @@ div.markdown ::ng-deep a {
   @apply text-accent font-bold;
 }
 
+div.markdown ::ng-deep h1 {
+  @apply text-3xl font-bold;
+}
+
+div.markdown ::ng-deep h2 {
+  @apply text-2xl font-bold;
+}
+
+div.markdown ::ng-deep h3 {
+  @apply text-xl font-bold;
+}
+
+div.markdown ::ng-deep h4 {
+  @apply text-lg font-bold;
+}
+
+div.markdown ::ng-deep h5 {
+  font-size: 1rem;
+  @apply font-bold;
+}
+
+div.markdown ::ng-deep h6 {
+  @apply font-bold;
+}
+
 div.markdown ::ng-deep em {
   @apply italic;
 }
