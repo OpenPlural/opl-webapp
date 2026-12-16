@@ -19,8 +19,12 @@ export function translateFolder(localStorageService: LocalStorageService, additi
 }
 
 export function translateMember(localStorageService: LocalStorageService, member: Member, target: TargetField): Member {
-  translateFolders(localStorageService, [], member, ['folders'], 'Member', target);
-  return member;
+  const folders = localStorageService.folders();
+  const source = getOpposite(target);
+  return {
+    ...member,
+    folders: member.folders.map((folderId) => resolve(folders, folderId, "Member.folders", source)[target]!),
+  };
 }
 
 export function translateMemberBoardMessage(localStorageService: LocalStorageService, message: MemberBoardMessage, target: TargetField): MemberBoardMessage {
