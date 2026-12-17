@@ -79,9 +79,9 @@ export class SyncService {
 
       const front = this.localStorageService.front();
       const syncResponse = await this.webService.syncFront({
-        front: this.getTranslatedItems({ repeat: false }, front, (frontEntry) =>
-          translateFrontEntry(this.localStorageService, frontEntry, 'remoteId'),
-        ),
+        front: this.getTranslatedItems({ repeat: false }, front,
+          (frontEntry) => translateFrontEntry(this.localStorageService, frontEntry, 'remoteId'),
+          (id, _) => this.localStorageService.removeFrontEntry(id)),
       });
       frontSyncRequired = await this.syncFront(front, syncResponse.assignFront, syncResponse.front);
 
@@ -189,17 +189,17 @@ export class SyncService {
           chatMessages: knownChatMessages,
         },
         updated: this.skipEmptyObject({
-          folders: this.getTranslatedItems(frontState, updatedFolders, (folder) => translateFolder(this.localStorageService, updatedFolders, folder, 'remoteId')),
-          members: this.getTranslatedItems(frontState, updatedMembers, (member) => translateMember(this.localStorageService, member, 'remoteId')),
-          memberBoardMessages: this.getTranslatedItems(frontState, updatedMemberBoardMessages, (message) => translateMemberBoardMessage(this.localStorageService, message, 'remoteId')),
-          memberNotes: this.getTranslatedItems(frontState, updatedMemberNotes, (note) => translateMemberNote(this.localStorageService, note, 'remoteId')),
-          fields: this.getTranslatedItems(frontState, updatedFields, (field) => field),
-          fieldValues: this.getTranslatedItems(frontState, updatedFieldValues, (value) => translateCustomFieldDataValue(this.localStorageService, value, 'remoteId')),
-          polls: this.getTranslatedItems(frontState, updatedPolls, (poll) => poll),
-          pollAnswers: this.getTranslatedItems(frontState, updatedPollAnswers, (answer) => translatePollAnswer(this.localStorageService, answer, 'remoteId')),
-          photoAlbums: this.getTranslatedItems(frontState, updatedPhotoAlbums, (album) => translatePhotoAlbum(this.localStorageService, album, 'remoteId')),
-          chatChannels: this.getTranslatedItems(frontState, updatedChats, (chat) => chat),
-          chatMessages: this.getTranslatedItems(frontState, updatedChatMessages, (chatMessage) => translateChatMessage(this.localStorageService, chatMessage, 'remoteId')),
+          folders: this.getTranslatedItems(frontState, updatedFolders, (folder) => translateFolder(this.localStorageService, updatedFolders, folder, 'remoteId'), this.localStorageService.removeFolderRecursively),
+          members: this.getTranslatedItems(frontState, updatedMembers, (member) => translateMember(this.localStorageService, member, 'remoteId'), this.localStorageService.removeMember),
+          memberBoardMessages: this.getTranslatedItems(frontState, updatedMemberBoardMessages, (message) => translateMemberBoardMessage(this.localStorageService, message, 'remoteId'), this.localStorageService.removeMemberBoardMessage),
+          memberNotes: this.getTranslatedItems(frontState, updatedMemberNotes, (note) => translateMemberNote(this.localStorageService, note, 'remoteId'), this.localStorageService.removeMemberNote),
+          fields: this.getTranslatedItems(frontState, updatedFields, (field) => field, this.localStorageService.removeCustomField),
+          fieldValues: this.getTranslatedItems(frontState, updatedFieldValues, (value) => translateCustomFieldDataValue(this.localStorageService, value, 'remoteId'), this.localStorageService.removeCustomFieldValue),
+          polls: this.getTranslatedItems(frontState, updatedPolls, (poll) => poll, this.localStorageService.removePoll),
+          pollAnswers: this.getTranslatedItems(frontState, updatedPollAnswers, (answer) => translatePollAnswer(this.localStorageService, answer, 'remoteId'), this.localStorageService.removePollAnswer),
+          photoAlbums: this.getTranslatedItems(frontState, updatedPhotoAlbums, (album) => translatePhotoAlbum(this.localStorageService, album, 'remoteId'), this.localStorageService.removePhotoAlbum),
+          chatChannels: this.getTranslatedItems(frontState, updatedChats, (chat) => chat, this.localStorageService.removeChat),
+          chatMessages: this.getTranslatedItems(frontState, updatedChatMessages, (chatMessage) => translateChatMessage(this.localStorageService, chatMessage, 'remoteId'), this.localStorageService.removeChatMessage),
         }),
         deleted: this.skipEmptyObject({
           folders: this.getDeletedItems(deleted, FOLDER_DELETION_TYPE),
@@ -214,9 +214,9 @@ export class SyncService {
           chatChannels: this.getDeletedItems(deleted, CHAT_DELETION_TYPE),
           chatMessages: this.getDeletedItems(deleted, CHAT_MESSAGE_DELETION_TYPE),
         }),
-        front: this.getTranslatedItems(frontState, front, (frontEntry) =>
-          translateFrontEntry(this.localStorageService, frontEntry, 'remoteId'),
-        ),
+        front: this.getTranslatedItems(frontState, front,
+          (frontEntry) => translateFrontEntry(this.localStorageService, frontEntry, 'remoteId'),
+          (id, _) => this.localStorageService.removeFrontEntry(id)),
       });
 
       await this.doLocalUpdates(
@@ -406,15 +406,21 @@ export class SyncService {
     frontState: { repeat: boolean },
     items: T[],
     translateLocalItem: (item: T) => T,
+    deleteLocalItem: (id: bigint, remoteId: bigint | null) => void,
   ): T[] {
-    return items.map((i) => {
+    const deletions: T[] = [];
+    const translated = items.map((i) => {
       try {
         i = translateLocalItem({
           ...i
         });
       } catch (e) {
         if (e instanceof Error && 'ContinueSyncingAnyway' in e && e.ContinueSyncingAnyway === true) {
-          frontState.repeat = true;
+          if ('DeleteCurrentResource' in e && e.DeleteCurrentResource === true) {
+            deletions.push(i);
+          } else {
+            frontState.repeat = true;
+          }
           return;
         } else {
           throw e;
@@ -429,6 +435,10 @@ export class SyncService {
       i.remoteId = undefined;
       return i;
     }).filter((i) => i !== undefined);
+    for (const i of deletions) {
+      deleteLocalItem(i.id, i.remoteId);
+    }
+    return translated;
   }
 
   private getDeletedItems(deletions: Deletion[], resourceType: string): bigint[] {
