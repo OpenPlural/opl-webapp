@@ -104,8 +104,7 @@ function translateChats(localStorageService: LocalStorageService, obj: any, fiel
 function getDeletions(localStorageService: LocalStorageService, resourceType: string): bigint[] {
   return localStorageService.deletions()
     .filter((d) => d.resourceType === resourceType)
-    .map((d) => d.resourceId)
-    .filter((id) => id !== null);
+    .map((d) => d.localId);
 }
 
 function translateFields(array: LocalRemoteIdPair[], deletions: bigint[], obj: any, fieldNames: string[], objectName: string, target: TargetField) {
