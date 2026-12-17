@@ -4,6 +4,8 @@ import { generateLocalId } from '../../util/IdGenerator';
 
 export type MemberBoardMessageId = bigint;
 
+export const MEMBER_BOARD_DELETION_TYPE = 'member-board-message';
+
 export interface MemberBoardMessage {
   id: MemberBoardMessageId;
   remoteId: MemberBoardMessageId | null;

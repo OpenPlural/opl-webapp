@@ -4,6 +4,8 @@ import { truncateCurrentDate } from '../../util/DateTruncate';
 
 export type MemberId = bigint;
 
+export const MEMBER_DELETION_TYPE = 'member';
+
 export interface Member {
   id: MemberId;
   remoteId: MemberId | null;

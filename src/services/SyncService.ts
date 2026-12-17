@@ -19,6 +19,15 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ToastService } from './ToastService';
 import {SettingsService} from './SettingsService';
 import { FrontEntry, FrontEntryId } from './model/Front';
+import { Deletion } from './model/Deletion';
+import { FOLDER_DELETION_TYPE } from './model/Folder';
+import { MEMBER_DELETION_TYPE } from './model/Member';
+import { MEMBER_BOARD_DELETION_TYPE } from './model/MemberBoard';
+import { MEMBER_NOTE_DELETION_TYPE } from './model/MemberNote';
+import { CUSTOM_FIELD_DATA_DELETION_TYPE, CUSTOM_FIELD_DELETION_TYPE } from './model/Field';
+import { POLL_ANSWER_DELETION_TYPE, POLL_DELETION_TYPE } from './model/Poll';
+import { PHOTO_ALBUM_DELETION_TYPE } from './model/Gallery';
+import { CHAT_DELETION_TYPE, CHAT_MESSAGE_DELETION_TYPE } from './model/Chat';
 
 type Syncable = { id: bigint; remoteId: bigint | null; updatedAt: string; };
 
@@ -159,7 +168,7 @@ export class SyncService {
       const { known: knownChats, updated: updatedChats } = this.getKnownAndUpdated(chats, lastSyncTime, doServerUpdates);
       const { known: knownChatMessages, updated: updatedChatMessages } = this.getKnownAndUpdated(chatMessages, lastSyncTime, doServerUpdates);
 
-      const deleted = doServerUpdates ? await this.localStorageService.getDeletions() : [];
+      const deleted = doServerUpdates ? this.localStorageService.deletions() : [];
       const frontState = {
         repeat: false,
       };
@@ -193,17 +202,17 @@ export class SyncService {
           chatMessages: this.getTranslatedItems(frontState, updatedChatMessages, (chatMessage) => translateChatMessage(this.localStorageService, chatMessage, 'remoteId')),
         }),
         deleted: this.skipEmptyObject({
-          folders: deleted.filter((d) => d.resourceType === 'folder').map((d) => d.resourceId),
-          members: deleted.filter((d) => d.resourceType === 'member').map((d) => d.resourceId),
-          memberBoardMessages: deleted.filter((d) => d.resourceType === 'member-board-message').map((d) => d.resourceId),
-          memberNotes: deleted.filter((d) => d.resourceType === 'member-note').map((d) => d.resourceId),
-          fields: deleted.filter((d) => d.resourceType === 'field').map((d) => d.resourceId),
-          fieldValues: deleted.filter((d) => d.resourceType === 'field-value').map((d) => d.resourceId),
-          polls: deleted.filter((d) => d.resourceType === 'poll').map((d) => d.resourceId),
-          pollAnswers: deleted.filter((d) => d.resourceType === 'poll-answer').map((d) => d.resourceId),
-          photoAlbums: deleted.filter((d) => d.resourceType === 'photo-album').map((d) => d.resourceId),
-          chatChannels: deleted.filter((d) => d.resourceType === 'chat').map((d) => d.resourceId),
-          chatMessages: deleted.filter((d) => d.resourceType === 'chat-message').map((d) => d.resourceId),
+          folders: this.getDeletedItems(deleted, FOLDER_DELETION_TYPE),
+          members: this.getDeletedItems(deleted, MEMBER_DELETION_TYPE),
+          memberBoardMessages: this.getDeletedItems(deleted, MEMBER_BOARD_DELETION_TYPE),
+          memberNotes: this.getDeletedItems(deleted, MEMBER_NOTE_DELETION_TYPE),
+          fields: this.getDeletedItems(deleted, CUSTOM_FIELD_DELETION_TYPE),
+          fieldValues: this.getDeletedItems(deleted, CUSTOM_FIELD_DATA_DELETION_TYPE),
+          polls: this.getDeletedItems(deleted, POLL_DELETION_TYPE),
+          pollAnswers: this.getDeletedItems(deleted, POLL_ANSWER_DELETION_TYPE),
+          photoAlbums: this.getDeletedItems(deleted, PHOTO_ALBUM_DELETION_TYPE),
+          chatChannels: this.getDeletedItems(deleted, CHAT_DELETION_TYPE),
+          chatMessages: this.getDeletedItems(deleted, CHAT_MESSAGE_DELETION_TYPE),
         }),
         front: this.getTranslatedItems(frontState, front, (frontEntry) =>
           translateFrontEntry(this.localStorageService, frontEntry, 'remoteId'),
@@ -420,6 +429,13 @@ export class SyncService {
       i.remoteId = undefined;
       return i;
     }).filter((i) => i !== undefined);
+  }
+
+  private getDeletedItems(deletions: Deletion[], resourceType: string): bigint[] {
+    return deletions
+      .filter((d) => d.resourceType === resourceType)
+      .map((d) => d.resourceId)
+      .filter((id) => id !== null);
   }
 
   private async doLocalUpdates<T extends Syncable>(

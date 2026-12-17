@@ -1,16 +1,39 @@
 import { computed, inject, Injectable, isDevMode, NgZone, signal, WritableSignal } from '@angular/core';
-import { Folder, FolderId } from './model/Folder';
-import { Member, MemberId } from './model/Member';
-import { MemberBoardMessage, MemberBoardMessageId } from './model/MemberBoard';
-import { MemberNote, MemberNoteId } from './model/MemberNote';
+import { Folder, FOLDER_DELETION_TYPE, FolderId } from './model/Folder';
+import { Member, MEMBER_DELETION_TYPE, MemberId } from './model/Member';
+import {
+  MEMBER_BOARD_DELETION_TYPE,
+  MemberBoardMessage,
+  MemberBoardMessageId,
+} from './model/MemberBoard';
+import { MEMBER_NOTE_DELETION_TYPE, MemberNote, MemberNoteId } from './model/MemberNote';
 import { FrontEntry, FrontEntryId } from './model/Front';
-import { CustomField, CustomFieldDataId, CustomFieldDataValue, CustomFieldId } from './model/Field';
+import {
+  CUSTOM_FIELD_DATA_DELETION_TYPE,
+  CUSTOM_FIELD_DELETION_TYPE,
+  CustomField,
+  CustomFieldDataId,
+  CustomFieldDataValue,
+  CustomFieldId,
+} from './model/Field';
 import { hookOnDataDeletion } from '../util/LocalDataDeletion';
 import { Deletion } from './model/Deletion';
 import { generateLocalId } from '../util/IdGenerator';
-import { Poll, PollAnswer, PollId } from './model/Poll';
-import { PhotoAlbum, PhotoAlbumId } from './model/Gallery';
-import { Chat, ChatId, ChatMessage } from './model/Chat';
+import {
+  Poll,
+  POLL_ANSWER_DELETION_TYPE,
+  POLL_DELETION_TYPE,
+  PollAnswer,
+  PollId,
+} from './model/Poll';
+import { PHOTO_ALBUM_DELETION_TYPE, PhotoAlbum, PhotoAlbumId } from './model/Gallery';
+import {
+  Chat,
+  CHAT_DELETION_TYPE,
+  CHAT_MESSAGE_DELETION_TYPE,
+  ChatId,
+  ChatMessage,
+} from './model/Chat';
 import { truncateCurrentDate } from '../util/DateTruncate';
 
 const WARN_NON_PERSISTENT = !isDevMode();
@@ -53,6 +76,7 @@ export class LocalStorageService {
   private readonly _photoAlbums: WritableSignal<PhotoAlbum[]> = signal([]);
   private readonly _chats: WritableSignal<Chat[]> = signal([]);
   private readonly _chatMessages: WritableSignal<ChatMessage[]> = signal([]);
+  private readonly _deletions: WritableSignal<Deletion[]> = signal([]);
 
   readonly folders = this._folders.asReadonly();
   readonly members = this._members.asReadonly();
@@ -67,6 +91,7 @@ export class LocalStorageService {
   readonly photoAlbums = this._photoAlbums.asReadonly();
   readonly chats = this._chats.asReadonly();
   readonly chatMessages = this._chatMessages.asReadonly();
+  readonly deletions = this._deletions.asReadonly();
 
   readonly ready = this._ready.asReadonly();
   readonly dirty = this._dirty.asReadonly();
@@ -88,6 +113,7 @@ export class LocalStorageService {
         this._photoAlbums.set([]);
         this._chats.set([]);
         this._chatMessages.set([]);
+        this._deletions.set([]);
       });
     });
 
@@ -150,9 +176,10 @@ export class LocalStorageService {
         this.readAll<PhotoAlbum>(IDB_PHOTO_ALBUMS).then((pa) => pa.map(this.deserializePhotoAlbum)),
         this.readAll<Chat>(IDB_CHATS).then((c) => c.map(this.deserializeChat)),
         this.readAll<ChatMessage>(IDB_CHAT_MESSAGES).then((cm) => cm.map(this.deserializeChatMessage)),
+        this.readAll<Deletion>(IDB_DELETIONS).then((d) => d.map(this.deserializeDeletion)),
         this.getMetadata<string>('lastSyncTime'),
       ])
-        .then(([folders, members, memberBoardMessages, memberNotes, front, customFields, customFieldValues, polls, pollAnswers, photoAlbums, chats, chatMessages, lastSyncTime]) => {
+        .then(([folders, members, memberBoardMessages, memberNotes, front, customFields, customFieldValues, polls, pollAnswers, photoAlbums, chats, chatMessages, deletions, lastSyncTime]) => {
           this._folders.set(folders);
           this._members.set(members);
           this._memberBoardMessages.set(memberBoardMessages);
@@ -165,6 +192,7 @@ export class LocalStorageService {
           this._photoAlbums.set(photoAlbums);
           this._chats.set(chats);
           this._chatMessages.set(chatMessages);
+          this._deletions.set(deletions);
           if (lastSyncTime) {
             this.lastSyncTime = parseInt(lastSyncTime);
           }
@@ -382,11 +410,7 @@ export class LocalStorageService {
   async removeFolder(folderId: FolderId, remoteId: FolderId | null): Promise<void> {
     await this.deleteValue(IDB_FOLDERS, folderId.toString());
     if (remoteId) {
-      await this.writeValue(IDB_DELETIONS, this.serializeDeletion({
-        id: generateLocalId(),
-        resourceId: remoteId,
-        resourceType: 'folder',
-      }));
+      await this.logDeletion(folderId, remoteId, FOLDER_DELETION_TYPE);
     }
     this._dirty.set(true);
     this.ngZone.run(() => this._folders.update((folders) => folders.filter((folder) => folder.id !== folderId)));
@@ -395,11 +419,7 @@ export class LocalStorageService {
   async removeMember(memberId: MemberId, remoteId: MemberId | null): Promise<void> {
     await this.deleteValue(IDB_MEMBERS, memberId.toString());
     if (remoteId) {
-      await this.writeValue(IDB_DELETIONS, this.serializeDeletion({
-        id: generateLocalId(),
-        resourceId: remoteId,
-        resourceType: 'member',
-      }));
+      await this.logDeletion(memberId, remoteId, MEMBER_DELETION_TYPE);
     }
     this._dirty.set(true);
     this.ngZone.run(() => this._members.update((members) => members.filter((member) => member.id !== memberId)));
@@ -408,11 +428,7 @@ export class LocalStorageService {
   async removeMemberBoardMessage(messageId: MemberBoardMessageId, remoteId: MemberBoardMessageId | null): Promise<void> {
     await this.deleteValue(IDB_MEMBER_BOARD_MESSAGES, messageId.toString());
     if (remoteId) {
-      await this.writeValue(IDB_DELETIONS, this.serializeDeletion({
-        id: generateLocalId(),
-        resourceId: remoteId,
-        resourceType: 'member-board-message',
-      }));
+      await this.logDeletion(messageId, remoteId, MEMBER_BOARD_DELETION_TYPE);
     }
     this._dirty.set(true);
     this.ngZone.run(() => this._memberBoardMessages.update((messages) => messages.filter((message) => message.id !== messageId)));
@@ -421,11 +437,7 @@ export class LocalStorageService {
   async removeMemberNote(noteId: MemberNoteId, remoteId: MemberNoteId | null): Promise<void> {
     await this.deleteValue(IDB_MEMBER_NOTES, noteId.toString());
     if (remoteId) {
-      await this.writeValue(IDB_DELETIONS, this.serializeDeletion({
-        id: generateLocalId(),
-        resourceId: remoteId,
-        resourceType: 'member-note',
-      }));
+      await this.logDeletion(noteId, remoteId, MEMBER_NOTE_DELETION_TYPE);
     }
     this._dirty.set(true);
     this.ngZone.run(() => this._memberNotes.update((notes) => notes.filter((note) => note.id !== noteId)));
@@ -440,11 +452,7 @@ export class LocalStorageService {
   async removeCustomField(customFieldId: CustomFieldId, remoteId: CustomFieldId | null): Promise<void> {
     await this.deleteValue(IDB_CUSTOM_FIELDS, customFieldId.toString());
     if (remoteId) {
-      await this.writeValue(IDB_DELETIONS, this.serializeDeletion({
-        id: generateLocalId(),
-        resourceId: remoteId,
-        resourceType: 'field',
-      }));
+      await this.logDeletion(customFieldId, remoteId, CUSTOM_FIELD_DELETION_TYPE);
     }
     this._dirty.set(true);
     this.ngZone.run(() => this._customFields.update((fields) => fields.filter((field) => field.id !== customFieldId)));
@@ -453,11 +461,7 @@ export class LocalStorageService {
   async removeCustomFieldValue(customFieldDataId: CustomFieldDataId, remoteId: CustomFieldDataId | null): Promise<void> {
     await this.deleteValue(IDB_CUSTOM_FIELD_VALUES, customFieldDataId.toString());
     if (remoteId) {
-      await this.writeValue(IDB_DELETIONS, this.serializeDeletion({
-        id: generateLocalId(),
-        resourceId: remoteId,
-        resourceType: 'field-value',
-      }));
+      await this.logDeletion(customFieldDataId, remoteId, CUSTOM_FIELD_DATA_DELETION_TYPE);
     }
     this._dirty.set(true);
     this.ngZone.run(() => this._customFieldValues.update((values) => values.filter((value) => value.id !== customFieldDataId)));
@@ -466,11 +470,7 @@ export class LocalStorageService {
   async removePoll(pollId: PollId, remoteId: PollId | null): Promise<void> {
     await this.deleteValue(IDB_POLLS, pollId.toString());
     if (remoteId) {
-      await this.writeValue(IDB_DELETIONS, this.serializeDeletion({
-        id: generateLocalId(),
-        resourceId: remoteId,
-        resourceType: 'poll',
-      }));
+      await this.logDeletion(pollId, remoteId, POLL_DELETION_TYPE);
     }
     this._dirty.set(true);
     this.ngZone.run(() => this._polls.update((polls) => polls.filter((poll) => poll.id !== pollId)));
@@ -479,11 +479,7 @@ export class LocalStorageService {
   async removePollAnswer(pollAnswerId: PollId, remoteId: PollId | null): Promise<void> {
     await this.deleteValue(IDB_POLL_ANSWERS, pollAnswerId.toString());
     if (remoteId) {
-      await this.writeValue(IDB_DELETIONS, this.serializeDeletion({
-        id: generateLocalId(),
-        resourceId: remoteId,
-        resourceType: 'poll-answer',
-      }));
+      await this.logDeletion(pollAnswerId, remoteId, POLL_ANSWER_DELETION_TYPE);
     }
     this._dirty.set(true);
     this.ngZone.run(() => this._pollAnswers.update((answers) => answers.filter((answer) => answer.id !== pollAnswerId)));
@@ -492,11 +488,7 @@ export class LocalStorageService {
   async removePhotoAlbum(photoAlbumId: PhotoAlbumId, remoteId: PhotoAlbumId | null): Promise<void> {
     await this.deleteValue(IDB_PHOTO_ALBUMS, photoAlbumId.toString());
     if (remoteId) {
-      await this.writeValue(IDB_DELETIONS, this.serializeDeletion({
-        id: generateLocalId(),
-        resourceId: remoteId,
-        resourceType: 'photo-album',
-      }));
+      await this.logDeletion(photoAlbumId, remoteId, PHOTO_ALBUM_DELETION_TYPE);
     }
     this._dirty.set(true);
     this.ngZone.run(() => this._photoAlbums.update((albums) => albums.filter((album) => album.id !== photoAlbumId)));
@@ -505,11 +497,7 @@ export class LocalStorageService {
   async removeChat(chatId: ChatId, remoteId: ChatId | null): Promise<void> {
     await this.deleteValue(IDB_CHATS, chatId.toString());
     if (remoteId) {
-      await this.writeValue(IDB_DELETIONS, this.serializeDeletion({
-        id: generateLocalId(),
-        resourceId: remoteId,
-        resourceType: 'chat',
-      }));
+      await this.logDeletion(chatId, remoteId, CHAT_DELETION_TYPE);
     }
     this._dirty.set(true);
     this.ngZone.run(() => this._chats.update((chats) => chats.filter((chat) => chat.id !== chatId)));
@@ -518,11 +506,7 @@ export class LocalStorageService {
   async removeChatMessage(chatMessageId: ChatId, remoteId: ChatId | null): Promise<void> {
     await this.deleteValue(IDB_CHAT_MESSAGES, chatMessageId.toString());
     if (remoteId) {
-      await this.writeValue(IDB_DELETIONS, this.serializeDeletion({
-        id: generateLocalId(),
-        resourceId: remoteId,
-        resourceType: 'chat-message',
-      }));
+      await this.logDeletion(chatMessageId, remoteId, CHAT_MESSAGE_DELETION_TYPE);
     }
     this._dirty.set(true);
     this.ngZone.run(() => this._chatMessages.update((chatMessages) => chatMessages.filter((chatMessage) => chatMessage.id !== chatMessageId)));
@@ -544,8 +528,16 @@ export class LocalStorageService {
     this.ngZone.run(() => this._dirty.set(false));
   }
 
-  async getDeletions(): Promise<Deletion[]> {
-    return this.readAll<Deletion>(IDB_DELETIONS).then((d) => d.map(this.deserializeDeletion));
+  async logDeletion(localId: bigint, resourceId: bigint | null, resourceType: string): Promise<void> {
+    const deletion: Deletion = {
+      id: generateLocalId(),
+      localId,
+      resourceId,
+      resourceType,
+    };
+    await this.writeValue(IDB_DELETIONS, this.serializeDeletion(deletion));
+    this._dirty.set(true);
+    this.ngZone.run(() => this._deletions.update((deletions) => [...deletions, deletion]));
   }
 
   getLastSyncTime(): number {
@@ -785,7 +777,8 @@ export class LocalStorageService {
     return {
       ...deletion,
       id: deletion.id.toString(),
-      resourceId: deletion.resourceId.toString(),
+      localId: deletion.localId.toString(),
+      resourceId: deletion.resourceId?.toString() || null,
     };
   }
 
@@ -793,7 +786,8 @@ export class LocalStorageService {
     return {
       ...deletion,
       id: BigInt(deletion.id),
-      resourceId: BigInt(deletion.resourceId),
+      localId: BigInt(deletion.localId),
+      resourceId: deletion.resourceId ? BigInt(deletion.resourceId) : null,
     };
   }
 

@@ -5,6 +5,9 @@ import { generateLocalId } from '../../util/IdGenerator';
 export type ChatId = bigint;
 export type ChatMessageId = bigint;
 
+export const CHAT_DELETION_TYPE = 'chat';
+export const CHAT_MESSAGE_DELETION_TYPE = 'chat-message';
+
 export interface Chat {
   id: ChatId;
   remoteId: ChatId | null;
