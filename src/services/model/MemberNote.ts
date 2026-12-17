@@ -4,6 +4,8 @@ import { generateLocalId } from '../../util/IdGenerator';
 
 export type MemberNoteId = bigint;
 
+export const MEMBER_NOTE_DELETION_TYPE = 'member-note';
+
 export interface MemberNote {
   id: MemberNoteId;
   remoteId: MemberNoteId | null;

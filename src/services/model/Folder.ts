@@ -3,6 +3,8 @@ import { truncateCurrentDate } from '../../util/DateTruncate';
 
 export type FolderId = bigint;
 
+export const FOLDER_DELETION_TYPE = 'folder';
+
 export interface Folder {
   id: FolderId;
   remoteId: FolderId | null;

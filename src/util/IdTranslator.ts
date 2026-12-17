@@ -1,14 +1,14 @@
-import { Folder } from '../services/model/Folder';
+import { Folder, FOLDER_DELETION_TYPE } from '../services/model/Folder';
 import { LocalStorageService } from '../services/LocalStorageService';
-import { Member } from '../services/model/Member';
+import { Member, MEMBER_DELETION_TYPE } from '../services/model/Member';
 import { MemberBoardMessage } from '../services/model/MemberBoard';
 import { MemberNote } from '../services/model/MemberNote';
 import { FrontEntry } from '../services/model/Front';
-import { CustomFieldDataValue } from '../services/model/Field';
+import { CustomFieldDataValue, CUSTOM_FIELD_DELETION_TYPE } from '../services/model/Field';
 import { PrivacyBucket } from '../services/model/Privacy';
-import { PollAnswer } from '../services/model/Poll';
+import { PollAnswer, POLL_DELETION_TYPE } from '../services/model/Poll';
 import { PhotoAlbum } from '../services/model/Gallery';
-import { ChatMessage } from '../services/model/Chat';
+import { ChatMessage, CHAT_DELETION_TYPE } from '../services/model/Chat';
 
 export type TargetField = 'id' | 'remoteId';
 type LocalRemoteIdPair = { id: bigint; remoteId: bigint | null };
@@ -77,30 +77,47 @@ export function translatePrivacyBucket(localStorageService: LocalStorageService,
 }
 
 function translateFolders(localStorageService: LocalStorageService, additionalFolders: Folder[], obj: any, fieldNames: string[], objectName: string, target: TargetField) {
-  translateFields([...localStorageService.folders(), ...additionalFolders], obj, fieldNames, objectName, target);
+  const deletions = getDeletions(localStorageService, FOLDER_DELETION_TYPE);
+  translateFields([...localStorageService.folders(), ...additionalFolders], deletions, obj, fieldNames, objectName, target);
 }
 
 function translateMembers(localStorageService: LocalStorageService, obj: any, fieldNames: string[], objectName: string, target: TargetField) {
-  translateFields(localStorageService.members(), obj, fieldNames, objectName, target);
+  const deletions = getDeletions(localStorageService, MEMBER_DELETION_TYPE);
+  translateFields(localStorageService.members(), deletions, obj, fieldNames, objectName, target);
 }
 
 function translateCustomFields(localStorageService: LocalStorageService, obj: any, fieldNames: string[], objectName: string, target: TargetField) {
-  translateFields(localStorageService.customFields(), obj, fieldNames, objectName, target);
+  const deletions = getDeletions(localStorageService, CUSTOM_FIELD_DELETION_TYPE);
+  translateFields(localStorageService.customFields(), deletions, obj, fieldNames, objectName, target);
 }
 
 function translatePolls(localStorageService: LocalStorageService, obj: any, fieldNames: string[], objectName: string, target: TargetField) {
-  translateFields(localStorageService.polls(), obj, fieldNames, objectName, target);
+  const deletions = getDeletions(localStorageService, POLL_DELETION_TYPE);
+  translateFields(localStorageService.polls(), deletions, obj, fieldNames, objectName, target);
 }
 
 function translateChats(localStorageService: LocalStorageService, obj: any, fieldNames: string[], objectName: string, target: TargetField) {
-  translateFields(localStorageService.chats(), obj, fieldNames, objectName, target);
+  const deletions = getDeletions(localStorageService, CHAT_DELETION_TYPE);
+  translateFields(localStorageService.chats(), deletions, obj, fieldNames, objectName, target);
 }
 
-function translateFields(array: LocalRemoteIdPair[], obj: any, fieldNames: string[], objectName: string, target: TargetField) {
+function getDeletions(localStorageService: LocalStorageService, resourceType: string): bigint[] {
+  return localStorageService.deletions()
+    .filter((d) => d.resourceType === resourceType)
+    .map((d) => d.localId);
+}
+
+function translateFields(array: LocalRemoteIdPair[], deletions: bigint[], obj: any, fieldNames: string[], objectName: string, target: TargetField) {
   const source = getOpposite(target);
   for (const fieldName of fieldNames) {
     const id = obj[fieldName] as bigint | null;
     if (id) {
+      if (deletions.includes(id)) {
+        const err = new Error('Resource object with empty ID found when translating ' + objectName + "." + fieldName + '. Tried to find id ' + id + ' by field ' + source);
+        Object.defineProperty(err, 'ContinueSyncingAnyway', { value: true });
+        Object.defineProperty(err, 'DeleteCurrentResource', { value: true });
+        throw err;
+      }
       const resolved = resolve(array, id, objectName + "." + fieldName, source)[target];
       if (resolved) {
         obj[fieldName] = resolved;
