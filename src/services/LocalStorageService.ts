@@ -11,6 +11,7 @@ import { generateLocalId } from '../util/IdGenerator';
 import { Poll, PollAnswer, PollId } from './model/Poll';
 import { PhotoAlbum, PhotoAlbumId } from './model/Gallery';
 import { Chat, ChatId, ChatMessage } from './model/Chat';
+import { truncateCurrentDate } from '../util/DateTruncate';
 
 const WARN_NON_PERSISTENT = !isDevMode();
 const IDB_VERSION = 6;
@@ -365,6 +366,16 @@ export class LocalStorageService {
 
     for (const {id, remoteId} of folderIds) {
       await this.removeFolder(id, remoteId);
+    }
+
+    const members = this.members().filter((m) => m.folders.some((fid) => folderIds.some((f) => f.id === fid)));
+    const updatedAt = truncateCurrentDate();
+    for (const member of members) {
+      await this.updateMember({
+        ...member,
+        folders: member.folders.filter((fid) => !folderIds.some((f) => f.id === fid)),
+        updatedAt,
+      });
     }
   }
 
