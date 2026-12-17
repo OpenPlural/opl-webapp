@@ -100,6 +100,9 @@
     "friends": "Freunde",
     "friendRequests": "Freundschaftsanfragen",
     "friendSettings": "Freundeeinstellungen",
+    "contacts": "Kontakte",
+    "contactRequests": "Kontaktanfragen",
+    "contactSettings": "Kontakteinstellungen",
     "account": "Konto",
     "privacyBuckets": "Privatsphäre-Buckets",
     "customFields": "Benutzerdefinierte Felder",
@@ -294,26 +297,30 @@
       "delete": "Willst du den Privatsphäre-Bucket {bucketName} wirklich löschen?"
     },
     "labels": {
-      "assignedFriends": "{count, plural, one {1 Freund} other {# Freunden}} zugewiesen"
+      "assignedFriends": "{count, plural, one {1 Freund} other {# Freunden}} zugewiesen",
+      "assignedContacts": "{count, plural, one {1 Kontakt} other {# Kontakten}} zugewiesen"
     }
   },
   "friends": {
     "actions": {
-      "changeCode": "Freunde-Code ändern",
-      "unfriend": "Freund entfernen",
+      "changeFriendCode": "Freunde-Code ändern",
+      "changeContactCode": "Kontakt-Code ändern",
+      "unfriend": "Entfernen",
       "requests": {
-        "send": "Freundschaftanfrage senden",
-        "cancel": "Freundschaftanfrage zurückziehen",
-        "accept": "Freundschaftanfrage akzeptieren",
-        "decline": "Freundschaftanfrage ablehnen"
+        "send": "Anfrage senden",
+        "cancel": "Anfrage zurückziehen",
+        "accept": "Anfrage akzeptieren",
+        "decline": "Anfrage ablehnen"
       }
     },
     "prompts": {
-      "changePrivacy": "Wähle, welche Privatsphäre-Buckets dieser Freund sehen kann",
-      "unfriend": "Willst du {friendName} wirklich als Freund entfernen?"
+      "changeFriendPrivacy": "Wähle, welche Privatsphäre-Buckets dieser Freund sehen kann",
+      "changeContactPrivacy": "Wähle, welche Privatsphäre-Buckets dieser Kontakt sehen kann",
+      "unfriend": "Willst du {friendName} wirklich entfernen?"
     },
     "labels": {
-      "code": "Freunde-Code",
+      "friendCode": "Freunde-Code",
+      "contactCode": "Kontakt-Code",
       "notifyMe": "Erhalte Benachrichtigungen, wenn sich die Front ändert",
       "notifyReplacing": "Ältere Front-Benachrichtigungen ersetzen",
       "fronters": "Fronter",
@@ -403,7 +410,7 @@
       "notificationsUnsupported": "Benachrichtigungen werden von diesem Browser nicht unterstützt",
       "loadAvatars": {
         "name": "Avatare laden",
-        "description": "Wenn diese Option aktiviert ist, siehst du die Avatare von Ordnern, Mitgliedern und Freunden"
+        "description": "Wenn diese Option aktiviert ist, siehst du die Avatare von Ordnern, Mitgliedern und anderen Nutzern"
       },
       "useNativeColorPicker": {
         "name": "Nativen Farbwähler verwenden",
@@ -416,6 +423,10 @@
       "useNavMenu": {
         "name": "Navigationsmenü nutzen",
         "description": "Wenn diese Option aktiviert ist, öffnet der Knopf in der oberen Navigationleiste das Navigationsmenü"
+      },
+      "renameFriendsToContacts": {
+        "name": "Freunde zu Kontakte umbenennen",
+        "description": "Wenn diese Option aktiviert ist, ersetzt die App die Bezeichnung \"Freunde\" durch \"Kontakte\""
       },
       "customSortEditor": {
         "name": "Sortierwert Editor anzeigen",

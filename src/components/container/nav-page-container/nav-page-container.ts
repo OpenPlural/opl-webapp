@@ -32,7 +32,7 @@ export class NavPageContainer implements OnInit {
   protected readonly appRoutes = computed(() => {
     const system = this.accountService.account()?.user.system;
     return appRoutes.filter((route) => {
-      if (route.data && route.data['name']) {
+      if (route.data && (route.data['name'] || (route.data['friendName'] && route.data['contactName']))) {
         if (route.data['navigable']) {
           return true;
         }
@@ -65,6 +65,11 @@ export class NavPageContainer implements OnInit {
     const data = this.route.routeConfig?.data;
     if (!data) return null;
 
+    const friendName = data['friendName'];
+    const contactName = data['contactName'];
+    if (friendName && contactName) {
+      return this.settingsService.settings().renameFriendsToContacts ? contactName : friendName;
+    }
     const titleName = data['titleName'];
     if (titleName) {
       return titleName;
@@ -73,7 +78,14 @@ export class NavPageContainer implements OnInit {
   }
 
   protected getRouteName(route: Route): string {
-    return route.data!['name'];
+    const data = route.data!;
+
+    const friendName = data['friendName'];
+    const contactName = data['contactName'];
+    if (friendName && contactName) {
+      return this.settingsService.settings().renameFriendsToContacts ? contactName : friendName;
+    }
+    return data['name'];
   }
 
   protected gotoRoute(route: Route | null) {
