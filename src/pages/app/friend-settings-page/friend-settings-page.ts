@@ -1,4 +1,4 @@
-import { Component, effect, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { WebService } from '../../../services/WebService';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -15,6 +15,7 @@ import { PrivacyBucketList } from '../../../components/privacy-bucket-list/priva
 import {compareCustomSort} from '../../../util/CustomSort';
 import { Ids } from '../../../components/ids/ids';
 import { openDialog } from '../../../util/CommonFunctions';
+import { SettingsService } from '../../../services/SettingsService';
 
 @Component({
   selector: 'app-friend-settings-page',
@@ -25,6 +26,7 @@ export class FriendSettingsPage {
   private readonly location = inject(Location);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
+  private readonly settingsService = inject(SettingsService);
   private readonly webService = inject(WebService);
 
   protected readonly username = signal<string | null>(null);
@@ -32,6 +34,8 @@ export class FriendSettingsPage {
   protected readonly permissionLevel = signal<number | null>(null);
   protected readonly notifyMe = signal<boolean | null>(null);
   protected readonly notifyWithTag = signal<boolean | null>(null);
+
+  protected readonly renameFriendsToContacts = computed(() => this.settingsService.settings().renameFriendsToContacts);
 
   readonly privacy = signal<SimplePrivacyBucket[] | null>(null);
 

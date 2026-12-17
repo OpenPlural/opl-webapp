@@ -88,7 +88,7 @@ export const appRoutes: Routes = [
   }, {
     path: 'friends',
     component: Friends,
-    data: { name: 'navigation.friends', navigable: true }
+    data: { friendName: 'navigation.friends', contactName: 'navigation.contacts', navigable: true }
   }, {
     path: 'friend/:id',
     component: FriendPage

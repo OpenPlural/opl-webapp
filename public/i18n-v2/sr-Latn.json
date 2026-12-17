@@ -100,6 +100,9 @@
     "friends": "Prijatelji",
     "friendRequests": "Zahtevi za prijateljstvo",
     "friendSettings": "Podešavanja za prijatelja",
+    "contacts": "Kontakti",
+    "contactRequests": "Zahtevi za kontakat",
+    "contactSettings": "Podešavanja za kontakat",
     "account": "Nalog",
     "privacyBuckets": "Kante za privatnost",
     "customFields": "Prilagođena polja",
@@ -294,26 +297,30 @@
       "delete": "Da li zaista želite da izbrišete kantu {bucketName}?"
     },
     "labels": {
-      "assignedFriends": "Dodeljeno {count, plural, one {# prijatelju} other {# prijateljima}}"
+      "assignedFriends": "Dodeljeno {count, plural, one {# prijatelju} other {# prijateljima}}",
+      "assignedContacts": "Dodeljeno {count, plural, one {# kontaktu} other {# kontaktima}}"
     }
   },
   "friends": {
     "actions": {
-      "changeCode": "Promeni kod prijateljstva",
-      "unfriend": "Ukloni prijatelja",
+      "changeFriendCode": "Promeni kod prijateljstva",
+      "changeContactCode": "Promeni kod za kontakte",
+      "unfriend": "Ukloni",
       "requests": {
-        "send": "Pošalji zahtev za prijateljstvo",
-        "cancel": "Otkaži zahtev za prijateljstvo",
-        "accept": "Prihvati zahtev za prijateljstvo",
-        "decline": "Odbijaj zahtev za prijateljstvo"
+        "send": "Pošalji zahtev",
+        "cancel": "Otkaži zahtev",
+        "accept": "Prihvati zahtev",
+        "decline": "Odbijaj zahtev"
       }
     },
     "prompts": {
-      "changePrivacy": "Izaberite koje kante ovi prijatelj može da vidi",
-      "unfriend": "Da li zaista želite da ukloni prijatelja {friendName}?"
+      "changeFriendPrivacy": "Izaberite koje kante ovaj prijatelj može da vidi",
+      "changeContactPrivacy": "Izaberite koje kante ovaj kontakt može da vidi",
+      "unfriend": "Da li zaista želite da uklonite {friendName}?"
     },
     "labels": {
-      "code": "Kod prijateljstva",
+      "friendCode": "Kod prijateljstva",
+      "contactCode": "Kod za kontakte",
       "notifyMe": "Dobijajte obavesti čim se promene fronteri",
       "notifyReplacing": "Zameni starije obavesti o frontu",
       "fronters": "Fronteri",
@@ -403,7 +410,7 @@
       "notificationsUnsupported": "Ovaj pregledač ne podržava obavesti",
       "loadAvatars": {
         "name": "Učitaj avatare",
-        "description": "Kada je aktivirano, moći ćete da vidite avatare fascikla, članova i prijatelja"
+        "description": "Kada je aktivirano, moći ćete da vidite avatare fascikla, članova i drugih korisnika"
       },
       "useNativeColorPicker": {
         "name": "Koristi nativni odabirač boja",
@@ -416,6 +423,10 @@
       "useNavMenu": {
         "name": "Koristi meni za navigaciju",
         "description": "Kada je aktivirano, dugme u gornjoj traci otvara meni za navigaciju"
+      },
+      "renameFriendsToContacts": {
+        "name": "Preimenuj prijatelje u kontakte",
+        "description": "Kada je aktivirano, aplikacija zamenjuje terminologiju prijatelja sa kontaktima"
       },
       "customSortEditor": {
         "name": "Prikaži uređivač za sortiranje",

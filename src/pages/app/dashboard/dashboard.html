@@ -26,7 +26,7 @@
         <app-dashboard-button name="navigation.chat" icon="fa-commenting" link="chats" />
         <app-dashboard-button name="navigation.polls" icon="fa-check-square-o" link="polls" />
       }
-      <app-dashboard-button name="navigation.friends" icon="fa-address-book" link="friends" />
+      <app-dashboard-button [name]="renameFriendsToContacts() ? 'navigation.contacts' : 'navigation.friends'" icon="fa-address-book" link="friends" />
       @if (system) {
         <app-dashboard-button name="navigation.privacyBuckets" icon="fa-shield" link="privacy-buckets" />
         <app-dashboard-button name="navigation.customFields" icon="fa-list-ul" link="custom-fields" />
