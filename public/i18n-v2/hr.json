@@ -4,11 +4,20 @@
     "loading": "Open Plural se učitava, molim Vas da čekajte…",
     "language": "Izaberite svoj jezik",
     "update": "Ažuriraj na {version}",
-    "version": "Verzija {version}"
+    "version": "Verzija {version}",
+    "staging": "Koristite nestabilnu verziju Open Plural-a ({branch})"
+  },
+  "native": {
+    "version": "Nativna verzija {version}"
   },
   "sync": {
     "failed": "Sinkronizacija nije uspjela",
-    "finished": "Uspešno sinkronizirano",
+    "finished": "Uspješno sinkronizirano",
+    "front": {
+      "failed": "Sinkronizacija fronta nije uspjela",
+      "finished": "Uspješno sinkronizirano front",
+      "retry": "Sinkronizacija fronta nije dovršena. Ponavljanje…"
+    },
     "trigger": "Sinkroniraj"
   },
   "error": {
@@ -95,6 +104,8 @@
     "customFront": "Prilagođen front",
     "frontHistory": "Povijest fronta",
     "analytics": "Analitika",
+    "frontCount": "Broj fronta",
+    "frontTime": "Vrijeme fronta",
     "chat": "Razgovor",
     "polls": "Ankete",
     "friends": "Prijatelji",
@@ -165,6 +176,11 @@
           "moveUp": "Pomjeri sliku nagore",
           "moveDown": "Pomjeri sliku nadolje"
         }
+      },
+      "messageBoard": {
+        "selectAuthor": "Izaberi autora poruke",
+        "formulateText": "Formuliraj tekst poruke",
+        "markRead": "Označi kao pročitano"
       }
     },
     "prompts": {
@@ -185,6 +201,15 @@
           "name": "Arhiviran",
           "description": "Ne vidite arhivirane članove u normalnoj listi članova, osim kada ih tražite"
         }
+      },
+      "messageBoard": {
+        "unreadMessages": {
+          "title": "Nepročitane poruke",
+          "text": "{memberName} ima {count, plural, one {# nepročitanu poruku} few {# nepročitane poruke} other {# nepročitanih poruka}} na svojoj ploči."
+        },
+        "message": "Poruka",
+        "empty": "Nema poruka na ploči ovog člana.",
+        "unread": "Nepročitano"
       }
     }
   },
@@ -234,6 +259,9 @@
         "datetime": "Datum & Doba dana",
         "daymonth": "Dan & Mjesec",
         "namedscale": "Imenovana skala"
+      },
+      "namedscale": {
+        "labels": "Oznake"
       }
     }
   },
@@ -267,13 +295,36 @@
       }
     }
   },
+  "chat": {
+    "actions": {
+      "channel": {
+        "create": "Stvori kanal",
+        "delete": "Izbriši kanal",
+        "rename": "Preimenuj kanal"
+      },
+      "message": {
+        "send": "Pošalji poruku",
+        "edit": "Uredi poruku",
+        "delete": "Izbriši poruku"
+      },
+      "changeMember": "Promijeni člana"
+    },
+    "prompts": {
+      "deleteChat": "Želite li zaista izbrisati kanal {chatName}?",
+      "deleteMessage": "Želite li zaista izbrisati ovu poruku?"
+    },
+    "labels": {
+      "edited": "Uređeno u {date}"
+    }
+  },
   "pluralkit": {
     "actions": {
-      "link": "Poveži PluralKit",
-      "sync": {
-        "push": "Sinkroniziraj s PluralKit-om",
-        "pull": "Uvezi iz PluralKit-a"
-      }
+      "push": "Izvezi u PluralKit",
+      "pull": "Uvezi iz PluralKit-a"
+    },
+    "prompts": {
+      "push": "Želite li zaista izvesti članove u PluralKit? Ovo će prebrisati postojeće profile na PluralKit-u.",
+      "pull": "Želite li zaista uvesti članove iz PluralKit-a? Ovo će prebrisati postojeće profile na Open Plural-u."
     },
     "labels": {
       "token": "PluralKit Token",

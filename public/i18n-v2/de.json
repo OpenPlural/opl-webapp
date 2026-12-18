@@ -4,11 +4,20 @@
     "loading": "Open Plural lädt, bitte warten…",
     "language": "Wähle deine Sprache",
     "update": "Aktualisiere auf {version}",
-    "version": "Version {version}"
+    "version": "Version {version}",
+    "staging": "Du nutzt eine instabile Version von Open Plural ({branch})"
+  },
+  "native": {
+    "version": "Nativ {version}"
   },
   "sync": {
     "failed": "Synchronisation fehlgeschlagen",
     "finished": "Erfolgreich synchronisiert",
+    "front": {
+      "failed": "Front-Synchronisation fehlgeschlagen",
+      "finished": "Front erfolgreich synchronisiert",
+      "retry": "Front-Synchronisation unvollständig. Wird erneut versucht…"
+    },
     "trigger": "Jetzt synchronisieren"
   },
   "error": {
@@ -95,6 +104,8 @@
     "customFront": "Benutzerdefinierte Front",
     "frontHistory": "Frontverlauf",
     "analytics": "Analysen",
+    "frontCount": "Frontanzahl",
+    "frontTime": "Frontzeit",
     "chat": "Chat",
     "polls": "Umfragen",
     "friends": "Freunde",
@@ -165,6 +176,11 @@
           "moveUp": "Foto nach oben verschieben",
           "moveDown": "Foto nach unten verschieben"
         }
+      },
+      "messageBoard": {
+        "selectAuthor": "Autor der Nachricht auswählen",
+        "formulateText": "Nachricht formulieren",
+        "markRead": "Nachricht als gelesen markieren"
       }
     },
     "prompts": {
@@ -185,6 +201,15 @@
           "name": "Archiviert",
           "description": "Archivierte Mitglieder werden nicht in der normalen Mitgliederliste angezeigt, außer bei Verwendung der Suchfunktion."
         }
+      },
+      "messageBoard": {
+        "unreadMessages": {
+          "title": "Ungelesene Nachrichten",
+          "text": "{memberName} hat {count, plural, one {# ungelesene Nachricht} other {# ungelesene Nachrichten}} auf deren Pinnwand."
+        },
+        "message": "Nachricht",
+        "empty": "Es befinden sich keine Nachrichten auf dieser Pinnwand.",
+        "unread": "Ungelesen"
       }
     }
   },
@@ -201,8 +226,6 @@
       "delete": "Willst du diesen Fronteintrag wirklich löschen?"
     },
     "labels": {
-      "graphical": "Grafisch",
-      "textual": "Textuell",
       "empty": "Aktuell frontet niemand.",
       "comment": "Benutzerdefinierter Status (z.B. Co-fronting)",
       "current": "Aktuelle Fronter",
@@ -210,6 +233,8 @@
       "startTime": "Startzeit",
       "endTime": "Endzeit",
       "history": {
+        "graphical": "Grafisch",
+        "textual": "Textuell",
         "ongoing": "Aktuell",
         "noMoreEntries": "Keine weiteren Einträge"
       }
@@ -234,6 +259,9 @@
         "datetime": "Datum & Uhrzeit",
         "daymonth": "Tag & Monat",
         "namedscale": "Beschriftete Skala"
+      },
+      "namedscale": {
+        "labels": "Bezeichnungen"
       }
     }
   },
@@ -267,13 +295,36 @@
       }
     }
   },
+  "chat": {
+    "actions": {
+      "channel": {
+        "create": "Chat erstellen",
+        "delete": "Chat löschen",
+        "rename": "Chat umbenennen"
+      },
+      "message": {
+        "send": "Nachricht senden",
+        "edit": "Nachricht bearbeiten",
+        "delete": "Nachricht löschen"
+      },
+      "changeMember": "Mitglied ändern"
+    },
+    "prompts": {
+      "deleteChat": "Willst du wirklich den Chat {chatName} löschen?",
+      "deleteMessage": "Willst du wirklich diese Nachricht löschen?"
+    },
+    "labels": {
+      "edited": "Bearbeitet am {date}"
+    }
+  },
   "pluralkit": {
     "actions": {
-      "link": "PluralKit verbinden",
-      "sync": {
-        "push": "Mit PluralKit synchronisieren",
-        "pull": "Von PluralKit importieren"
-      }
+      "push": "Nach PluralKit exportieren",
+      "pull": "Von PluralKit importieren"
+    },
+    "prompts": {
+      "push": "Willst du wirklich alle Mitglieder nach PluralKit exportieren? Diese Aktion überschreibt bestehende Profile auf PluralKit.",
+      "pull": "Willst du wirklich alle Mitglieder von PluralKit importieren? Diese Aktion überschreibt bestehende Profile auf Open Plural."
     },
     "labels": {
       "token": "PluralKit Token",
