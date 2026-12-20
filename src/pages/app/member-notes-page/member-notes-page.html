@@ -8,7 +8,8 @@
         @if ($even) {
           <div class="w-10 min-h-full rounded-l-2xl bg-accent">&nbsp;</div>
         }
-        <app-markdown-box class="grow" [textareaName]="'noteText-' + note.id" [useTextarea]="$last" [markdown]="note.text" [editable]="!reorder()" (markdownChange)="noteChanged(note.id, $event)" />
+        <app-markdown-box class="grow" [textareaName]="'noteText-' + note.id" [useTextarea]="$last" [markdown]="note.text" [editable]="!reorder()"
+                          (markdownChange)="checkNewNoteNeeded(note.id, $event)" (finalizeEditing)="noteChanged(note.id, $event)" />
         @if ($odd) {
           <div class="w-10 min-h-full rounded-r-2xl bg-accent">&nbsp;</div>
         }

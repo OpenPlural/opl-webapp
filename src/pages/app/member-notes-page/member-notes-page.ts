@@ -37,7 +37,15 @@ export class MemberNotesPage {
     this.reorder.update((b) => !b);
   }
 
+  protected async checkNewNoteNeeded(noteId: MemberNoteId | null, newText: string) {
+    await this.handleNoteChange(noteId, newText, false);
+  }
+
   protected async noteChanged(noteId: MemberNoteId | null, newText: string) {
+    await this.handleNoteChange(noteId, newText, true);
+  }
+
+  protected async handleNoteChange(noteId: MemberNoteId | null, newText: string, updateNote: boolean) {
     const note = this.notes().find((n) => n.id === noteId);
     if (!note) return;
 
@@ -45,11 +53,13 @@ export class MemberNotesPage {
     const exists = this.localStorageService.memberNotes().some((n) => n.id === noteId);
     if (text) {
       if (exists) {
-        await this.localStorageService.updateMemberNote({
-          ...note,
-          text,
-          updatedAt: truncateCurrentDate(),
-        });
+        if (updateNote) {
+          await this.localStorageService.updateMemberNote({
+            ...note,
+            text,
+            updatedAt: truncateCurrentDate(),
+          });
+        }
       } else {
         await this.localStorageService.addMemberNote({
           ...note,
