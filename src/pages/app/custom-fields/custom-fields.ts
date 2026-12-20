@@ -3,7 +3,6 @@ import { LocalStorageService } from '../../../services/LocalStorageService';
 import { Router } from '@angular/router';
 import { NavPageContainer } from '../../../components/container/nav-page-container/nav-page-container';
 import { CdkDrag, CdkDragDrop, CdkDropList } from '@angular/cdk/drag-drop';
-import { Loading } from '../../../components/loading/loading';
 import { PopupInput } from '../../../components/popup-input/popup-input';
 import { compareCustomSort } from '../../../util/CustomSort';
 import { VerticalCenter } from '../../../components/vertical-center/vertical-center';
@@ -22,7 +21,6 @@ import { truncateCurrentDate } from '../../../util/DateTruncate';
     NavPageContainer,
     CdkDrag,
     CdkDropList,
-    Loading,
     PopupInput,
     VerticalCenter,
     TranslatePipe,

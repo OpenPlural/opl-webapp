@@ -27,7 +27,7 @@
           @if (editing) {
             <app-icon-button name="actions.save" icon="fa-floppy-o" buttonClass="btn-success" (action)="saveAlbum()" />
           } @else {
-            <app-icon-button name="members.actions.gallery.album.edit" icon="fa-pencil" size="fa-lg" (click)="this.editing.set(true)" />
+            <app-icon-button name="members.actions.gallery.album.edit" icon="fa-pencil" size="fa-lg" (action)="this.editing.set(true)" />
           }
         } @else {
           <app-toggle-icon-button name="actions.reorder.start" toggledName="actions.reorder.stop" icon="fa-sort" [toggled]="reorder()" (toggle)="toggleReorder()" />

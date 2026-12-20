@@ -61,7 +61,7 @@
       <div class="py-10"></div>
     </main>
     <app-vertical-center class="header-buttons">
-      <app-icon-button name="polls.actions.edit" icon="fa-pencil" size="fa-lg" (click)="editPoll()" />
+      <app-icon-button name="polls.actions.edit" icon="fa-pencil" size="fa-lg" (action)="editPoll()" />
     </app-vertical-center>
   </app-popup-page-container>
   @if (chooseVoteMember()) {

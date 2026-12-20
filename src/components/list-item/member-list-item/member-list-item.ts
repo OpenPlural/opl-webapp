@@ -4,12 +4,15 @@ import { Member } from '../../../services/model/Member';
 import { ProfilePicture } from '../../profile-picture/profile-picture';
 import { LocalStorageService } from '../../../services/LocalStorageService';
 import { toColor } from '../../../util/ColorConvert';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { VerticalCenter } from '../../vertical-center/vertical-center';
 import { makeFrontEntry } from '../../../services/model/Front';
 import { SyncService } from '../../../services/SyncService';
 import { truncateCurrentDate } from '../../../util/DateTruncate';
 import {CurrentFrontNotifyService} from '../../../services/CurrentFrontNotifyService';
+import { NotificationService } from '../../../services/NotificationService';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { firstValueFrom } from 'rxjs';
 
 @Component({
   selector: 'app-member-list-item',
@@ -17,9 +20,18 @@ import {CurrentFrontNotifyService} from '../../../services/CurrentFrontNotifySer
   templateUrl: './member-list-item.html',
 })
 export class MemberListItem {
+  private readonly translate = inject(TranslateService);
   private readonly currentFrontNotifyService = inject(CurrentFrontNotifyService);
   private readonly localStorageService = inject(LocalStorageService);
+  private readonly notificationService = inject(NotificationService);
   private readonly syncService = inject(SyncService);
+
+  private readonly messageBoardNotificationTitle = toSignal<string>(
+    this.translate.getStreamOnTranslationChange('members.labels.messageBoard.unreadMessages.title'),
+    {
+      initialValue: null,
+    },
+  );
 
   readonly member = input.required<Member>();
   readonly editable = input.required<boolean>();
@@ -47,9 +59,28 @@ export class MemberListItem {
         updatedAt: currentDate
       })
     } else {
-      await this.localStorageService.addFrontEntry(makeFrontEntry(this.member().id));
+      const member = this.member();
+      await this.localStorageService.addFrontEntry(makeFrontEntry(member.id));
+
+      const unreadMessages = this.localStorageService.memberBoardMessages()
+        .filter((msg) => msg.memberId === member.id && !msg.hasRead)
+        .length;
+      if (unreadMessages > 0) {
+        firstValueFrom(this.translate.get("members.labels.messageBoard.unreadMessages.text", {
+          memberName: member.name,
+          count: unreadMessages,
+        })).then((text) => {
+          this.notificationService.sendNotification(this.messageBoardNotificationTitle()!, text, {
+            tag: undefined,
+            kind: 'unread-board-message',
+            binding: 'notifyBoardMessages',
+            silent: false,
+            renotify: true,
+          });
+        });
+      }
     }
     this.currentFrontNotifyService.triggerNotificationUpdate();
-    this.syncService.fullSync();
+    this.syncService.frontSync();
   }
 }

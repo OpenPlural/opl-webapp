@@ -4,11 +4,20 @@
     "loading": "Open Plural is loading, please wait…",
     "language": "Choose your language",
     "update": "Update to {version}",
-    "version": "Version {version}"
+    "version": "Version {version}",
+    "staging": "You are using an unstable version of Open Plural ({branch})"
+  },
+  "native": {
+    "version": "Native {version}"
   },
   "sync": {
     "failed": "Failed to sync with the server",
     "finished": "Successfully synced with the server",
+    "front": {
+      "failed": "Failed to sync front with the server",
+      "finished": "Successfully synced front with the server",
+      "retry": "Front sync incomplete. Retrying…"
+    },
     "trigger": "Sync now"
   },
   "error": {
@@ -102,6 +111,9 @@
     "friends": "Friends",
     "friendRequests": "Friend Requests",
     "friendSettings": "Friend Settings",
+    "contacts": "Contacts",
+    "contactRequests": "Contact Requests",
+    "contactSettings": "Contact Settings",
     "account": "Account",
     "privacyBuckets": "Privacy Buckets",
     "customFields": "Custom Fields",
@@ -164,6 +176,11 @@
           "moveUp": "Move photo up",
           "moveDown": "Move photo down"
         }
+      },
+      "messageBoard": {
+        "selectAuthor": "Select the author of this message",
+        "formulateText": "Formulate the message",
+        "markRead": "Mark message as read"
       }
     },
     "prompts": {
@@ -184,6 +201,15 @@
           "name": "Archived",
           "description": "Marking a member as archived will hide them from the normal member list unless you use the search tool"
         }
+      },
+      "messageBoard": {
+        "unreadMessages": {
+          "title": "Unread board messages",
+          "text": "{memberName} has {count, plural, one {# unread message} other {# unread messages}} on their board."
+        },
+        "message": "Message",
+        "empty": "There are no messages on this member's board.",
+        "unread": "Unread"
       }
     }
   },
@@ -269,13 +295,36 @@
       }
     }
   },
+  "chat": {
+    "actions": {
+      "channel": {
+        "create": "Create chat",
+        "delete": "Delete chat",
+        "rename": "Rename chat"
+      },
+      "message": {
+        "send": "Send message",
+        "edit": "Edit message",
+        "delete": "Delete message"
+      },
+      "changeMember": "Change member"
+    },
+    "prompts": {
+      "deleteChat": "Do you really want to delete the chat {chatName}?",
+      "deleteMessage": "Do you really want to delete this message?"
+    },
+    "labels": {
+      "edited": "Edited at {date}"
+    }
+  },
   "pluralkit": {
     "actions": {
-      "link": "Link PluralKit",
-      "sync": {
-        "push": "Sync with PluralKit",
-        "pull": "Import from PluralKit"
-      }
+      "push": "Export to PluralKit",
+      "pull": "Import from PluralKit"
+    },
+    "prompts": {
+      "push": "Do you really want to push members to PluralKit? This will overwrite existing profiles on PluralKit.",
+      "pull": "Do you really want to pull members from PluralKit? This will overwrite existing profiles on Open Plural."
     },
     "labels": {
       "token": "PluralKit Token",
@@ -299,26 +348,30 @@
       "delete": "Do you really want to delete the privacy bucket {bucketName}?"
     },
     "labels": {
-      "assignedFriends": "Assigned to {count, plural, one {# friend} other {# friends}}"
+      "assignedFriends": "Assigned to {count, plural, one {# friend} other {# friends}}",
+      "assignedContacts": "Assigned to {count, plural, one {# contact} other {# contacts}}"
     }
   },
   "friends": {
     "actions": {
-      "changeCode": "Change friend code",
-      "unfriend": "Unfriend",
+      "changeFriendCode": "Change friend code",
+      "changeContactCode": "Change contact code",
+      "unfriend": "Remove",
       "requests": {
-        "send": "Send friend request",
-        "cancel": "Cancel friend request",
-        "accept": "Accept friend request",
-        "decline": "Reject friend request"
+        "send": "Send request",
+        "cancel": "Cancel request",
+        "accept": "Accept request",
+        "decline": "Reject request"
       }
     },
     "prompts": {
-      "changePrivacy": "Select which privacy buckets this friend can see",
-      "unfriend": "Do you really want to unfriend {friendName}?"
+      "changeFriendPrivacy": "Select which privacy buckets this friend can see",
+      "changeContactPrivacy": "Select which privacy buckets this contact can see",
+      "unfriend": "Do you really want to remove {friendName}?"
     },
     "labels": {
-      "code": "Friend Code",
+      "friendCode": "Friend Code",
+      "contactCode": "Contact Code",
       "notifyMe": "Get notifications as they change front",
       "notifyReplacing": "Replace older front notifications",
       "fronters": "Fronters",
@@ -408,7 +461,7 @@
       "notificationsUnsupported": "Notifications are not supported by this browser",
       "loadAvatars": {
         "name": "Load Avatars",
-        "description": "When enabled, you will be able to see avatars of folders, members and friends"
+        "description": "When enabled, you will be able to see avatars of folders, members and other users"
       },
       "useNativeColorPicker": {
         "name": "Use native color picker",
@@ -421,6 +474,10 @@
       "useNavMenu": {
         "name": "Use navigation menu",
         "description": "When enabled, the button in the navigation top bar opens the navigation menu"
+      },
+      "renameFriendsToContacts": {
+        "name": "Rename friends to contacts",
+        "description": "When enabled, the app replaces friend terminology with contacts"
       },
       "customSortEditor": {
         "name": "Show custom sort editor",

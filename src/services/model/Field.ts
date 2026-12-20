@@ -5,6 +5,9 @@ import { truncateCurrentDate } from '../../util/DateTruncate';
 export type CustomFieldId = bigint;
 export type CustomFieldDataId = bigint;
 
+export const CUSTOM_FIELD_DELETION_TYPE = 'field';
+export const CUSTOM_FIELD_DATA_DELETION_TYPE = 'field-value';
+
 export const CUSTOM_FIELD_DATA_TYPE_TEXT = "Text";
 export const CUSTOM_FIELD_DATA_TYPE_COLOR = "Color";
 export const CUSTOM_FIELD_DATA_TYPE_DATE = "Date";

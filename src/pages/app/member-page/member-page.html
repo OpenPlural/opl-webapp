@@ -1,16 +1,18 @@
 @let member = this.member();
 @if (member) {
   @let tab = selectedTab();
-  <app-edit-page-container [title]="member.name" [fab]="tab === 'frontHistory'" (save)="save()" (delete)="openDialog('memberDeletePrompt')" (fabAction)="openDialog('createFrontEntryPrompt')">
+  <app-edit-page-container [title]="member.name" [fab]="tab === 'frontHistory' || tab === 'messageBoard'"
+                           (save)="save()" (delete)="openDialog('memberDeletePrompt')"
+                           (fabAction)="tab === 'frontHistory' ? openDialog('createFrontEntryPrompt') : startCreatingBoardMessage()">
     <app-pager [currentPage]="tab" placement="top-29" rounding="rounded-b-lg" justify="justify-between">
       <app-toggle-icon-button name="navigation.profile" icon="fa-user" size="fa-lg" [toggled]="tab === 'profile' || tab === 'gallery'" (toggle)="selectedTab.set('profile')" />
       @if (!member.custom) {
         <app-toggle-icon-button name="navigation.customFields" icon="fa-list-ul" size="fa-lg" [toggled]="tab === 'customFields'" (toggle)="selectedTab.set('customFields')" />
-        <app-toggle-icon-button name="navigation.messageBoard" icon="fa-comments" size="fa-lg" [disabled]="true" [toggled]="tab === 'messageBoard'" (toggle)="selectedTab.set('messageBoard')" />
+        <app-toggle-icon-button name="navigation.messageBoard" icon="fa-comments" size="fa-lg" [toggled]="tab === 'messageBoard'" (toggle)="selectedTab.set('messageBoard')" />
       }
       <app-toggle-icon-button name="navigation.frontHistory" icon="fa-history" size="fa-lg" [toggled]="tab === 'frontHistory'" (toggle)="selectedTab.set('frontHistory')" />
       @if (!member.custom) {
-        <app-toggle-icon-button name="navigation.notes" icon="fa-sticky-note" size="fa-lg" [disabled]="true" [toggled]="tab === 'notes'" (toggle)="selectedTab.set('notes')" />
+        <app-toggle-icon-button name="navigation.notes" icon="fa-sticky-note" size="fa-lg" [toggled]="tab === 'notes'" (toggle)="selectedTab.set('notes')" />
       }
       <app-toggle-icon-button name="navigation.options" icon="fa-cog" size="fa-lg" [toggled]="tab === 'options'" (toggle)="selectedTab.set('options')" />
     </app-pager>
@@ -33,8 +35,14 @@
                                            (fieldUpdates)="updatedCustomFieldData.set($event)"
                                            (editingData)="editingCustomFieldData.set($event)" />
           }
+          @case ('messageBoard') {
+            <app-member-message-board-page [member]="member" />
+          }
           @case ('frontHistory') {
             <app-member-front-history-page [member]="member" />
+          }
+          @case ('notes') {
+            <app-member-notes-page [member]="member" />
           }
           @case ('options') {
             <app-member-options-page [member]="member" (updateArchived)="updatedArchived.set($event)"

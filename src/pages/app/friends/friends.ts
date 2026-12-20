@@ -1,4 +1,4 @@
-import { Component, effect, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, effect, inject, OnInit, signal } from '@angular/core';
 import { NavPageContainer } from '../../../components/container/nav-page-container/nav-page-container';
 import { WebService } from '../../../services/WebService';
 import { UserListItem } from '../../../components/list-item/user-list-item/user-list-item';
@@ -13,6 +13,7 @@ import { PopupInput } from '../../../components/popup-input/popup-input';
 import { ProfilePicture } from '../../../components/profile-picture/profile-picture';
 import { VerticalCenter } from '../../../components/vertical-center/vertical-center';
 import { openDialog } from '../../../util/CommonFunctions';
+import { SettingsService } from '../../../services/SettingsService';
 
 @Component({
   selector: 'app-friends',
@@ -31,12 +32,27 @@ import { openDialog } from '../../../util/CommonFunctions';
 })
 export class Friends implements OnInit {
   private readonly router = inject(Router);
+  private readonly settingsService = inject(SettingsService);
   private readonly webService = inject(WebService);
 
   protected readonly friends = signal<Friend[] | null>(null);
   protected readonly incomingRequests = signal<FriendRequest[] | null>(null);
   protected readonly outgoingRequests = signal<FriendRequest[] | null>(null);
   protected readonly selectedTab = signal<'friends' | 'friendRequests'>('friends');
+
+  protected readonly renameFriendsToContacts = computed(() => this.settingsService.settings().renameFriendsToContacts);
+  protected readonly overridePageTitle = computed(() => {
+    if (!this.renameFriendsToContacts()) return undefined;
+
+    const tab = this.selectedTab();
+    if (tab === 'friends') {
+      return 'contacts';
+    } else if (tab === 'friendRequests') {
+      return 'contactRequests';
+    } else {
+      return undefined;
+    }
+  })
 
   constructor() {
     effect(() => {

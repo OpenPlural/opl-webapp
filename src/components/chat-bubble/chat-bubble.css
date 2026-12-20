@@ -1,0 +1,5 @@
+@import '../../styles.css';
+
+.chat-bubble {
+  @apply bg-base-100 text-base-content;
+}

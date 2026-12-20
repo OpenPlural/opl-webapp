@@ -1,7 +1,14 @@
 <app-nav-page-container [footer]="true">
   <main class="flex flex-col pb-10">
-    @for (frontEntry of ongoingFront(); track frontEntry.id) {
-      <app-fronter-list-item [frontEntry]="frontEntry" />
+    @let ongoingFront = this.ongoingFront();
+    @if (ongoingFront.length === 0) {
+      <div class="text-center mt-3 font-light">
+        {{'front.labels.empty' | translate}}
+      </div>
+    } @else {
+      @for (frontEntry of ongoingFront; track frontEntry.id) {
+        <app-fronter-list-item [frontEntry]="frontEntry" />
+      }
     }
   </main>
   <footer class="h-16">

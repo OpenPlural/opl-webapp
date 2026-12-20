@@ -9,6 +9,8 @@ import { SyncService } from '../../../services/SyncService';
 import { IconButton } from '../../../components/icon-button/icon-button';
 import {VERSION} from '../../../environment';
 import {TranslatePipe} from '@ngx-translate/core';
+import { NativeService } from '../../../services/NativeService';
+import { SettingsService } from '../../../services/SettingsService';
 
 @Component({
   selector: 'app-dashboard',
@@ -19,6 +21,8 @@ import {TranslatePipe} from '@ngx-translate/core';
 export class Dashboard {
   private readonly accountService = inject(AccountService);
   private readonly localStorageService = inject(LocalStorageService);
+  private readonly nativeService = inject(NativeService);
+  private readonly settingsService = inject(SettingsService);
   private readonly syncService = inject(SyncService);
 
   protected readonly username = computed(() => this.accountService.account()?.user.name || null);
@@ -27,11 +31,16 @@ export class Dashboard {
   protected readonly syncPending = computed(() => this.localStorageService.dirty());
   protected readonly syncRunning = computed(() => this.syncService.syncInProgress());
   protected readonly virtualSession = computed(() => !!this.accountService.virtualSessionToken());
+  protected readonly renameFriendsToContacts = computed(() => this.settingsService.settings().renameFriendsToContacts);
 
   protected async sync() {
     //if (!this.syncPending() || this.syncRunning()) return;
 
     await this.syncService.fullSync();
+  }
+
+  protected getNativeVersion(): string | undefined {
+    return this.nativeService.getAppVersion();
   }
 
   protected readonly VERSION = VERSION;

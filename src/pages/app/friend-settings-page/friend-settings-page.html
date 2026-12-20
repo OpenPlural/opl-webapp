@@ -46,7 +46,7 @@
     <div class="md:px-32 p-5 pt-0">
       @let privacy = this.privacy();
       @if (privacy) {
-        <app-privacy-bucket-list title="friends.prompts.changePrivacy" [buckets]="privacy" (submitSelection)="updatePrivacy($event)" />
+        <app-privacy-bucket-list [title]="'friends.prompts.' + (renameFriendsToContacts() ? 'changeContactPrivacy' : 'changeFriendPrivacy')" [buckets]="privacy" (submitSelection)="updatePrivacy($event)" />
       } @else {
         <app-loading />
       }

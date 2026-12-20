@@ -1,4 +1,4 @@
-import {Component, computed, ElementRef, input, model, signal, ViewChild} from '@angular/core';
+import {Component, computed, ElementRef, input, model, output, signal, ViewChild} from '@angular/core';
 import {parseMarkdown} from '../../util/Markdown';
 
 @Component({
@@ -12,6 +12,7 @@ export class MarkdownBox {
   readonly editable = input.required<boolean>();
   readonly useTextarea = input<boolean>(true);
   readonly markdown = model.required<string>();
+  readonly finalizeEditing = output<string>();
 
   protected readonly editing = signal<boolean>(false);
 
@@ -49,5 +50,6 @@ export class MarkdownBox {
 
   protected stopEditing() {
     this.editing.set(false);
+    this.finalizeEditing.emit(this.markdown());
   }
 }

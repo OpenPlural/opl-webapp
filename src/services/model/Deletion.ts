@@ -1,5 +1,6 @@
 export interface Deletion {
   id: bigint;
-  resourceId: bigint;
+  localId: bigint;
+  resourceId: bigint | null;
   resourceType: string;
 }

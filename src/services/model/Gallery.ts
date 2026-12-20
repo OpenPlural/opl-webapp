@@ -1,9 +1,10 @@
 import { MemberId } from './Member';
 import { truncateCurrentDate } from '../../util/DateTruncate';
 import { generateLocalId } from '../../util/IdGenerator';
-import { FolderId } from './Folder';
 
 export type PhotoAlbumId = bigint;
+
+export const PHOTO_ALBUM_DELETION_TYPE = 'photo-album';
 
 export interface PhotoAlbum {
   id: PhotoAlbumId;

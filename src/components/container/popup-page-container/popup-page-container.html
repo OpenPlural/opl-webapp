@@ -1,4 +1,4 @@
-<app-page-container [footer]="footer()">
+<app-page-container [footer]="footer()" (clickBackground)="clickBackground.emit()">
   <header class="navbar">
     <div class="inline-flex justify-start">
       <app-vertical-center>

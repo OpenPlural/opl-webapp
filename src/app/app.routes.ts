@@ -33,6 +33,9 @@ import { PollEdit } from '../pages/app/poll-edit/poll-edit';
 import { Poll } from '../pages/app/poll/poll';
 import { Analytics } from '../pages/app/analytics/analytics';
 import { Pluralkit } from '../pages/app/pluralkit/pluralkit';
+import { VirtualLogin } from '../pages/virtual-login/virtual-login';
+import { Chats } from '../pages/app/chats/chats';
+import { Chat } from '../pages/app/chat/chat';
 
 export const appRoutes: Routes = [
   {
@@ -66,6 +69,13 @@ export const appRoutes: Routes = [
     component: Analytics,
     data: { name: 'navigation.analytics', systemNavigable: true }
   }, {
+    path: 'chats',
+    component: Chats,
+    data: { name: 'navigation.chat', systemNavigable: true }
+  }, {
+    path: 'chat/:id',
+    component: Chat
+  }, {
     path: 'polls',
     component: Polls,
     data: { name: 'navigation.polls', systemNavigable: true }
@@ -78,7 +88,7 @@ export const appRoutes: Routes = [
   }, {
     path: 'friends',
     component: Friends,
-    data: { name: 'navigation.friends', navigable: true }
+    data: { friendName: 'navigation.friends', contactName: 'navigation.contacts', navigable: true }
   }, {
     path: 'friend/:id',
     component: FriendPage
@@ -135,9 +145,13 @@ export const appRoutes: Routes = [
     component: DataExport,
     data: { name: 'navigation.dataExport', format: 'openPlural' }
   }, {
-    path: 'pluralkit',
+    path: 'pluralkit/import',
     component: Pluralkit,
-    data: { name: 'navigation.pluralkit' }
+    data: { name: 'navigation.pluralkit', direction: 'Pull' }
+  }, {
+    path: 'pluralkit/export',
+    component: Pluralkit,
+    data: { name: 'navigation.pluralkit', direction: 'Push' }
   }, {
     path: 'mass-delete',
     component: MassDelete,
@@ -178,6 +192,10 @@ export const routes: Routes = [
       }, {
         path: 'reset-password',
         component: ResetPassword
+      },
+      {
+        path: 'virtual',
+        component: VirtualLogin
       }
     ]
   }

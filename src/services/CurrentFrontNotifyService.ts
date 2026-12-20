@@ -1,5 +1,6 @@
 import {computed, inject, Injectable} from '@angular/core';
 import {SettingsService} from './SettingsService';
+import {NotificationService} from './NotificationService';
 import {LocalStorageService} from './LocalStorageService';
 import {toSignal} from '@angular/core/rxjs-interop';
 import {TranslateService} from '@ngx-translate/core';
@@ -8,6 +9,7 @@ import {TranslateService} from '@ngx-translate/core';
 export class CurrentFrontNotifyService {
   private readonly translate = inject(TranslateService);
   private readonly localStorageService = inject(LocalStorageService);
+  private readonly notificationService = inject(NotificationService);
   private readonly settingsService = inject(SettingsService);
 
   private readonly currentFront = toSignal<string>(this.translate.getStreamOnTranslationChange('front.labels.current'), {
@@ -29,30 +31,17 @@ export class CurrentFrontNotifyService {
       if (!title) return;
 
       const body = frontNames.join(', ');
-      await this.sendNotification(title, body);
+
+      const settings = this.settingsService.settings();
+      if (!settings.currentFrontNotify) return;
+
+      await this.notificationService.sendNotification(title, body, {
+        tag: 'current-front',
+        kind: 'current-front',
+        binding: 'notifyCurrentFront',
+        silent: true,
+        renotify: false,
+      });
     }
-  }
-
-  private async sendNotification(title: string, body: string) {
-    const settings = this.settingsService.settings();
-    if (!settings.currentFrontNotify) return;
-
-    if (!Notification || Notification.permission !== 'granted') return;
-    if (!('serviceWorker' in navigator)) return;
-
-    const swr = await navigator.serviceWorker.ready;
-    await swr.showNotification(title, {
-      body,
-      lang: settings.language,
-      tag: 'current-front',
-      icon: '/icons/icon192.png',
-      badge: '/icons/icon-transparent.png',
-      data: {
-        kind: 'current-front'
-      },
-      silent: true,
-      // @ts-ignore
-      renotify: false,
-    });
   }
 }

@@ -3,7 +3,7 @@
     <ng-content select="header"></ng-content>
   </div>
   @let scrollable = this.scrollable();
-  <div class="flex-1" [class.overflow-y-auto]="scrollable" cdkScrollable [class.scroll-container]="footer()">
+  <div class="flex-1" [class.overflow-y-auto]="scrollable" cdkScrollable [class.scroll-container]="footer()" (click)="clickBackground.emit()" #container>
     <ng-content select="main"></ng-content>
   </div>
   @if (footer()) {

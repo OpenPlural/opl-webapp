@@ -4,11 +4,20 @@
     "loading": "Open Plural se učitava, molim Vas da čekajte…",
     "language": "Izaberite svoj jezik",
     "update": "Ažuriraj na {version}",
-    "version": "Verzija {version}"
+    "version": "Verzija {version}",
+    "staging": "Koristite nestabilnu verziju Open Plural-a ({branch})"
+  },
+  "native": {
+    "version": "Nativna verzija {version}"
   },
   "sync": {
     "failed": "Sinhronizacija nije uspela",
     "finished": "Uspešno sinhronizovano",
+    "front": {
+      "failed": "Sinhronizacija fronta nije uspela",
+      "finished": "Uspešno sinhronizovano front",
+      "retry": "Sinhronizacija fronta nije dovršena. Ponavljanje…"
+    },
     "trigger": "Sinhronizuj"
   },
   "error": {
@@ -41,7 +50,7 @@
     },
     "reorder": {
       "start": "Počni preurediti",
-      "stop": "Zaustavi preurediti"
+      "stop": "Završi preurediti"
     }
   },
   "confirm": {
@@ -67,7 +76,7 @@
     "pronouns": "Zamenice",
     "description": "Opis",
     "customFields": "Prilagođena polja",
-    "emoji": "Emotikon",
+    "emoji": "Emoji",
     "color": "Boja",
     "avatarUrl": "URL avatara",
     "photoUrl": "URL slike",
@@ -95,11 +104,16 @@
     "customFront": "Prilagođen front",
     "frontHistory": "Istorija fronta",
     "analytics": "Analitika",
+    "frontCount": "Broj fronta",
+    "frontTime": "Vreme fronta",
     "chat": "Razgovor",
     "polls": "Ankete",
     "friends": "Prijatelji",
     "friendRequests": "Zahtevi za prijateljstvo",
     "friendSettings": "Podešavanja za prijatelja",
+    "contacts": "Kontakti",
+    "contactRequests": "Zahtevi za kontakat",
+    "contactSettings": "Podešavanja za kontakat",
     "account": "Nalog",
     "privacyBuckets": "Kante za privatnost",
     "customFields": "Prilagođena polja",
@@ -162,6 +176,11 @@
           "moveUp": "Pomeri sliku nagore",
           "moveDown": "Pomeri sliku nadole"
         }
+      },
+      "messageBoard": {
+        "selectAuthor": "Izaberi autora poruke",
+        "formulateText": "Formuliši tekst poruke",
+        "markRead": "Označi kao pročitano"
       }
     },
     "prompts": {
@@ -180,8 +199,17 @@
       "options": {
         "archived": {
           "name": "Arhiviran",
-          "description": "Ne videte arhivirane članove u normalnoj listi članova, osim kada ih tražite"
+          "description": "Ne vidite arhivirane članove u normalnoj listi članova, osim kada ih tražite"
         }
+      },
+      "messageBoard": {
+        "unreadMessages": {
+          "title": "Nepročitane poruke",
+          "text": "{memberName} ima {count, plural, one {# nepročitanu poruku} few {# nepročitane poruke} other {# nepročitanih poruka}} na svojoj tabli."
+        },
+        "message": "Poruka",
+        "empty": "Nema poruka na tabli ovog člana.",
+        "unread": "Nepročitano"
       }
     }
   },
@@ -193,6 +221,9 @@
       "changeMember": "Promeni frontera",
       "create": "Kreiraj unos fronta",
       "delete": "Izbriši unos fronta"
+    },
+    "prompts": {
+      "delete": "Da li zaista želite da izbrišete ovaj unos fronta?"
     },
     "labels": {
       "empty": "Trenutno niko nije na frontu.",
@@ -228,6 +259,9 @@
         "datetime": "Datum & Doba dana",
         "daymonth": "Dan & Mesec",
         "namedscale": "Imenovana skala"
+      },
+      "namedscale": {
+        "labels": "Oznake"
       }
     }
   },
@@ -261,13 +295,36 @@
       }
     }
   },
+  "chat": {
+    "actions": {
+      "channel": {
+        "create": "Kreiraj kanal",
+        "delete": "Izbriši kanal",
+        "rename": "Preimenuj kanal"
+      },
+      "message": {
+        "send": "Pošalji poruku",
+        "edit": "Uredi poruku",
+        "delete": "Izbriši poruku"
+      },
+      "changeMember": "Promeni člana"
+    },
+    "prompts": {
+      "deleteChat": "Da li zaista želite da izbrišete kanal {chatName}?",
+      "deleteMessage": "Da li zaista želite da izbrišete ovu poruku?"
+    },
+    "labels": {
+      "edited": "Uređeno u {date}"
+    }
+  },
   "pluralkit": {
     "actions": {
-      "link": "Poveži PluralKit",
-      "sync": {
-        "push": "Sinhronizuj sa PluralKit-om",
-        "pull": "Uvezi iz PluralKit-a"
-      }
+      "push": "Izvezi u PluralKit",
+      "pull": "Uvezi iz PluralKit-a"
+    },
+    "prompts": {
+      "push": "Da li zaista želite da izvezete članove u PluralKit? Ovo će prebrisati postojeće profile na PluralKit-u.",
+      "pull": "Da li zaista želite da uvezete članove iz PluralKit-a? Ovo će prebrisati postojeće profile na Open Plural-u."
     },
     "labels": {
       "token": "PluralKit Token",
@@ -291,26 +348,30 @@
       "delete": "Da li zaista želite da izbrišete kantu {bucketName}?"
     },
     "labels": {
-      "assignedFriends": "Dodeljeno {count, plural, one {# prijatelju} other {# prijateljima}}"
+      "assignedFriends": "Dodeljeno {count, plural, one {# prijatelju} other {# prijateljima}}",
+      "assignedContacts": "Dodeljeno {count, plural, one {# kontaktu} other {# kontaktima}}"
     }
   },
   "friends": {
     "actions": {
-      "changeCode": "Promeni kod prijateljstva",
-      "unfriend": "Ukloni prijatelja",
+      "changeFriendCode": "Promeni kod prijateljstva",
+      "changeContactCode": "Promeni kod za kontakte",
+      "unfriend": "Ukloni",
       "requests": {
-        "send": "Pošalji zahtev za prijateljstvo",
-        "cancel": "Otkaži zahtev za prijateljstvo",
-        "accept": "Prihvati zahtev za prijateljstvo",
-        "decline": "Odbijaj zahtev za prijateljstvo"
+        "send": "Pošalji zahtev",
+        "cancel": "Otkaži zahtev",
+        "accept": "Prihvati zahtev",
+        "decline": "Odbijaj zahtev"
       }
     },
     "prompts": {
-      "changePrivacy": "Izaberite koje kante ovi prijatelj može da vidi",
-      "unfriend": "Da li zaista želite da ukloni prijatelja {friendName}?"
+      "changeFriendPrivacy": "Izaberite koje kante ovaj prijatelj može da vidi",
+      "changeContactPrivacy": "Izaberite koje kante ovaj kontakt može da vidi",
+      "unfriend": "Da li zaista želite da uklonite {friendName}?"
     },
     "labels": {
-      "code": "Kod prijateljstva",
+      "friendCode": "Kod prijateljstva",
+      "contactCode": "Kod za kontakte",
       "notifyMe": "Dobijajte obavesti čim se promene fronteri",
       "notifyReplacing": "Zameni starije obavesti o frontu",
       "fronters": "Fronteri",
@@ -400,7 +461,7 @@
       "notificationsUnsupported": "Ovaj pregledač ne podržava obavesti",
       "loadAvatars": {
         "name": "Učitaj avatare",
-        "description": "Kada je aktivirano, moći ćete da videte avatare fascikla, članova i prijatelja"
+        "description": "Kada je aktivirano, moći ćete da vidite avatare fascikla, članova i drugih korisnika"
       },
       "useNativeColorPicker": {
         "name": "Koristi nativni odabirač boja",
@@ -413,6 +474,10 @@
       "useNavMenu": {
         "name": "Koristi meni za navigaciju",
         "description": "Kada je aktivirano, dugme u gornjoj traci otvara meni za navigaciju"
+      },
+      "renameFriendsToContacts": {
+        "name": "Preimenuj prijatelje u kontakte",
+        "description": "Kada je aktivirano, aplikacija zamenjuje terminologiju prijatelja sa kontaktima"
       },
       "customSortEditor": {
         "name": "Prikaži uređivač za sortiranje",
@@ -483,7 +548,7 @@
   },
   "social": {
     "text": {
-      "discord": "Ovo je naša glavna zajednica. Ovde možete postavljati pitanja, davati povratne informacije i ćaskati sa drugim ljudima. Takođe objavljujemo evidenciju promena ažuriranja, informacije o prekide rada servera i druge važne informacije.",
+      "discord": "Ovo je naša glavna zajednica. Ovde možete postavljati pitanja, davati povratne informacije i ćaskati sa drugim ljudima. Takođe objavljujemo zapisnik promena ažuriranja, informacije o prekidima rada servera i druge važne informacije.",
       "stoat": "Ovo je alternativa Diskordu. Većina kanala na ovom serveru je povezana sa Diskord serverom.",
       "github": "Ovde se nalazi kod za Open Plural. Ako ste programer, možete doprineti projektu ovde."
     }

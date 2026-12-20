@@ -7,10 +7,11 @@ import { Router } from '@angular/router';
 import { LocalStorageService } from '../../../services/LocalStorageService';
 import { FronterListItem } from '../../../components/list-item/fronter-list-item/fronter-list-item';
 import {compareCustomSort} from '../../../util/CustomSort';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-fronters',
-  imports: [NavPageContainer, Pager, ToggleIconButton, VerticalCenter, FronterListItem],
+  imports: [NavPageContainer, Pager, ToggleIconButton, VerticalCenter, FronterListItem, TranslatePipe],
   templateUrl: './fronters.html',
 })
 export class Fronters {

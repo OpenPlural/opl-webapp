@@ -17,6 +17,7 @@ import { VERSION } from '../environment';
 import { forgetRememberedSearch } from '../util/RememberSearch';
 import { IconButton } from '../components/icon-button/icon-button';
 import { VerticalCenter } from '../components/vertical-center/vertical-center';
+import { forgetRememberedFriendUserInfo } from '../util/RememberFriend';
 
 @Component({
   selector: 'app-root',
@@ -41,13 +42,8 @@ export class App implements OnInit {
   protected readonly update = signal<string | null>(null);
   protected readonly updating = signal(false);
 
-  protected readonly installed = computed(
-    () => !!('serviceWorker' in navigator && navigator.serviceWorker.controller),
-  );
-  protected readonly ready = computed(
-    () =>
-      this.storagePersistRequested() && this.initialSyncDone() && this.localStorageService.ready(),
-  );
+  protected readonly installed = computed(() => !!('serviceWorker' in navigator && navigator.serviceWorker.controller));
+  protected readonly ready = computed(() => this.storagePersistRequested() && this.initialSyncDone() && this.localStorageService.ready());
   protected readonly toasts = computed(() => this.toastService.toasts());
   protected readonly languageCode = computed(() => {
     const lang = this.settingsService.settings().language;
@@ -58,6 +54,8 @@ export class App implements OnInit {
     }
     return;
   });
+
+  private initialSyncTriggered = false;
 
   constructor() {
     hookOnDataDeletion(async () => {
@@ -70,7 +68,6 @@ export class App implements OnInit {
       const accountReady = this.accountService.ready();
       const settingsReady = this.settingsService.ready();
       if (storagePersistRequested && localStorageReady && accountReady && settingsReady) {
-        this.currentFrontNotifyService.triggerNotificationUpdate();
         this.initialSync();
       }
     });
@@ -87,6 +84,9 @@ export class App implements OnInit {
         ) {
           forgetRememberedPath();
           forgetRememberedSearch();
+        }
+        if (!event.url.startsWith("/app/friend/")) {
+          forgetRememberedFriendUserInfo();
         }
       }
     });
@@ -122,7 +122,9 @@ export class App implements OnInit {
   }
 
   private initialSync() {
-    if (this.initialSyncDone()) return;
+    if (this.initialSyncTriggered || this.initialSyncDone()) return;
+    this.initialSyncTriggered = true;
+
     if (!this.accountService.account()) {
       Promise.resolve().then(() => this.initialSyncDone.set(true));
       return;
@@ -131,6 +133,7 @@ export class App implements OnInit {
     this.syncService
       .fullSync()
       .then(() => {
+        this.currentFrontNotifyService.triggerNotificationUpdate();
         this.initialSyncDone.set(true);
       })
       .catch((err) => {

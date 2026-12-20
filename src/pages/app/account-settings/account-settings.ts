@@ -65,6 +65,7 @@ export class AccountSettings implements OnInit {
     const archivedCount = members.filter((m) => m.archived).length;
     return { count, archivedCount };
   });
+  protected readonly renameFriendsToContacts = computed(() => this.settingsService.settings().renameFriendsToContacts);
 
   protected readonly avatarUrl = signal<string | null>(null);
   protected readonly description = signal<string>('');

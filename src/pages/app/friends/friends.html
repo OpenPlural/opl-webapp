@@ -1,9 +1,9 @@
 <app-nav-page-container [fab]="true" (fabAction)="openDialog('friendCodePrompt')">
   <main>
     @let tab = selectedTab();
-    <app-pager [currentPage]="tab" placement="top-29" rounding="rounded-b-lg" justify="justify-between">
-      <app-toggle-icon-button name="navigation.friends" icon="fa-address-book" size="fa-lg" [toggled]="tab === 'friends'" (toggle)="selectedTab.set('friends')" />
-      <app-toggle-icon-button name="navigation.friendRequests" icon="fa-expand" size="fa-lg" [toggled]="tab === 'friendRequests'" (toggle)="selectedTab.set('friendRequests')" />
+    <app-pager [currentPage]="tab" [overridePageTitle]="overridePageTitle()" placement="top-29" rounding="rounded-b-lg" justify="justify-between">
+      <app-toggle-icon-button [name]="renameFriendsToContacts() ? 'navigation.contacts' : 'navigation.friends'" icon="fa-address-book" size="fa-lg" [toggled]="tab === 'friends'" (toggle)="selectedTab.set('friends')" />
+      <app-toggle-icon-button [name]="renameFriendsToContacts() ? 'navigation.contactRequests' : 'navigation.friendRequests'" icon="fa-expand" size="fa-lg" [toggled]="tab === 'friendRequests'" (toggle)="selectedTab.set('friendRequests')" />
     </app-pager>
     <div class="mt-10">
       @if (tab === 'friends') {
@@ -70,4 +70,4 @@
   </main>
   <i class="fa fa-plus"></i>
 </app-nav-page-container>
-<app-popup-input dialogId="friendCodePrompt" title="friends.actions.requests.send" label="friends.labels.code" (submitValue)="sendFriendRequest($event)" />
+<app-popup-input dialogId="friendCodePrompt" title="friends.actions.requests.send" [label]="'friends.labels.' + (renameFriendsToContacts() ? 'contactCode' : 'friendCode')" (submitValue)="sendFriendRequest($event)" />

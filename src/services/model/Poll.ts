@@ -5,6 +5,9 @@ import { truncateCurrentDate, truncateDate } from '../../util/DateTruncate';
 export type PollId = bigint;
 export type PollAnswerId = bigint;
 
+export const POLL_DELETION_TYPE = 'poll';
+export const POLL_ANSWER_DELETION_TYPE = 'poll-answer';
+
 export interface Poll {
   id: PollId;
   remoteId: PollId | null;

@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
 import { Location } from '@angular/common';
@@ -19,6 +19,8 @@ import { CustomFieldDataUpdate, MemberCustomFieldsPage } from '../member-custom-
 import { FolderId } from '../../../services/model/Folder';
 import { truncateCurrentDate } from '../../../util/DateTruncate';
 import { MemberFrontHistoryPage } from '../member-front-history-page/member-front-history-page';
+import { MemberMessageBoardPage } from '../member-message-board-page/member-message-board-page';
+import { MemberNotesPage } from '../member-notes-page/member-notes-page';
 import { compareCustomSort, sortNestedFolders } from '../../../util/CustomSort';
 import { MemberGallery } from '../../../components/member-gallery/member-gallery';
 import { CdkScrollable } from '@angular/cdk/scrolling';
@@ -37,6 +39,8 @@ import { nullableField } from '../../../util/NullString';
     MemberOptionsPage,
     MemberCustomFieldsPage,
     MemberFrontHistoryPage,
+    MemberMessageBoardPage,
+    MemberNotesPage,
     MemberGallery,
     CdkScrollable,
   ],
@@ -48,6 +52,8 @@ export class MemberPage {
   private readonly route = inject(ActivatedRoute);
   private readonly localStorageService = inject(LocalStorageService);
   private readonly syncService = inject(SyncService);
+
+  private readonly messageBoard = viewChild(MemberMessageBoardPage);
 
   protected readonly selectedTab = signal<
     'profile' | 'gallery' | 'customFields' | 'messageBoard' | 'frontHistory' | 'notes' | 'options'
@@ -163,6 +169,10 @@ export class MemberPage {
     }
 
     this.location.back();
+  }
+
+  protected startCreatingBoardMessage() {
+    this.messageBoard()?.startCreatingBoardMessage();
   }
 
   protected readonly openDialog = openDialog;
