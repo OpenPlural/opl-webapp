@@ -859,7 +859,14 @@ export class LocalStorageService {
       }
     }
     if (WARN_NON_PERSISTENT) {
-      alert('Your browser has denied us persistent storage!\n\nIf this warning shows up repeatedly, please check your browser settings to allow persistent storage for this site. Until then, your data might be cleared by the browser when it needs to free up space.');
+      if ('serviceWorker' in navigator) {
+        const registration = await navigator.serviceWorker.getRegistration();
+        if (registration && registration.active) {
+          alert('The browser has denied us persistent storage!\n\nPlease check your browser settings to allow persistent storage for this site. Until then, your data might be cleared by the browser when it needs to free up space.');
+          return;
+        }
+      }
+      alert('The browser has denied us persistent storage!\n\nIn most cases, this can be resolved by installing this website. If you\'re unsure how to install it, search for options such as "Install" or "Add to Homescreen" in your browser. Until then, your data might be cleared by the browser when it needs to free up space.');
     }
   }
 }
