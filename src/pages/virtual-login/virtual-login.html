@@ -4,7 +4,7 @@
   <form (submit)="virtualLogin($event)">
     <div class="px-2 w-full join join-horizontal">
       <label class="grow input input-lg join-item">
-        <input type="text" name="token" required>
+        <input type="text" name="token" maxlength="16500" required>
       </label>
 
       @let loading = this.loading();
