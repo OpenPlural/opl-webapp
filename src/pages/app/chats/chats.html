@@ -32,7 +32,7 @@
 </app-nav-page-container>
 
 <app-popup-input dialogId="chatNamePrompt" title="chat.actions.channel.create" label="fields.name" (submitValue)="createChat($event)" />
-<app-popup-input dialogId="chatRenamePrompt" [initialValue]="editingChat()?.name || ''" title="chat.channel.actions.rename" label="fields.name" (submitValue)="renameChat($event)" />
+<app-popup-input dialogId="chatRenamePrompt" [initialValue]="editingChat()?.name || ''" title="chat.actions.channel.rename" label="fields.name" (submitValue)="renameChat($event)" />
 <app-popup-confirm dialogId="chatDeletePrompt" title="chat.actions.channel.delete" (confirm)="deleteChat()">
   {{'chat.prompts.deleteChat' | translate:{ chatName: editingChat()?.name } }}
 </app-popup-confirm>
