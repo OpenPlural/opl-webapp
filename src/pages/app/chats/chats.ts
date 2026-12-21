@@ -48,6 +48,15 @@ export class Chats {
       const lastMessage =
         chatMessages
           .filter((m) => m.chatId === c.id)
+          .map((m) => {
+            if (m.content.length > 100) {
+              return {
+                ...m,
+                content: m.content.substring(0, 99) + '…',
+              }
+            }
+            return m;
+          })
           .sort((a, b) => compareDates(a.sentAt, b.sentAt))
           .pop() || null;
       const messageSender = lastMessage
