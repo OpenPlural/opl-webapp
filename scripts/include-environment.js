@@ -25,9 +25,9 @@ function makeEnvironment() {
   }
   branch = branch.substring(16);
   return {
-    VERSION: packageJson.version,
     BRANCH: branch,
     IS_STAGING: branch !== 'master',
+    VERSION: packageJson.version,
     WEBSITE_URL: 'https://openplural.webbiii.cc',
   };
 }
