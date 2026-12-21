@@ -7,7 +7,7 @@
     <ul cdkDropList cdkDropListAutoScrollStep="20" [cdkDropListDisabled]="!editing()" (cdkDropListDropped)="reorderChats($event)">
       @for (chat of chats; track chat.id) {
         <li cdkDrag class="flex mx-2 mt-2">
-          <button type="button" class="grow flex justify-start btn btn-soft font-medium transition-none h-auto py-2" (click)="gotoChat(chat.id)">
+          <button type="button" class="grow flex justify-start btn btn-soft font-medium transition-none w-full h-auto py-2" (click)="gotoChat(chat.id)">
             <i class="fa fa-hashtag fa-lg mr-1"></i>
             <app-vertical-center class="grow text-left">
               <p class="wrap-anywhere">{{chat.name}}</p>
