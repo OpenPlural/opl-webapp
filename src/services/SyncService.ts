@@ -225,6 +225,7 @@ export class SyncService {
         syncResponse.delete?.folders,
         syncResponse.assign?.folders,
         syncResponse.update?.folders,
+        'parentId',
         (folder) => translateFolder(this.localStorageService, syncResponse.update?.folders || [], folder, 'id'),
         async (folder) => await this.localStorageService.addFolder(folder),
         async (folder) => await this.localStorageService.updateFolder(folder),
@@ -236,6 +237,7 @@ export class SyncService {
         syncResponse.delete?.members,
         syncResponse.assign?.members,
         syncResponse.update?.members,
+        null,
         (member) => translateMember(this.localStorageService, member, 'id'),
         async (member) => await this.localStorageService.addMember(member),
         async (member) => await this.localStorageService.updateMember(member),
@@ -247,6 +249,7 @@ export class SyncService {
         syncResponse.delete?.memberBoardMessages,
         syncResponse.assign?.memberBoardMessages,
         syncResponse.update?.memberBoardMessages,
+        null,
         (message) => translateMemberBoardMessage(this.localStorageService, message, 'id'),
         async (message) => await this.localStorageService.addMemberBoardMessage(message),
         async (message) => await this.localStorageService.updateMemberBoardMessage(message),
@@ -258,6 +261,7 @@ export class SyncService {
         syncResponse.delete?.memberNotes,
         syncResponse.assign?.memberNotes,
         syncResponse.update?.memberNotes,
+        null,
         (note) => translateMemberNote(this.localStorageService, note, 'id'),
         async (note) => await this.localStorageService.addMemberNote(note),
         async (note) => await this.localStorageService.updateMemberNote(note),
@@ -269,6 +273,7 @@ export class SyncService {
         syncResponse.delete?.fields,
         syncResponse.assign?.fields,
         syncResponse.update?.fields,
+        null,
         (field) => field,
         async (field) => await this.localStorageService.addCustomField(field),
         async (field) => await this.localStorageService.updateCustomField(field),
@@ -280,6 +285,7 @@ export class SyncService {
         syncResponse.delete?.fieldValues,
         syncResponse.assign?.fieldValues,
         syncResponse.update?.fieldValues,
+        null,
         (value) => translateCustomFieldDataValue(this.localStorageService, value, 'id'),
         async (value) => await this.localStorageService.addCustomFieldValue(value),
         async (value) => await this.localStorageService.updateCustomFieldValue(value),
@@ -291,6 +297,7 @@ export class SyncService {
         syncResponse.delete?.polls,
         syncResponse.assign?.polls,
         syncResponse.update?.polls,
+        null,
         (poll) => poll,
         async (poll) => await this.localStorageService.addPoll(poll),
         async (poll) => await this.localStorageService.updatePoll(poll),
@@ -302,6 +309,7 @@ export class SyncService {
         syncResponse.delete?.pollAnswers,
         syncResponse.assign?.pollAnswers,
         syncResponse.update?.pollAnswers,
+        null,
         (answer) => translatePollAnswer(this.localStorageService, answer, 'id'),
         async (answer) => await this.localStorageService.addPollAnswer(answer),
         async (answer) => await this.localStorageService.updatePollAnswer(answer),
@@ -313,6 +321,7 @@ export class SyncService {
         syncResponse.delete?.photoAlbums,
         syncResponse.assign?.photoAlbums,
         syncResponse.update?.photoAlbums,
+        null,
         (photoAlbum) => translatePhotoAlbum(this.localStorageService, photoAlbum, 'id'),
         async (photoAlbum) => await this.localStorageService.addPhotoAlbum(photoAlbum),
         async (photoAlbum) => await this.localStorageService.updatePhotoAlbum(photoAlbum),
@@ -324,6 +333,7 @@ export class SyncService {
         syncResponse.delete?.chatChannels,
         syncResponse.assign?.chatChannels,
         syncResponse.update?.chatChannels,
+        null,
         (chat) => chat,
         async (chat) => await this.localStorageService.addChat(chat),
         async (chat) => await this.localStorageService.updateChat(chat),
@@ -335,6 +345,7 @@ export class SyncService {
         syncResponse.delete?.chatMessages,
         syncResponse.assign?.chatMessages,
         syncResponse.update?.chatMessages,
+        null,
         (chatMessage) => translateChatMessage(this.localStorageService, chatMessage, 'id'),
         async (chatMessage) => await this.localStorageService.addChatMessage(chatMessage),
         async (chatMessage) => await this.localStorageService.updateChatMessage(chatMessage),
@@ -454,6 +465,7 @@ export class SyncService {
     remove: bigint[] | undefined,
     assign: bigint[] | undefined,
     update: T[] | undefined,
+    selfReferenceField: string | null,
     translateRemoteItem: (item: T) => T,
     createLocal: (item: T) => Promise<void>,
     updateLocal: (item: T) => Promise<void>,
@@ -474,26 +486,64 @@ export class SyncService {
     }
 
     if (update) {
-      await Promise.all(
-        update.map((serverItem) => {
-          const oldLocalItem = localKnown.find((l) => l.remoteId === serverItem.id);
-          if (oldLocalItem) {
+      if (selfReferenceField) {
+        const updateItems = update.filter((serverItem) => localKnown.some((l) => l.remoteId === serverItem.id));
+        const createItems = update.filter((serverItem) => !localKnown.some((l) => l.remoteId === serverItem.id));
+
+        await Promise.all(
+          updateItems.map((serverItem) => {
+            const oldLocalItem = localKnown.find((l) => l.remoteId === serverItem.id)!;
             const localItem = translateRemoteItem({
               ...serverItem,
               remoteId: serverItem.id,
               id: oldLocalItem.id,
             });
             return updateLocal(localItem);
-          } else {
+          }),
+        );
+
+        let processed: bigint[] = [];
+        while (true) {
+          // @ts-ignore
+          const currentItem = createItems.find((serverItem) => !processed.includes(serverItem.id) && (!serverItem[selfReferenceField] || processed.includes(serverItem[selfReferenceField])));
+          if (currentItem) {
             const localItem = translateRemoteItem({
-              ...serverItem,
-              remoteId: serverItem.id,
+              ...currentItem,
+              remoteId: currentItem.id,
               id: generateLocalId(),
             });
-            return createLocal(localItem);
+            await createLocal(localItem);
+            processed.push(currentItem.id);
+          } else {
+            break;
           }
-        }),
-      );
+        }
+
+        if (processed.length < createItems.length) {
+          throw new Error('Could not process all items with self-references (' + selfReferenceField + '). There may be a circular reference.');
+        }
+      } else {
+        await Promise.all(
+          update.map((serverItem) => {
+            const oldLocalItem = localKnown.find((l) => l.remoteId === serverItem.id);
+            if (oldLocalItem) {
+              const localItem = translateRemoteItem({
+                ...serverItem,
+                remoteId: serverItem.id,
+                id: oldLocalItem.id,
+              });
+              return updateLocal(localItem);
+            } else {
+              const localItem = translateRemoteItem({
+                ...serverItem,
+                remoteId: serverItem.id,
+                id: generateLocalId(),
+              });
+              return createLocal(localItem);
+            }
+          }),
+        );
+      }
     }
 
     if (remove) {
