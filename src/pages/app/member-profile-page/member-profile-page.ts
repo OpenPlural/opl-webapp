@@ -12,6 +12,7 @@ import { FolderTree } from '../../../components/folder-tree/folder-tree';
 import {MarkdownBox} from '../../../components/markdown-box/markdown-box';
 import {SettingsService} from '../../../services/SettingsService';
 import { PopupAvatar } from '../../../components/popup-avatar/popup-avatar';
+import { compareCustomSort } from '../../../util/CustomSort';
 
 @Component({
   selector: 'app-member-profile-page',
@@ -30,9 +31,10 @@ export class MemberProfilePage implements OnInit {
   readonly updateFolders = output<FolderId[]>();
   readonly openGallery = output();
 
-  protected readonly rootFolders = computed(() =>
-    this.editSelectableFolders().filter((f) => !f.parentId),
-  );
+  protected readonly rootFolders = computed(() => {
+    const folders = [...this.editSelectableFolders().filter((f) => !f.parentId)];
+    return folders.sort((a, b) => compareCustomSort(a, b));
+  });
   protected readonly customSortEditor = computed(
     () => this.settingsService.settings().customSortEditor,
   );
