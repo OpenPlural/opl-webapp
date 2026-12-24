@@ -602,12 +602,12 @@ export class SyncService {
     }
 
     for (const localEntry of localFront) {
-      if (!remoteFront.find((f) => f.id === localEntry.remoteId)) {
-        if (localEntry.endedAt && localEntry.remoteId) {
+      if (localEntry.remoteId) {
+        if (!remoteFront.find((f) => f.id === localEntry.remoteId)) {
           await this.localStorageService.removeFrontEntry(localEntry.id);
-        } else {
-          frontSyncRequired = true;
         }
+      } else {
+        frontSyncRequired = true;
       }
     }
     return frontSyncRequired;
