@@ -12,6 +12,11 @@ export function compareDates(a: string, b: string): number {
 }
 
 export function sortNestedFolders(folders: Folder[]): Folder[] {
+  const idMap = new Map<FolderId, Folder>();
+  for (const folder of folders) {
+    idMap.set(folder.id, folder);
+  }
+
   function getFolderPath(folder: Folder): Folder[] {
     const visited = new Set<FolderId>();
     const path: Folder[] = [];
@@ -23,7 +28,7 @@ export function sortNestedFolders(folders: Folder[]): Folder[] {
       visited.add(current.id);
       path.push(current);
       if (current.parentId) {
-        current = folders.find((f) => f.id === current!.parentId);
+        current = idMap.get(current.parentId);
       } else {
         break;
       }
