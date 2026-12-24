@@ -108,14 +108,12 @@ export class SyncService {
         if (frontSyncRetrying) {
           this.toastService.sendToast(frontSyncRetrying, 'alert-warning');
         }
-        await this.fullSync(recurse + 1);
+        await this.frontSync(recurse + 1);
       }
     }
 
-    if (!frontSyncRequired) {
-      console.log('[SyncService] Trying full sync after front sync failure...');
-      await this.fullSync(recurse + 1);
-    }
+    console.log('[SyncService] Trying full sync after front sync failure...');
+    await this.fullSync();
   }
 
   async fullSync(recurse: number = 0): Promise<void> {
@@ -386,7 +384,7 @@ export class SyncService {
           this.localStorageService.markDirty();
           this.fullSync(recurse + 1);
         } else if (frontSyncRequired) {
-          this.frontSync(recurse + 1);
+          this.frontSync();
         }
       }, 50);
     }
@@ -604,12 +602,12 @@ export class SyncService {
     }
 
     for (const localEntry of localFront) {
-      if (!remoteFront.find((f) => f.id === localEntry.remoteId)) {
-        if (localEntry.endedAt && localEntry.remoteId) {
+      if (localEntry.remoteId) {
+        if (!remoteFront.find((f) => f.id === localEntry.remoteId)) {
           await this.localStorageService.removeFrontEntry(localEntry.id);
-        } else {
-          frontSyncRequired = true;
         }
+      } else {
+        frontSyncRequired = true;
       }
     }
     return frontSyncRequired;
