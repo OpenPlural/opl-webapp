@@ -17,7 +17,13 @@ export function sortNestedFolders(folders: Folder[]): Folder[] {
     idMap.set(folder.id, folder);
   }
 
+  const pathCache = new Map<FolderId, Folder[]>();
   function getFolderPath(folder: Folder): Folder[] {
+    const cachedPath = pathCache.get(folder.id);
+    if (cachedPath) {
+      return cachedPath;
+    }
+
     const visited = new Set<FolderId>();
     const path: Folder[] = [];
     let current: Folder | undefined = folder;
@@ -35,6 +41,7 @@ export function sortNestedFolders(folders: Folder[]): Folder[] {
     }
 
     path.reverse();
+    pathCache.set(folder.id, path);
     return path;
   }
 
