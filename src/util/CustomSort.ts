@@ -12,22 +12,37 @@ export function compareDates(a: string, b: string): number {
 }
 
 export function sortNestedFolders(folders: Folder[]): Folder[] {
-  return folders.sort((a, b) => {
-    const aPath = getFolderPath(a, folders);
-    const bPath = getFolderPath(b, folders);
-    return aPath.localeCompare(bPath);
-  });
-}
-
-function getFolderPath(folder: Folder, folders: Folder[]): string {
-  const ancestors: string[] = [folder.name];
-  let current: Folder | undefined = folder;
-  while (current?.parentId) {
-    const parent: FolderId = current.parentId;
-    current = folders.find((f) => f.id === parent);
-    if (current) {
-      ancestors.unshift(current.name);
+  function getFolderPath(folder: Folder): Folder[] {
+    const visited = new Set<FolderId>();
+    const path: Folder[] = [];
+    let current: Folder | undefined = folder;
+    while (current) {
+      if (visited.has(current.id)) {
+        break;
+      }
+      visited.add(current.id);
+      path.push(current);
+      if (current.parentId) {
+        current = folders.find((f) => f.id === current!.parentId);
+      } else {
+        break;
+      }
     }
+
+    path.reverse();
+    return path;
   }
-  return ancestors.join("/");
+
+  return [...folders].sort((a, b) => {
+    const aPath = getFolderPath(a);
+    const bPath = getFolderPath(b);
+    const sharedPath = Math.min(aPath.length, bPath.length);
+    for (let i = 0; i < sharedPath; i++) {
+      const comparison = compareCustomSort(aPath[i], bPath[i]);
+      if (comparison !== 0) {
+        return comparison;
+      }
+    }
+    return aPath.length - bPath.length;
+  });
 }
