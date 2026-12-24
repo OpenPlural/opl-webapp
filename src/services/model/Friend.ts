@@ -2,6 +2,7 @@ import { UserInfo } from './User';
 
 export interface Friend {
   user: UserInfo;
+  sort: bigint;
   frontText: string;
 }
 
@@ -12,6 +13,7 @@ export interface FriendRequest {
 }
 
 export interface FriendSettings {
+  sort: bigint;
   permissionLevel: bigint;
   notifyMe: boolean;
   notifyWithTag: boolean;

@@ -1,5 +1,6 @@
 @let username = this.username();
 <app-edit-page-container [title]="username || ''" (delete)="openDialog('unfriendPrompt')" (save)="save()">
+  @let sort = this.customSortValue();
   @let permissionLevel = this.permissionLevel();
   @let notifyMe = this.notifyMe();
   @let notifyWithTag = this.notifyWithTag();
@@ -38,6 +39,15 @@
         {{'friends.labels.notifyReplacing' | translate}}
       </span>
     </div>
+    @if (customSortEditor()) {
+      <div class="divider"></div>
+      <div class="grid text-left md:px-32 px-5 py-0">
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend">{{'fields.sort' | translate}}</legend>
+          <input name="sort" type="number" class="w-full input" min="0" max="65535" [value]="sort" (input)="customSortValueChanged($event)" />
+        </fieldset>
+      </div>
+    }
     @let id = this.id();
     @if (id) {
       <app-ids [object]="{id}" />
