@@ -1,6 +1,7 @@
 import { Component, computed, input, output, signal } from '@angular/core';
 import { Folder, FolderId } from '../../services/model/Folder';
 import { FolderListItem } from '../list-item/folder-list-item/folder-list-item';
+import { compareCustomSort } from '../../util/CustomSort';
 
 @Component({
   selector: 'app-folder-tree',
@@ -16,7 +17,8 @@ export class FolderTree {
 
   protected readonly children = computed(() => {
     const folder = this.folder();
-    return this.folders().filter((f) => f.parentId === folder.id);
+    const folders = [...this.folders().filter((f) => f.parentId === folder.id)];
+    return folders.sort((a, b) => compareCustomSort(a, b));
   });
   protected readonly currentSelected = computed(() => this.selected().includes(this.folder().id));
 
