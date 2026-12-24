@@ -31,10 +31,12 @@ export class FriendSettingsPage {
 
   protected readonly username = signal<string | null>(null);
 
+  protected readonly customSortValue = signal<number | null>(null);
   protected readonly permissionLevel = signal<number | null>(null);
   protected readonly notifyMe = signal<boolean | null>(null);
   protected readonly notifyWithTag = signal<boolean | null>(null);
 
+  protected readonly customSortEditor = computed(() => this.settingsService.settings().customSortEditor);
   protected readonly renameFriendsToContacts = computed(() => this.settingsService.settings().renameFriendsToContacts);
 
   readonly privacy = signal<SimplePrivacyBucket[] | null>(null);
@@ -57,6 +59,7 @@ export class FriendSettingsPage {
           this.username.set(username);
         });
         this.webService.getFriendSettings(id).then((settings: FriendSettings) => {
+          this.customSortValue.set(parseInt(settings.sort.toString()));
           this.permissionLevel.set(parseInt(settings.permissionLevel.toString()));
           this.notifyMe.set(settings.notifyMe);
           this.notifyWithTag.set(settings.notifyWithTag);
@@ -117,6 +120,9 @@ export class FriendSettingsPage {
     const id = this.id();
     if (!id) return;
 
+    const sort = this.customSortValue();
+    if (sort === null) return;
+
     const permissionLevel = this.permissionLevel();
     if (permissionLevel === null) return;
 
@@ -127,12 +133,23 @@ export class FriendSettingsPage {
     if (notifyWithTag === null) return;
 
     const settings: FriendSettings = {
+      sort: BigInt(sort),
       permissionLevel: BigInt(permissionLevel),
       notifyMe,
       notifyWithTag,
     };
     await this.webService.updateFriendSettings(id, settings);
     this.location.back();
+  }
+
+  protected customSortValueChanged(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const value = parseInt(input.value);
+    if (!isNaN(value)) {
+      this.customSortValue.set(value);
+    } else {
+      this.customSortValue.set(null);
+    }
   }
 
   protected permissionLevelChanged(event: Event) {

@@ -14,6 +14,7 @@ import { ProfilePicture } from '../../../components/profile-picture/profile-pict
 import { VerticalCenter } from '../../../components/vertical-center/vertical-center';
 import { openDialog } from '../../../util/CommonFunctions';
 import { SettingsService } from '../../../services/SettingsService';
+import { compareCustomSort } from '../../../util/CustomSort';
 
 @Component({
   selector: 'app-friends',
@@ -77,7 +78,7 @@ export class Friends implements OnInit {
 
   protected loadFriends() {
     this.webService.getFriends().then((friends) => {
-      this.friends.set(friends.sort((a, b) => a.user.name.localeCompare(b.user.name)));
+      this.friends.set(friends.sort((a, b) => compareCustomSort({sort: a.sort, name: a.user.name}, {sort: b.sort, name: b.user.name})));
     });
   }
 
