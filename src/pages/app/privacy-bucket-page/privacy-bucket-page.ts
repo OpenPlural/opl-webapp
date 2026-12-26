@@ -143,39 +143,21 @@ export class PrivacyBucketPage implements OnInit {
     const bucket = this.bucket();
     if (!bucket) return;
 
-    const currentBucketMembers = this.bucketMembers();
-    const addMembers = selection.filter((id) => !currentBucketMembers.includes(id));
-    const removeMembers = currentBucketMembers.filter((id) => !selection.includes(id));
     const members = this.localStorageService.members();
+    const memberIds = selection.map((id) => {
+      const member = members.find((member) => member.id === id);
+      if (!member) return null;
+      return member.remoteId;
+    }).filter((id) => id !== null) as bigint[];
 
-    for (const memberId of addMembers) {
-      const member = members.find((member) => member.id === memberId);
-      if (member) {
-        await this.webService.addPrivacyBucketMember(bucket.id, member);
-        this.bucket.update((bucket) => {
-          if (!bucket) return null;
-          return {
-            ...bucket,
-            members: [...bucket.members, memberId],
-          };
-        });
-      }
-    }
-
-    for (const memberId of removeMembers) {
-      const member = members.find((member) => member.id === memberId);
-      if (member) {
-        await this.webService.removePrivacyBucketMember(bucket.id, member);
-        this.bucket.update((bucket) => {
-          if (!bucket) return null;
-          return {
-            ...bucket,
-            members: bucket.members.filter((member) => member !== memberId),
-          };
-        });
-      }
-    }
-
+    await this.webService.editPrivacyBucketMembers(bucket.id, memberIds);
+    this.bucket.update((bucket) => {
+      if (!bucket) return null;
+      return {
+        ...bucket,
+        members: selection,
+      };
+    });
     this.assignMembers.set(false);
   }
 

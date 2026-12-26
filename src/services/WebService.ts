@@ -176,6 +176,10 @@ export class WebService {
     await firstValueFrom(this.http.delete(`${BASE_URL}/api/v1/privacy/${privacyBucketId}/friend/${friendId}`));
   }
 
+  async editPrivacyBucketMembers(privacyBucketId: PrivacyBucketId, memberIds: MemberId[]): Promise<void> {
+    await firstValueFrom(this.http.patch(`${BASE_URL}/api/v1/privacy/${privacyBucketId}/member`, memberIds));
+  }
+
   async getFolderPrivacy(folder: Folder): Promise<SimplePrivacyBucket[]> {
     return firstValueFrom(this.http.get<SimplePrivacyBucket[]>(`${BASE_URL}/api/v1/folder/${folder.remoteId}/privacy`));
   }
