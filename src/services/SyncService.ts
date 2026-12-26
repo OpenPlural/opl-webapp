@@ -505,7 +505,7 @@ export class SyncService {
         let processed: bigint[] = [];
         while (true) {
           // @ts-ignore
-          const currentItem = createItems.find((serverItem) => !processed.includes(serverItem.id) && (!serverItem[selfReferenceField] || processed.includes(serverItem[selfReferenceField])));
+          const currentItem = createItems.find((serverItem) => !processed.includes(serverItem.id) && (!serverItem[selfReferenceField] || processed.includes(serverItem[selfReferenceField]) || localKnown.some((l) => l.remoteId === serverItem[selfReferenceField])));
           if (currentItem) {
             const localItem = translateRemoteItem({
               ...currentItem,
