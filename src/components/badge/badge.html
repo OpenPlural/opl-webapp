@@ -1,0 +1,8 @@
+@let badge = this.badge();
+@let name = 'badges.type.' + badge.translationNode + '.name' | translate;
+@let description = 'badges.type.' + badge.translationNode + '.description' | translate;
+
+<div class="badge text-nowrap font-bold" [style.--badge-color]="badge.backColor" [style.--badge-fg]="badge.frontColor" (click)="showBadgeInfo(description)">
+  <i class="fa fa-lg {{badge.icon}}"></i>
+  {{name}}
+</div>

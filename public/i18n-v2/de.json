@@ -437,6 +437,29 @@
       }
     }
   },
+  "badges": {
+    "actions": {
+      "edit": "Sichtbare Abzeichen bearbeiten"
+    },
+    "type": {
+      "donor": {
+        "name": "Spender",
+        "description": "Hat finanziell zu Open Plural beigetragen"
+      },
+      "developer": {
+        "name": "Entwickler",
+        "description": "Hat zur Entwicklung von Open Plural beigetragen"
+      },
+      "translator": {
+        "name": "Übersetzer",
+        "description": "Hat zur Übersetzung von Open Plural beigetragen"
+      },
+      "earlyAdopter": {
+        "name": "Early Adopter",
+        "description": "War einer der ersten 100 Nutzer von Open Plural"
+      }
+    }
+  },
   "options": {
     "actions": {
       "requestNotificationPermissions": "Benachrichtigungsberechtigungen anfragen"

@@ -353,7 +353,7 @@ export class SyncService {
       );
       frontSyncRequired = await this.syncFront(front, syncResponse.assignFront, syncResponse.front);
 
-      this.accountService.updateAccountFromSync(syncResponse.user, syncResponse.friendCode);
+      this.accountService.updateAccountFromSync(syncResponse.user, syncResponse.badges || [], syncResponse.friendCode);
       if (frontState.repeat) {
         this._syncQueued.set(true);
 

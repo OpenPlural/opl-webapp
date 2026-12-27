@@ -437,6 +437,29 @@
       }
     }
   },
+  "badges": {
+    "actions": {
+      "edit": "Edit shown badges"
+    },
+    "type": {
+      "donor": {
+        "name": "Donor",
+        "description": "Has financially supported Open Plural"
+      },
+      "developer": {
+        "name": "Developer",
+        "description": "Has contributed to the development of Open Plural"
+      },
+      "translator": {
+        "name": "Translator",
+        "description": "Has contributed to the translation of Open Plural"
+      },
+      "earlyAdopter": {
+        "name": "Early Adopter",
+        "description": "Was one of the first 100 users of Open Plural"
+      }
+    }
+  },
   "options": {
     "actions": {
       "requestNotificationPermissions": "Request notification permissions"

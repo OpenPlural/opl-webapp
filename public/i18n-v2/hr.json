@@ -437,6 +437,29 @@
       }
     }
   },
+  "badges": {
+    "actions": {
+      "edit": "Promijeni prikazane značke"
+    },
+    "type": {
+      "donor": {
+        "name": "Donator",
+        "description": "Financijski podrška Open Plural-u"
+      },
+      "developer": {
+        "name": "Programer",
+        "description": "Doprinos razvoju Open Plural-u"
+      },
+      "translator": {
+        "name": "Prevoditelj",
+        "description": "Doprinos prijevodu Open Plural-a"
+      },
+      "earlyAdopter": {
+        "name": "Rani Korisnik",
+        "description": "Jedan od prvih 100 korisnika Open Plural-a"
+      }
+    }
+  },
   "options": {
     "actions": {
       "requestNotificationPermissions": "Zahtijevaj dozvole za obavijesti"

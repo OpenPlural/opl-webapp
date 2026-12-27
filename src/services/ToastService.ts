@@ -3,7 +3,7 @@ import { generateLocalId } from '../util/IdGenerator';
 
 const TOAST_VALIDITY_SUCCESS = 2000;
 const TOAST_VALIDITY_FAULTY = 10000;
-type ToastType = 'alert-warning' | 'alert-error' | 'alert-success';
+type ToastType = 'alert-warning' | 'alert-error' | 'alert-success' | 'alert-info';
 
 @Injectable({ providedIn: 'root' })
 export class ToastService {
@@ -19,7 +19,7 @@ export class ToastService {
 
   sendToast(message: string, type: ToastType) {
     const id = generateLocalId();
-    const validity = Date.now() + (type === 'alert-success' ? TOAST_VALIDITY_SUCCESS : TOAST_VALIDITY_FAULTY);
+    const validity = Date.now() + (type === 'alert-success' || type === 'alert-info' ? TOAST_VALIDITY_SUCCESS : TOAST_VALIDITY_FAULTY);
     this._toasts.update(toasts => [...toasts, { id, message, type, validity }]);
   }
 

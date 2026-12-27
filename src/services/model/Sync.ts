@@ -8,6 +8,7 @@ import { CustomField, CustomFieldDataId, CustomFieldDataValue, CustomFieldId } f
 import { Poll, PollAnswer, PollAnswerId, PollId } from './Poll';
 import { PhotoAlbum, PhotoAlbumId } from './Gallery';
 import { Chat, ChatId, ChatMessage, ChatMessageId } from './Chat';
+import { UserBadge } from './Badge';
 
 export interface SyncRequest {
   time: string;
@@ -20,6 +21,7 @@ export interface SyncRequest {
 export interface SyncResponse {
   time: string;
   user: UserInfo;
+  badges: UserBadge[] | undefined;
   friendCode: string;
   delete: SyncIds | undefined;
   assign: SyncIds | undefined;

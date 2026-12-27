@@ -3,6 +3,7 @@ import {UserInfo} from './model/User';
 import {WebService} from './WebService';
 import {AccountInfo} from './model/Auth';
 import {fromJson, toJson} from '../util/FixedJson';
+import { UserBadge } from './model/Badge';
 
 @Injectable({ providedIn: 'root' })
 export class AccountService {
@@ -56,12 +57,13 @@ export class AccountService {
     this._virtualSessionToken.set(null);
   }
 
-  updateAccountFromSync(user: UserInfo, friendCode: string) {
+  updateAccountFromSync(user: UserInfo, badges: UserBadge[], friendCode: string) {
     this._account.update((account) => {
       if (account) {
         return {
           ...account,
           user,
+          badges,
           friendCode,
         };
       }
@@ -97,6 +99,23 @@ export class AccountService {
         return {
           ...account,
           friendCode,
+        };
+      }
+      return account;
+    });
+
+    const account = this._account();
+    if (account) {
+      localStorage.setItem('account', toJson(account));
+    }
+  }
+
+  updateBadgesLocally(badges: UserBadge[]) {
+    this._account.update((account) => {
+      if (account) {
+        return {
+          ...account,
+          badges,
         };
       }
       return account;
