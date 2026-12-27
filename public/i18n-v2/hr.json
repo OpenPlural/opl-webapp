@@ -441,6 +441,9 @@
     "actions": {
       "edit": "Promijeni prikazane značke"
     },
+    "prompts": {
+      "changed": "Vaše značke su se promijenile. Možete vidjeti svoje značke u podešavanjima za račun."
+    },
     "type": {
       "donor": {
         "name": "Donator",

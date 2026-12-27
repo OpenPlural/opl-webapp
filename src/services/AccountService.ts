@@ -4,6 +4,9 @@ import {WebService} from './WebService';
 import {AccountInfo} from './model/Auth';
 import {fromJson, toJson} from '../util/FixedJson';
 import { UserBadge } from './model/Badge';
+import { ToastService } from './ToastService';
+import { TranslateService } from '@ngx-translate/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Injectable({ providedIn: 'root' })
 export class AccountService {
@@ -15,7 +18,13 @@ export class AccountService {
   readonly virtualSessionToken = this._virtualSessionToken.asReadonly();
   readonly ready = this._ready.asReadonly();
 
+  private readonly translate = inject(TranslateService);
+  private readonly toastService = inject(ToastService);
   private readonly webService = inject(WebService);
+
+  private readonly badgesChanged = toSignal<string>(this.translate.getStreamOnTranslationChange('badges.prompts.changed'), {
+    initialValue: null,
+  });
 
   constructor() {
     const accountInfo = localStorage.getItem('account');
@@ -60,6 +69,13 @@ export class AccountService {
   updateAccountFromSync(user: UserInfo, badges: UserBadge[], friendCode: string) {
     this._account.update((account) => {
       if (account) {
+        if (badges.some((newBadge) => !account.badges.some((oldBadge) => oldBadge.id === newBadge.id)) ||
+            account.badges.some((oldBadge) => !badges.some((newBadge) => newBadge.id === oldBadge.id))) {
+          const message = this.badgesChanged();
+          if (message) {
+            this.toastService.sendToast(message, 'alert-info', true);
+          }
+        }
         return {
           ...account,
           user,

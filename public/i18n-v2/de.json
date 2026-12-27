@@ -441,6 +441,9 @@
     "actions": {
       "edit": "Sichtbare Abzeichen bearbeiten"
     },
+    "prompts": {
+      "changed": "Deine Abzeichen haben sich geändert. Du kannst deine Abzeichen in den Kontoeinstellungen sehen."
+    },
     "type": {
       "donor": {
         "name": "Spender",

@@ -441,6 +441,9 @@
     "actions": {
       "edit": "Edit shown badges"
     },
+    "prompts": {
+      "changed": "Your badges have changed. You can see your badges in your account settings."
+    },
     "type": {
       "donor": {
         "name": "Donor",

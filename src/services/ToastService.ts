@@ -17,9 +17,9 @@ export class ToastService {
     }, 100);
   }
 
-  sendToast(message: string, type: ToastType) {
+  sendToast(message: string, type: ToastType, extended: boolean = false) {
     const id = generateLocalId();
-    const validity = Date.now() + (type === 'alert-success' || type === 'alert-info' ? TOAST_VALIDITY_SUCCESS : TOAST_VALIDITY_FAULTY);
+    const validity = Date.now() + (!extended && (type === 'alert-success' || type === 'alert-info') ? TOAST_VALIDITY_SUCCESS : TOAST_VALIDITY_FAULTY);
     this._toasts.update(toasts => [...toasts, { id, message, type, validity }]);
   }
 
