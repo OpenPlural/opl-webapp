@@ -12,4 +12,12 @@
           }
         </span>
   </app-vertical-center>
+  @let privacyPreview = this.privacyPreview();
+  @if (privacyPreview) {
+    <app-vertical-center>
+      <div class="badge badge-xl">
+        {{privacyPreview}}
+      </div>
+    </app-vertical-center>
+  }
 </app-list-item>

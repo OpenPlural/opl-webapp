@@ -132,44 +132,33 @@ export class WebService {
     return translatePrivacyBucket(this.localStorageService, bucket, 'id');
   }
 
-  async setFolderPrivacy(ids: PrivacyBucketId[], folder: Folder): Promise<void> {
-    await firstValueFrom(this.http.post(`${BASE_URL}/api/v1/folder/${folder.remoteId}/privacy`, ids));
+  async setFolderPrivacy(ids: PrivacyBucketId[], folder: Folder): Promise<string> {
+    const preview = await firstValueFrom(this.http.post<{ preview: string }>(`${BASE_URL}/api/v1/folder/${folder.remoteId}/privacy`, ids));
+    return preview.preview;
   }
 
-  async addPrivacyBucketFolder(privacyBucketId: PrivacyBucketId, folder: Folder): Promise<SimplePrivacyBucket> {
-    return firstValueFrom(this.http.put<SimplePrivacyBucket>(`${BASE_URL}/api/v1/privacy/${privacyBucketId}/folder/${folder.remoteId}`, {}));
+  async setMemberPrivacy(ids: PrivacyBucketId[], member: Member): Promise<string> {
+    const preview = await firstValueFrom(this.http.post<{ preview: string }>(`${BASE_URL}/api/v1/member/${member.remoteId}/privacy`, ids));
+    return preview.preview;
   }
 
-  async addPrivacyBucketMember(privacyBucketId: PrivacyBucketId, member: Member): Promise<SimplePrivacyBucket> {
-    return firstValueFrom(this.http.put<SimplePrivacyBucket>(`${BASE_URL}/api/v1/privacy/${privacyBucketId}/member/${member.remoteId}`, {}));
+  async setCustomFieldPrivacy(ids: PrivacyBucketId[], field: CustomField): Promise<string> {
+    const preview = await firstValueFrom(this.http.post<{ preview: string }>(`${BASE_URL}/api/v1/field/${field.remoteId}/privacy`, ids));
+    return preview.preview;
   }
 
-  async addPrivacyBucketCustomField(privacyBucketId: PrivacyBucketId, field: CustomField): Promise<SimplePrivacyBucket> {
-    return firstValueFrom(this.http.put<SimplePrivacyBucket>(`${BASE_URL}/api/v1/privacy/${privacyBucketId}/field/${field.remoteId}`, {}));
+  async setPhotoAlbumPrivacy(ids: PrivacyBucketId[], album: PhotoAlbum): Promise<string> {
+    const preview = await firstValueFrom(this.http.post<{ preview: string }>(`${BASE_URL}/api/v1/member/gallery/${album.remoteId}/privacy`, ids));
+    return preview.preview;
   }
 
-  async addPrivacyBucketPhotoAlbum(privacyBucketId: PrivacyBucketId, album: PhotoAlbum): Promise<SimplePrivacyBucket> {
-    return firstValueFrom(this.http.put<SimplePrivacyBucket>(`${BASE_URL}/api/v1/privacy/${privacyBucketId}/gallery/${album.remoteId}`, {}));
+  async setFriendPrivacy(ids: PrivacyBucketId[], friendId: UserId): Promise<string> {
+    const preview = await firstValueFrom(this.http.post<{ preview: string }>(`${BASE_URL}/api/v1/friend/${friendId}/privacy`, ids));
+    return preview.preview;
   }
 
   async addPrivacyBucketFriend(privacyBucketId: PrivacyBucketId, friendId: UserId): Promise<SimplePrivacyBucket> {
     return firstValueFrom(this.http.put<SimplePrivacyBucket>(`${BASE_URL}/api/v1/privacy/${privacyBucketId}/friend/${friendId}`, {}));
-  }
-
-  async removePrivacyBucketFolder(privacyBucketId: PrivacyBucketId, folder: Folder): Promise<void> {
-    await firstValueFrom(this.http.delete(`${BASE_URL}/api/v1/privacy/${privacyBucketId}/folder/${folder.remoteId}`));
-  }
-
-  async removePrivacyBucketMember(privacyBucketId: PrivacyBucketId, member: Member): Promise<void> {
-    await firstValueFrom(this.http.delete(`${BASE_URL}/api/v1/privacy/${privacyBucketId}/member/${member.remoteId}`));
-  }
-
-  async removePrivacyBucketCustomField(privacyBucketId: PrivacyBucketId, field: CustomField): Promise<void> {
-    await firstValueFrom(this.http.delete(`${BASE_URL}/api/v1/privacy/${privacyBucketId}/field/${field.remoteId}`));
-  }
-
-  async removePrivacyBucketPhotoAlbum(privacyBucketId: PrivacyBucketId, album: PhotoAlbum): Promise<void> {
-    await firstValueFrom(this.http.delete(`${BASE_URL}/api/v1/privacy/${privacyBucketId}/gallery/${album.remoteId}`));
   }
 
   async removePrivacyBucketFriend(privacyBucketId: PrivacyBucketId, friendId: UserId): Promise<void> {
@@ -193,7 +182,7 @@ export class WebService {
   }
 
   async getPhotoAlbumPrivacy(album: PhotoAlbum): Promise<SimplePrivacyBucket[]> {
-    return firstValueFrom(this.http.get<SimplePrivacyBucket[]>(`${BASE_URL}/api/v1/member/${album.memberId}/gallery/${album.remoteId}/privacy`));
+    return firstValueFrom(this.http.get<SimplePrivacyBucket[]>(`${BASE_URL}/api/v1/member/gallery/${album.remoteId}/privacy`));
   }
 
   async getFriendPrivacy(friendId: UserId): Promise<SimplePrivacyBucket[]> {

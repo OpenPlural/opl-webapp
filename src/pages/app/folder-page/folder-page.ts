@@ -111,31 +111,12 @@ export class FolderPage implements OnInit {
     const folder = this.folder();
     if (!folder || !folder.remoteId) return;
 
-    const privacyIds = this.privacyIds();
-    for (const id of ids) {
-      if (!privacyIds.includes(id)) {
-        const bucket = await this.webService.addPrivacyBucketFolder(id, folder);
-        this.privacy.update((buckets) => {
-          if (buckets) {
-            return [...buckets, bucket].sort(compareCustomSort);
-          } else {
-            return [bucket];
-          }
-        });
-      }
-    }
-    for (const id of privacyIds) {
-      if (!ids.includes(id)) {
-        await this.webService.removePrivacyBucketFolder(id, folder);
-        this.privacy.update((buckets) => {
-          if (buckets) {
-            return buckets.filter((b) => b.id !== id);
-          } else {
-            return null;
-          }
-        });
-      }
-    }
+    const privacyPreview = await this.webService.setFolderPrivacy(ids, folder);
+    await this.localStorageService.updateFolder({
+      ...folder,
+      privacyPreview,
+    });
+    await this.loadPrivacy();
 
     if (this.localStorageService.folders().find((f) => f.parentId === folder.id)) {
       openDialog('folderPrivacyRecursive');
@@ -154,7 +135,11 @@ export class FolderPage implements OnInit {
 
     const childFolders = this.localStorageService.folders().filter((f) => f.parentId === folder.id);
     for (const childFolder of childFolders) {
-      await this.webService.setFolderPrivacy(ids, childFolder);
+      const privacyPreview = await this.webService.setFolderPrivacy(ids, childFolder);
+      await this.localStorageService.updateFolder({
+        ...childFolder,
+        privacyPreview,
+      });
       await this.updateRecursivePrivacy0(ids, childFolder);
     }
   }

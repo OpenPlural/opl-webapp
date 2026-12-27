@@ -9,12 +9,19 @@
     <app-vertical-center>
       <app-profile-picture [avatarUrl]="m.avatar" />
     </app-vertical-center>
-    <app-vertical-center>
+    <app-vertical-center class="grow">
       <span class="text-left ml-1">
         <p class="wrap-anywhere">{{m.name}}</p>
         <p class="wrap-anywhere font-light text-base-content/60">{{overrideSubtext() || m.pronouns}}</p>
       </span>
     </app-vertical-center>
+    @if (m.privacyPreview && privacyPreview()) {
+      <app-vertical-center>
+        <div class="badge badge-xl">
+          {{m.privacyPreview}}
+        </div>
+      </app-vertical-center>
+    }
   </app-list-item>
   @if (editable()) {
     <div class="mt-2 mr-2">

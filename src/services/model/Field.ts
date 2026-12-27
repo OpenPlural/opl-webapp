@@ -32,6 +32,7 @@ export interface CustomField {
   name: string;
   dataType: string;
   config: string | null;
+  privacyPreview: string | null;
   updatedAt: string;
 }
 
@@ -61,6 +62,7 @@ export function makeCustomField(name: string, sort: bigint): CustomField {
     name,
     dataType: CUSTOM_FIELD_DATA_TYPE_TEXT,
     config: null,
+    privacyPreview: null,
     updatedAt: truncateCurrentDate(),
   };
 }

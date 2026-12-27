@@ -16,6 +16,7 @@ export class FolderListItem {
   readonly selectable = input<boolean>(false);
   readonly selected = input<boolean>(false);
   readonly descriptionPopup = input<boolean>(false);
+  readonly privacyPreview = input<boolean>(false);
   readonly selectionStatus = output<boolean>();
   readonly action = output();
   protected readonly openDialog = openDialog;

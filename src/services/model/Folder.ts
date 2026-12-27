@@ -14,6 +14,7 @@ export interface Folder {
   description: string | null;
   emoji: string | null;
   color: bigint;
+  privacyPreview: string | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -29,6 +30,7 @@ export function makeFolder(name: string, parentId: FolderId | null): Folder {
     description: null,
     emoji: null,
     color: 16777215n,
+    privacyPreview: null,
     createdAt: currentDate,
     updatedAt: currentDate
   };

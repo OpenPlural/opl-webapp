@@ -36,11 +36,11 @@
 <div class="grow overflow-y-auto pb-10">
   @if (showingFolders) {
     @for (folder of shownFolders(); track folder.id) {
-      <app-folder-list-item [folder]="folder" [descriptionPopup]="true" (action)="changeCurrentFolder(folder.id)" />
+      <app-folder-list-item [folder]="folder" [descriptionPopup]="true" [privacyPreview]="true" (action)="changeCurrentFolder(folder.id)" />
     }
   }
   @for (member of shownMembers(); track member.id) {
-    <app-member-list-item [member]="member" [editable]="editable" (action)="selectMember.emit(member.id)" />
+    <app-member-list-item [member]="member" [editable]="editable" [privacyPreview]="true" (action)="selectMember.emit(member.id)" />
   }
 </div>
 

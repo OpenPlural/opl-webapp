@@ -10,11 +10,20 @@
   <app-vertical-center class="grow">
     <span class="ml-3">{{f.name}}</span>
   </app-vertical-center>
-  @if (f.description && descriptionPopup()) {
-    <app-vertical-center class="actions">
-      <app-icon-button name="folders.actions.viewDescription" icon="fa-question-circle" (action)="openDialog('folderViewDescription-' + f.id)" />
-    </app-vertical-center>
-  }
+  <div class="actions flex">
+    @if (f.description && descriptionPopup()) {
+      <app-vertical-center class="actions">
+        <app-icon-button name="folders.actions.viewDescription" icon="fa-question-circle" (action)="openDialog('folderViewDescription-' + f.id)" />
+      </app-vertical-center>
+    }
+    @if (f.privacyPreview && privacyPreview()) {
+      <app-vertical-center>
+        <div class="badge badge-xl">
+          {{f.privacyPreview}}
+        </div>
+      </app-vertical-center>
+    }
+  </div>
 </app-list-item>
 
 @if (f.description) {

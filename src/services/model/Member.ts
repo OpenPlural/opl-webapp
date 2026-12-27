@@ -18,6 +18,7 @@ export interface Member {
   color: bigint;
   archived: boolean;
   custom: boolean;
+  privacyPreview: string | null;
   createdAt: string;
   updatedAt: string;
   folders: FolderId[];
@@ -43,6 +44,7 @@ export function makeMember(name: string, custom: boolean): Member {
     color: 16777215n,
     archived: false,
     custom,
+    privacyPreview: null,
     createdAt: currentDate,
     updatedAt: currentDate,
     folders: []

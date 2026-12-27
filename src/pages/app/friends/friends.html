@@ -10,7 +10,7 @@
         @let friendList = friends();
         @if (friendList) {
           @for (friend of friendList; track friend.user.id) {
-            <app-user-list-item [user]="friend.user" [subtext]="friend.frontText" (action)="gotoFriend(friend.user.id)" />
+            <app-user-list-item [user]="friend.user" [privacyPreview]="friend.privacyPreview || undefined" [subtext]="friend.frontText" (action)="gotoFriend(friend.user.id)" />
           }
         } @else {
           <app-loading />

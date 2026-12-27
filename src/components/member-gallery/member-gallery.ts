@@ -86,31 +86,12 @@ export class MemberGallery {
     const album = this.resolvedAlbum();
     if (!album || !album.remoteId) return;
 
-    const privacyIds = this.privacyIds();
-    for (const id of ids) {
-      if (!privacyIds.includes(id)) {
-        const bucket = await this.webService.addPrivacyBucketPhotoAlbum(id, album);
-        this.privacy.update((buckets) => {
-          if (buckets) {
-            return [...buckets, bucket].sort(compareCustomSort);
-          } else {
-            return [bucket];
-          }
-        });
-      }
-    }
-    for (const id of privacyIds) {
-      if (!ids.includes(id)) {
-        await this.webService.removePrivacyBucketPhotoAlbum(id, album);
-        this.privacy.update((buckets) => {
-          if (buckets) {
-            return buckets.filter((b) => b.id !== id);
-          } else {
-            return null;
-          }
-        });
-      }
-    }
+    const privacyPreview = await this.webService.setPhotoAlbumPrivacy(ids, album);
+    await this.localStorageService.updatePhotoAlbum({
+      ...album,
+      privacyPreview,
+    });
+    await this.loadPrivacy();
   }
 
   protected toggleReorder() {
