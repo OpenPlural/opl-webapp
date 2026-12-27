@@ -12,6 +12,7 @@ import { FormsModule } from '@angular/forms';
 })
 export class UserListItem {
   readonly user = input.required<UserInfo>();
+  readonly privacyPreview = input<string>();
   readonly subtext = input<string>();
   readonly selectable = input<boolean>(false);
   readonly selected = input<boolean>(false);

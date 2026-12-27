@@ -2,6 +2,7 @@ import { UserInfo } from './User';
 
 export interface Friend {
   user: UserInfo;
+  privacyPreview: string | null;
   sort: bigint;
   frontText: string;
 }

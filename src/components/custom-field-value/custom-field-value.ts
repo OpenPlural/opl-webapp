@@ -36,6 +36,12 @@ export class CustomFieldValue {
 
   protected readonly valueCleared = signal<boolean>(false);
 
+  protected readonly privacyPreview = computed(() => {
+    const field = this.field();
+    if (!('privacyPreview' in field)) return null;
+
+    return field.privacyPreview || null;
+  });
   protected readonly colorValue = computed(() => {
     const value = this.value();
     if (!value) return 0n;

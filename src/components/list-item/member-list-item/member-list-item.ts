@@ -36,6 +36,7 @@ export class MemberListItem {
   readonly member = input.required<Member>();
   readonly editable = input.required<boolean>();
   readonly overrideSubtext = input<string>();
+  readonly privacyPreview = input<boolean>(false);
   readonly inactive = input<boolean>(false);
   readonly selectable = input<boolean>(false);
   readonly selected = input<boolean>(false);

@@ -20,6 +20,7 @@ import { MemberSelector } from '../../../components/selector/member-selector/mem
 import { MemberId } from '../../../services/model/Member';
 import { LocalStorageService } from '../../../services/LocalStorageService';
 import { Ids } from '../../../components/ids/ids';
+import { SyncService } from '../../../services/SyncService';
 
 @Component({
   selector: 'app-privacy-bucket-page',
@@ -40,6 +41,7 @@ export class PrivacyBucketPage implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly errorService = inject(ErrorService);
   private readonly localStorageService = inject(LocalStorageService);
+  private readonly syncService = inject(SyncService);
   private readonly webService = inject(WebService);
 
   protected readonly bucket = signal<PrivacyBucket | null>(null);
@@ -118,6 +120,7 @@ export class PrivacyBucketPage implements OnInit {
 
       try {
         await this.webService.updatePrivacyBucket(updated);
+        await this.syncService.fullSync();
       } catch (e) {
         this.errorService.logError(e);
         return;
@@ -132,6 +135,7 @@ export class PrivacyBucketPage implements OnInit {
 
     try {
       await this.webService.deletePrivacyBucket(id);
+      await this.syncService.fullSync();
     } catch (e) {
       this.errorService.logError(e);
       return;

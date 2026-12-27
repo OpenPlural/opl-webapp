@@ -14,6 +14,7 @@ export interface PhotoAlbum {
   name: string;
   description: string | null;
   photoUrls: string[] | null;
+  privacyPreview: string | null;
   updatedAt: string;
 }
 
@@ -27,6 +28,7 @@ export function makePhotoAlbum(name: string, memberId: MemberId, sort: bigint): 
     name,
     description: null,
     photoUrls: null,
+    privacyPreview: null,
     updatedAt: currentDate
   };
 }

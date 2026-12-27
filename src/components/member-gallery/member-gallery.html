@@ -131,9 +131,9 @@
        cdkDropList cdkDropListAutoScrollStep="20" cdkDropListOrientation="mixed" [cdkDropListDisabled]="!reorder()"
        (cdkDropListDropped)="reorderAlbums($event)">
     @for (album of gallery(); track album.id) {
-      <button cdkDrag class="btn w-full h-full aspect-square" (click)="openAlbum(album, true)">
+      <button cdkDrag class="btn w-full h-full" (click)="openAlbum(album, true)">
         <div class="flex flex-col w-full">
-          <div class="thumbnail w-full">
+          <div class="aspect-square thumbnail w-full">
             @if (album.photoUrls) {
               <img [src]="getCdnUrl(album.photoUrls[0])" class="rounded-tl-xl" />
               <img [src]="getCdnUrl(album.photoUrls[1])" class="rounded-tr-xl" />
@@ -144,6 +144,11 @@
           <div class="font-medium">
             <p>{{album.name}}</p>
           </div>
+          @if (album.privacyPreview) {
+            <div class="mx-auto badge">
+              {{album.privacyPreview}}
+            </div>
+          }
         </div>
       </button>
     }
