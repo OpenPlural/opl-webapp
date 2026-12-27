@@ -22,6 +22,8 @@ import {MarkdownBox} from '../../../components/markdown-box/markdown-box';
 import { PopupAvatar } from '../../../components/popup-avatar/popup-avatar';
 import { Ids } from '../../../components/ids/ids';
 import { IconButton } from '../../../components/icon-button/icon-button';
+import { Badge } from '../../../components/badge/badge';
+import { getBadgeById, UserBadge } from '../../../services/model/Badge';
 
 @Component({
   selector: 'app-account-settings',
@@ -38,6 +40,7 @@ import { IconButton } from '../../../components/icon-button/icon-button';
     PopupAvatar,
     Ids,
     IconButton,
+    Badge,
   ],
   templateUrl: './account-settings.html',
 })
@@ -50,6 +53,20 @@ export class AccountSettings implements OnInit {
   private readonly webService = inject(WebService);
 
   protected readonly account = computed(() => this.accountService.account());
+  protected readonly badges = computed(() => {
+    const account = this.account();
+    if (!account) return [];
+
+    return account.badges.map((b) => {
+      const badgeInfo = getBadgeById(b.id);
+      if (!badgeInfo) return null;
+
+      return {
+        ...badgeInfo,
+        shown: b.shown,
+      };
+    }).filter((b) => b !== null) || []
+  });
   protected readonly accountCreationDate = computed(() => {
     const account = this.account();
     if (account) {
@@ -153,6 +170,30 @@ export class AccountSettings implements OnInit {
   protected async changeFriendCode() {
     const newFriendCode = await this.webService.changeFriendCode();
     this.accountService.updateFriendCodeLocally(newFriendCode);
+  }
+
+  protected async changeVisibleBadges(event: SubmitEvent) {
+    const account = this.account();
+    if (!account) return;
+
+    const form = event.target as HTMLFormElement;
+    const formData = new FormData(form);
+    const visibleBadgeIds: bigint[] = [];
+    const userBadges: UserBadge[] = [];
+
+    for (const badge of account.badges) {
+      const shown = formData.get(`badge-${badge.id}`)?.toString() === 'on';
+      if (shown) {
+        visibleBadgeIds.push(badge.id);
+      }
+      userBadges.push({
+        id: badge.id,
+        shown,
+      });
+    }
+
+    await this.webService.changeVisibleBadges(visibleBadgeIds);
+    this.accountService.updateBadgesLocally(userBadges);
   }
 
   protected async deleteAccount(password: string) {

@@ -31,6 +31,7 @@ import { UploadResponse } from './model/Cdn';
 import { PkConfig } from './model/PluralKit';
 import { IS_STAGING } from '../environment';
 import { ChatId, ChatMessage, ChatMessageId } from './model/Chat';
+import { BadgeId } from './model/Badge';
 
 export const BASE_URL: string = isDevMode() ? 'https://localhost:4200' : (IS_STAGING ? 'https://opl-staging-api.webbiii.cc' : 'https://opl-api.webbiii.cc');
 
@@ -244,6 +245,10 @@ export class WebService {
   async changeFriendCode(): Promise<string> {
     const res = await firstValueFrom(this.http.post<{ friendCode: string }>(`${BASE_URL}/api/v1/user/change-friend-code`, {}));
     return res.friendCode;
+  }
+
+  async changeVisibleBadges(badges: BadgeId[]): Promise<void> {
+    await firstValueFrom(this.http.post(`${BASE_URL}/api/v1/user/change-visible-badges`, badges));
   }
 
   async getFrontHistory(page: number): Promise<FrontEntry[]> {

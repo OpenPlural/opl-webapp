@@ -437,6 +437,32 @@
       }
     }
   },
+  "badges": {
+    "actions": {
+      "edit": "Промени приказане значке"
+    },
+    "prompts": {
+      "changed": "Ваше значке су се промениле. Можете да видите своје значке у подешавањима за налог."
+    },
+    "type": {
+      "donor": {
+        "name": "Донатор",
+        "description": "Финансијски подршка Open Plural-у"
+      },
+      "developer": {
+        "name": "Програмер",
+        "description": "Допринос развоју Open Plural-у"
+      },
+      "translator": {
+        "name": "Преводилац",
+        "description": "Допринос преводу Open Plural-а"
+      },
+      "earlyAdopter": {
+        "name": "Рани Корисник",
+        "description": "Један од првих 100 корисника Open Plural-а"
+      }
+    }
+  },
   "options": {
     "actions": {
       "requestNotificationPermissions": "Захтевај дозволе за обавести"

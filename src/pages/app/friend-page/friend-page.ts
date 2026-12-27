@@ -21,6 +21,9 @@ import {compareCustomSort} from '../../../util/CustomSort';
 import { defaultSearchFlags, SearchFlags, SearchOptions } from '../../../components/search-options/search-options';
 import { forgetRememberedSearch, getRememberedFriendSearch, rememberFriendSearch } from '../../../util/RememberSearch';
 import { getRememberedFriendUserInfo, rememberFriendUserInfo } from '../../../util/RememberFriend';
+import { getBadgeById } from '../../../services/model/Badge';
+import { Badge } from '../../../components/badge/badge';
+import { openDialog } from '../../../util/CommonFunctions';
 
 @Component({
   selector: 'app-friend-page',
@@ -37,6 +40,7 @@ import { getRememberedFriendUserInfo, rememberFriendUserInfo } from '../../../ut
     Loading,
     MarkdownBox,
     SearchOptions,
+    Badge,
   ],
   templateUrl: './friend-page.html',
 })
@@ -63,6 +67,17 @@ export class FriendPage {
         name: member?.name || '',
       };
     }).sort(compareCustomSort);
+  });
+  protected readonly badges = computed(() => {
+    const user = this.user();
+    if (!user) return [];
+
+    return user.badges?.map((id) => {
+      const badgeInfo = getBadgeById(id);
+      if (!badgeInfo) return null;
+
+      return badgeInfo;
+    }).filter((b) => b !== null) || []
   });
 
   readonly id = toSignal(
@@ -139,4 +154,6 @@ export class FriendPage {
   protected gotoFriendSettings() {
     this.router.navigate(['app', 'friend', this.id(), 'settings']);
   }
+
+  protected readonly openDialog = openDialog;
 }
