@@ -65,7 +65,7 @@ marked.use({
       },
       renderer(token) {
         const nestedHtml = marked.parse(token["text"]) as string;
-        return `<div class="text-center">${nestedHtml}</div>`;
+        return `<div class="centered">${nestedHtml}</div>`;
       }
     }, {
       name: 'language',

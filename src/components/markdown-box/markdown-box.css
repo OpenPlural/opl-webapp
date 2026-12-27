@@ -49,6 +49,14 @@ div.markdown ::ng-deep blockquote {
   @apply border-l-4 rounded-l-sm pl-2;
 }
 
+div.markdown ::ng-deep .centered {
+  @apply text-center;
+}
+
+div.markdown ::ng-deep .centered > table {
+  @apply mx-auto;
+}
+
 div.markdown ::ng-deep .censored:not([data-uncensored="true"]) {
   @apply bg-neutral text-neutral;
   @apply select-none;
