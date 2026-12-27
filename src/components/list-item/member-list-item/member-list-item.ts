@@ -75,7 +75,7 @@ export class MemberListItem {
             kind: 'unread-board-message',
             binding: 'notifyBoardMessages',
             silent: false,
-            renotify: true,
+            renotify: false,
           });
         });
       }
