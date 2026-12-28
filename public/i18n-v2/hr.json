@@ -127,6 +127,7 @@
     "pluralkit": "PluralKit",
     "massDelete": "Masovno brisanje",
     "social": "Društvene mreže",
+    "donate": "Donacija",
     "legal": "Pravno",
     "setup": "Podešavanje"
   },
@@ -577,6 +578,16 @@
       "discord": "Ovo je naša glavna zajednica. Ovdje možete postavljati pitanja, davati povratne informacije i razgovarati s drugim ljudima. Također objavljujemo zapisnik promjena ažuriranja, informacije o prekidima rada servera i druge važne informacije.",
       "stoat": "Ovo je alternativa Discord-u. Većina kanala na ovom serveru je povezana s Discord serverom.",
       "github": "Ovdje se nalazi kod za Open Plural. Ako ste programer, možete doprinijeti projektu ovdje."
+    }
+  },
+  "donate": {
+    "actions": {
+      "donate": "Doniraj"
+    },
+    "text": {
+      "donate": "Ako želite podržati razvoj Open Plural-a, možete donirati ovdje.",
+      "purpose": "Donacije nam pomažu pokriti troškove servera i nastaviti razvijati nove značajke.",
+      "badge": "Ako koristite istu email adresu za donaciju kao i za vaš Open Plural račun, dobit ćete značku donatora koju možete prikazati na svom profilu. Može proći nekoliko dana prije nego što se značka donatora prikaže."
     }
   },
   "legal": {

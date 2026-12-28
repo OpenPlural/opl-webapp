@@ -36,6 +36,7 @@ import { Pluralkit } from '../pages/app/pluralkit/pluralkit';
 import { VirtualLogin } from '../pages/virtual-login/virtual-login';
 import { Chats } from '../pages/app/chats/chats';
 import { Chat } from '../pages/app/chat/chat';
+import { Donate } from '../pages/app/donate/donate';
 
 export const appRoutes: Routes = [
   {
@@ -160,6 +161,10 @@ export const appRoutes: Routes = [
     path: 'social',
     component: Social,
     data: { name: 'navigation.social' }
+  }, {
+    path: 'donate',
+    component: Donate,
+    data: { name: 'navigation.donate' }
   }, {
     path: 'legal',
     component: Legal,

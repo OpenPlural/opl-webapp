@@ -127,6 +127,7 @@
     "pluralkit": "PluralKit",
     "massDelete": "Mass delete",
     "social": "Social Media",
+    "donate": "Donate",
     "legal": "Legal",
     "setup": "Setup"
   },
@@ -577,6 +578,16 @@
       "discord": "This is our main community where you can ask questions, give us feedback, and chat with other users. We also post update changelogs, downtimes, and other important information here.",
       "stoat": "This is an alternative to Discord. Most channels on this server are linked to the Discord server.",
       "github": "This is where we host the source code of Open Plural. If you're a developer, you can contribute to the project here."
+    }
+  },
+  "donate": {
+    "actions": {
+      "donate": "Donate"
+    },
+    "text": {
+      "donate": "If you would like to support the development of Open Plural, you can donate here.",
+      "purpose": "Donations help us cover server costs and continue developing new features.",
+      "badge": "If you use the same email address for your donation as you do for your Open Plural account, you will receive a donor badge which you can use on your profile. It may take several days for your donor badge to appear."
     }
   },
   "legal": {

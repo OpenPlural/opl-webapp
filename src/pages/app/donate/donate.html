@@ -1,0 +1,21 @@
+<app-nav-page-container>
+  <main>
+    <div class="mx-2 text-center">
+      <p>
+        {{'donate.text.donate' | translate}}
+      </p>
+      <p>
+        {{'donate.text.purpose' | translate}}
+      </p>
+      <a href="https://social.webbiii.cc/opl/donate" target="_blank" class="btn btn-accent my-2 w-full">
+        {{'donate.actions.donate' | translate}}
+        <i class="fa fa-external-link"></i>
+      </a>
+      <div class="divider"></div>
+      <app-badge [badge]="donationBadge()" [clickable]="false" />
+      <p>
+        {{'donate.text.badge' | translate}}
+      </p>
+    </div>
+  </main>
+</app-nav-page-container>
