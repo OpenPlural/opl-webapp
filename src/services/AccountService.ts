@@ -29,7 +29,12 @@ export class AccountService {
   constructor() {
     const accountInfo = localStorage.getItem('account');
     if (accountInfo) {
-      this._account.set(fromJson(accountInfo));
+      const account: AccountInfo = fromJson(accountInfo);
+      if (!account.badges) {
+        account.badges = [];
+        localStorage.setItem('account', toJson(account));
+      }
+      this._account.set(account);
     }
 
     const virtualSessionToken = localStorage.getItem('virtualSessionToken');
