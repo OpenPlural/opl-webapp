@@ -127,6 +127,7 @@
     "pluralkit": "PluralKit",
     "massDelete": "Massenlöschung",
     "social": "Soziale Medien",
+    "donate": "Spenden",
     "legal": "Legales",
     "setup": "Einrichtung"
   },
@@ -579,6 +580,16 @@
       "github": "Hier hosten wir den Quellcode von Open Plural. Wenn du Entwickler bist, kannst du hier zum Projekt beitragen."
     }
   },
+  "donate": {
+    "actions": {
+      "donate": "Spenden"
+    },
+    "text": {
+      "donate": "Wenn du die Entwicklung von Open Plural unterstützen möchtest, kannst du hier spenden.",
+      "purpose": "Spenden helfen uns, Serverkosten zu decken und weitere Funktionen zu entwickeln.",
+      "badge": "Wenn du dieselbe E-Mail Adresse für deine Spende wie für dein Open Plural-Konto verwendest, erhältst du ein Spender-Abzeichen, das du auf deinem Profil verwenden kannst. Es kann einige Tage dauern, bis dein Spender-Abzeichen verfügbar ist."
+    }
+  },
   "legal": {
     "labels": {
       "title": "Links zu offiziellen Dokumenten"
@@ -600,7 +611,7 @@
     "labels": {
       "system": "Als System registrieren",
       "resetToken": "Token zum Zurücksetzen des Passworts",
-      "noResetToken": "Wenn du keinen Token zum Zurücksetzen hast, sende eine Email an openplural@webbiii.cc von der Email Adresse, die du für das Konto verwendet hast."
+      "noResetToken": "Wenn du keinen Token zum Zurücksetzen hast, sende eine E-Mail an openplural@webbiii.cc von der E-Mail Adresse, die du für das Konto verwendet hast."
     }
   }
 }
