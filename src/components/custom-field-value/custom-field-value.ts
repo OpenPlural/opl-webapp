@@ -19,10 +19,11 @@ import { VerticalCenter } from '../vertical-center/vertical-center';
 import {MarkdownBox} from '../markdown-box/markdown-box';
 import { truncateDateToInputValue } from '../../util/DateTruncate';
 import { fromJson } from '../../util/FixedJson';
+import { PrivacyPreview } from '../privacy-preview/privacy-preview';
 
 @Component({
   selector: 'app-custom-field-value',
-  imports: [ColorInput, IconButton, VerticalCenter, MarkdownBox],
+  imports: [ColorInput, IconButton, VerticalCenter, MarkdownBox, PrivacyPreview],
   templateUrl: './custom-field-value.html',
 })
 export class CustomFieldValue {

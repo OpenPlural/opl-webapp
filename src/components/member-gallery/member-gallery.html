@@ -145,9 +145,7 @@
             <p>{{album.name}}</p>
           </div>
           @if (album.privacyPreview) {
-            <div class="mx-auto badge">
-              {{album.privacyPreview}}
-            </div>
+            <app-privacy-preview [privacyPreview]="album.privacyPreview" [dynamicSize]="false" />
           }
         </div>
       </button>

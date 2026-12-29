@@ -4,10 +4,11 @@ import { ListItem } from '../list-item/list-item';
 import { VerticalCenter } from '../../vertical-center/vertical-center';
 import { ProfilePicture } from '../../profile-picture/profile-picture';
 import { FormsModule } from '@angular/forms';
+import { PrivacyPreview } from '../../privacy-preview/privacy-preview';
 
 @Component({
   selector: 'app-user-list-item',
-  imports: [ListItem, VerticalCenter, ProfilePicture, FormsModule],
+  imports: [ListItem, VerticalCenter, ProfilePicture, FormsModule, PrivacyPreview],
   templateUrl: './user-list-item.html',
 })
 export class UserListItem {

@@ -5,10 +5,11 @@ import { VerticalCenter } from '../../vertical-center/vertical-center';
 import { IconButton } from '../../icon-button/icon-button';
 import { openDialog } from '../../../util/CommonFunctions';
 import { MarkdownBox } from '../../markdown-box/markdown-box';
+import { PrivacyPreview } from '../../privacy-preview/privacy-preview';
 
 @Component({
   selector: 'app-folder-list-item',
-  imports: [ListItem, VerticalCenter, IconButton, MarkdownBox],
+  imports: [ListItem, VerticalCenter, IconButton, MarkdownBox, PrivacyPreview],
   templateUrl: './folder-list-item.html',
 })
 export class FolderListItem {

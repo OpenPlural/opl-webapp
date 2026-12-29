@@ -22,6 +22,7 @@ import { WebService } from '../../services/WebService';
 import { PrivacyBucketList } from '../privacy-bucket-list/privacy-bucket-list';
 import { getCdnUrl } from '../../services/model/Cdn';
 import { PopupAvatar } from '../popup-avatar/popup-avatar';
+import { PrivacyPreview } from '../privacy-preview/privacy-preview';
 
 @Component({
   selector: 'app-member-gallery',
@@ -37,6 +38,7 @@ import { PopupAvatar } from '../popup-avatar/popup-avatar';
     CdkDrag,
     PrivacyBucketList,
     PopupAvatar,
+    PrivacyPreview,
   ],
   templateUrl: './member-gallery.html',
   styleUrl: './member-gallery.css',

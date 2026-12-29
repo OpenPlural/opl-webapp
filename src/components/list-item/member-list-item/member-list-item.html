@@ -17,9 +17,7 @@
     </app-vertical-center>
     @if (m.privacyPreview && privacyPreview()) {
       <app-vertical-center>
-        <div class="badge badge-xl">
-          {{m.privacyPreview}}
-        </div>
+        <app-privacy-preview [privacyPreview]="m.privacyPreview" />
       </app-vertical-center>
     }
   </app-list-item>
