@@ -7,9 +7,7 @@
     <span class="grow">{{field.name}}</span>
     @let privacyPreview = this.privacyPreview();
     @if (privacyPreview) {
-      <div class="badge badge-xl">
-        {{privacyPreview}}
-      </div>
+      <app-privacy-preview [privacyPreview]="privacyPreview" />
     }
   </div>
   <div class="flex">

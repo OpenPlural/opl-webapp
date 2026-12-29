@@ -7,7 +7,7 @@
     <ul cdkDropList cdkDropListAutoScrollStep="20" [cdkDropListDisabled]="!reorder()" (cdkDropListDropped)="reorderFields($event)">
       @for (field of fields; track field.id) {
         <li cdkDrag class="flex mx-2 mt-2">
-          <button type="button" class="grow flex justify-start btn btn-soft font-medium transition-none h-auto" (click)="gotoCustomField(field.id)">
+          <button type="button" class="grow flex justify-start pr-2 btn btn-soft font-medium transition-none h-auto" (click)="gotoCustomField(field.id)">
             <app-vertical-center class="grow">
               <span class="text-left ml-1">
                 <p class="wrap-anywhere">{{field.name}}</p>
@@ -16,9 +16,7 @@
             </app-vertical-center>
             @if (field.privacyPreview) {
               <app-vertical-center>
-                <div class="badge badge-xl">
-                  {{field.privacyPreview}}
-                </div>
+                <app-privacy-preview [privacyPreview]="field.privacyPreview" />
               </app-vertical-center>
             }
           </button>

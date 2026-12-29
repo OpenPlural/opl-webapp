@@ -14,6 +14,7 @@ import { openDialog } from '../../../util/CommonFunctions';
 import { ErrorService } from '../../../services/ErrorService';
 import {ToggleIconButton} from '../../../components/toggle-icon-button/toggle-icon-button';
 import { truncateCurrentDate } from '../../../util/DateTruncate';
+import { PrivacyPreview } from '../../../components/privacy-preview/privacy-preview';
 
 @Component({
   selector: 'app-custom-fields',
@@ -25,6 +26,7 @@ import { truncateCurrentDate } from '../../../util/DateTruncate';
     VerticalCenter,
     TranslatePipe,
     ToggleIconButton,
+    PrivacyPreview,
   ],
   templateUrl: './custom-fields.html',
   styleUrl: './custom-fields.css',
@@ -42,7 +44,7 @@ export class CustomFields {
   );
 
   protected toggleReorder() {
-    this.reorder.update(b => !b);
+    this.reorder.update((b) => !b);
   }
 
   protected gotoCustomField(id: CustomFieldId) {

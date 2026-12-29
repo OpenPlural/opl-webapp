@@ -13,10 +13,11 @@ import {CurrentFrontNotifyService} from '../../../services/CurrentFrontNotifySer
 import { NotificationService } from '../../../services/NotificationService';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { firstValueFrom } from 'rxjs';
+import { PrivacyPreview } from '../../privacy-preview/privacy-preview';
 
 @Component({
   selector: 'app-member-list-item',
-  imports: [ListItem, ProfilePicture, TranslatePipe, VerticalCenter],
+  imports: [ListItem, ProfilePicture, TranslatePipe, VerticalCenter, PrivacyPreview],
   templateUrl: './member-list-item.html',
 })
 export class MemberListItem {

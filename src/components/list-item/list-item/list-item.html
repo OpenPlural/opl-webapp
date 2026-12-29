@@ -1,4 +1,4 @@
-<div class="flex max-w-full grow justify-start btn btn-soft font-medium transition-none h-auto border-l-5 border-0 {{containerClass()}}"
+<div class="flex max-w-full grow justify-start pr-2 btn btn-soft font-medium transition-none h-auto border-l-5 border-0 {{containerClass()}}"
      [class.inactive]="inactive()" [style]="'border-color: ' + cssColor()">
   <button type="button" class="flex grow text-left {{buttonClass()}}" (click)="selectable() ? toggleSelection() : action.emit()">
     <div class="grow flex">
