@@ -35,6 +35,8 @@ import {
   ChatMessage,
 } from './model/Chat';
 import { truncateCurrentDate } from '../util/DateTruncate';
+import { getIndexedDB, IDBObjectStoreProxy, IDBProxy } from '../util/proxy/IndexedDBProxy';
+import { NativeService } from './NativeService';
 
 const WARN_NON_PERSISTENT = !isDevMode();
 const IDB_VERSION = 6;
@@ -57,8 +59,9 @@ const IDB_DELETIONS = "deletions";
 @Injectable({ providedIn: 'root' })
 export class LocalStorageService {
   private readonly ngZone = inject(NgZone);
+  private readonly nativeService = inject(NativeService);
 
-  private idb: IDBDatabase | undefined;
+  private idb: IDBProxy | undefined;
   private lastSyncTime = 0;
 
   private readonly _ready = signal(false);
@@ -117,20 +120,9 @@ export class LocalStorageService {
       });
     });
 
-    const req = window.indexedDB.open(IDB_NAME, IDB_VERSION);
-    req.onerror = (e) => {
-      console.error('Error opening IndexedDB:', e);
-      alert('Failed to open IndexedDB!');
-    };
-    req.onblocked = () => {
-      alert('Please close other tabs with Open Plural opened and refresh the page!');
-    };
-    req.onupgradeneeded = (e) => {
-      // @ts-ignore
-      const db: IDBDatabase = e.target.result;
-
+    getIndexedDB(this.nativeService, IDB_NAME, IDB_VERSION, (db, oldVersion) => {
       // Fallthrough intentional for incremental upgrades
-      switch (e.oldVersion) {
+      switch (oldVersion) {
         // @ts-ignore
         case 0: // Initial creation
           db.createObjectStore(IDB_FOLDERS, { keyPath: 'id' });
@@ -158,9 +150,8 @@ export class LocalStorageService {
         case 5: // Added member board messages
           db.createObjectStore(IDB_MEMBER_BOARD_MESSAGES, { keyPath: 'id' });
       }
-    };
-    req.onsuccess = () => {
-      this.idb = req.result;
+    }).then((idb) => {
+      this.idb = idb;
 
       // Load all data from IndexedDB
       Promise.all([
@@ -202,7 +193,7 @@ export class LocalStorageService {
           console.error('Error loading data from IndexedDB:', e);
           alert('Failed to load data from IndexedDB!');
         });
-    };
+    });
   }
 
   async clear(): Promise<void> {
@@ -792,65 +783,39 @@ export class LocalStorageService {
   }
 
   private deleteValue(storeName: string, key: string): Promise<void> {
-    return new Promise((resolve, reject) => {
-      const store = this.getObjectStore(storeName, 'readwrite');
-      const req = store.delete(key);
-      req.onerror = reject;
-      req.onsuccess = () => resolve();
-    });
+    const store = this.getObjectStore(storeName, 'readwrite');
+    return store.delete(key);
   }
 
   private writeValue(storeName: string, value: any): Promise<void> {
-    return new Promise((resolve, reject) => {
-      const store = this.getObjectStore(storeName, 'readwrite');
-      const req = store.put(value);
-      req.onerror = reject;
-      req.onsuccess = () => resolve();
-    });
+    const store = this.getObjectStore(storeName, 'readwrite');
+    return store.put(value);
   }
 
   private readValue(storeName: string, key: string): Promise<any> {
-    return new Promise((resolve, reject) => {
-      const store = this.getObjectStore(storeName, 'readonly');
-      const req = store.get(key);
-      req.onerror = reject;
-      req.onsuccess = (e) => {
-        // @ts-ignore
-        resolve(e.target.result);
-      };
-    });
+    const store = this.getObjectStore(storeName, 'readonly');
+    return store.get(key);
   }
 
   private readAll<T>(storeName: string): Promise<T[]> {
-    return new Promise((resolve, reject) => {
-      const store = this.getObjectStore(storeName, 'readonly');
-      const req = store.getAll();
-      req.onerror = reject;
-      req.onsuccess = (e) => {
-        // @ts-ignore
-        resolve(e.target.result);
-      };
-    });
+    const store = this.getObjectStore(storeName, 'readonly');
+    return store.getAll();
   }
 
   private clearAll(storeName: string): Promise<void> {
-    return new Promise((resolve, reject) => {
-      const store = this.getObjectStore(storeName, 'readwrite');
-      const req = store.clear();
-      req.onerror = reject;
-      req.onsuccess = (e) => {
-        // @ts-ignore
-        resolve(e.target.result);
-      }
-    });
+    const store = this.getObjectStore(storeName, 'readwrite');
+    return store.clear();
   }
 
-  private getObjectStore(storeName: string, modeName: 'readonly' | 'readwrite'): IDBObjectStore {
-    const transaction = this.idb!.transaction(storeName, modeName);
-    return transaction.objectStore(storeName);
+  private getObjectStore(storeName: string, modeName: 'readonly' | 'readwrite'): IDBObjectStoreProxy {
+    return this.idb!.getObjectStore(storeName, modeName);
   }
 
   async persistStorage() {
+    if (this.nativeService.supportsNativeStorage()) {
+      return;
+    }
+
     // @ts-ignore
     if (navigator.storage && navigator.storage.persist) {
       const result = await navigator.storage.persist();

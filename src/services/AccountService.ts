@@ -7,6 +7,8 @@ import { UserBadge } from './model/Badge';
 import { ToastService } from './ToastService';
 import { TranslateService } from '@ngx-translate/core';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { NativeService } from './NativeService';
+import { getLocalStorage, StorageProxy } from '../util/proxy/StorageProxy';
 
 @Injectable({ providedIn: 'root' })
 export class AccountService {
@@ -19,6 +21,7 @@ export class AccountService {
   readonly ready = this._ready.asReadonly();
 
   private readonly translate = inject(TranslateService);
+  private readonly nativeService = inject(NativeService);
   private readonly toastService = inject(ToastService);
   private readonly webService = inject(WebService);
 
@@ -26,18 +29,22 @@ export class AccountService {
     initialValue: null,
   });
 
+  private localStorage: StorageProxy;
+
   constructor() {
-    const accountInfo = localStorage.getItem('account');
+    this.localStorage = getLocalStorage(this.nativeService);
+
+    const accountInfo = this.localStorage.getItem('account');
     if (accountInfo) {
       const account: AccountInfo = fromJson(accountInfo);
       if (!account.badges) {
         account.badges = [];
-        localStorage.setItem('account', toJson(account));
+        this.localStorage.setItem('account', toJson(account));
       }
       this._account.set(account);
     }
 
-    const virtualSessionToken = localStorage.getItem('virtualSessionToken');
+    const virtualSessionToken = this.localStorage.getItem('virtualSessionToken');
     if (virtualSessionToken) {
       this._virtualSessionToken.set(virtualSessionToken);
     }
@@ -47,7 +54,7 @@ export class AccountService {
 
   async login(username: string, password: string): Promise<void> {
     const accountInfo = await this.webService.login(username, password);
-    localStorage.setItem('account', toJson(accountInfo));
+    this.localStorage.setItem('account', toJson(accountInfo));
     this._account.set(accountInfo);
   }
 
@@ -55,8 +62,8 @@ export class AccountService {
     this._virtualSessionToken.set(token);
     try {
       const accountInfo = await this.webService.initVirtualSession();
-      localStorage.setItem('account', toJson(accountInfo));
-      localStorage.setItem('virtualSessionToken', token);
+      this.localStorage.setItem('account', toJson(accountInfo));
+      this.localStorage.setItem('virtualSessionToken', token);
       this._account.set(accountInfo);
     } catch (e) {
       this._virtualSessionToken.set(null);
@@ -65,8 +72,8 @@ export class AccountService {
   }
 
   logout() {
-    localStorage.removeItem('account');
-    localStorage.removeItem('virtualSessionToken');
+    this.localStorage.removeItem('account');
+    this.localStorage.removeItem('virtualSessionToken');
     this._account.set(null);
     this._virtualSessionToken.set(null);
   }
@@ -93,7 +100,7 @@ export class AccountService {
 
     const account = this._account();
     if (account) {
-      localStorage.setItem('account', toJson(account));
+      this.localStorage.setItem('account', toJson(account));
     }
   }
 
@@ -110,7 +117,7 @@ export class AccountService {
 
     const account = this._account();
     if (account) {
-      localStorage.setItem('account', toJson(account));
+      this.localStorage.setItem('account', toJson(account));
     }
   }
 
@@ -127,7 +134,7 @@ export class AccountService {
 
     const account = this._account();
     if (account) {
-      localStorage.setItem('account', toJson(account));
+      this.localStorage.setItem('account', toJson(account));
     }
   }
 
@@ -144,7 +151,7 @@ export class AccountService {
 
     const account = this._account();
     if (account) {
-      localStorage.setItem('account', toJson(account));
+      this.localStorage.setItem('account', toJson(account));
     }
   }
 }

@@ -8,6 +8,7 @@ import { getLanguages } from '../../../app/app.config';
 import {PushService} from '../../../services/PushService';
 import {NativeService} from '../../../services/NativeService';
 import {AccountService} from '../../../services/AccountService';
+import { getLocalStorage, StorageProxy } from '../../../util/proxy/StorageProxy';
 
 @Component({
   selector: 'app-options',
@@ -41,8 +42,11 @@ export class Options implements AfterViewInit {
     });
   });
 
+  private localStorage: StorageProxy;
+
   constructor() {
-    const theme = localStorage.getItem('theme');
+    this.localStorage = getLocalStorage(this.nativeService);
+    const theme = this.localStorage.getItem('theme');
     this.selectedTheme.set(theme || 'dim');
   }
 
@@ -64,7 +68,7 @@ export class Options implements AfterViewInit {
 
   protected updateTheme(event: Event) {
     const select = event.target as HTMLSelectElement;
-    localStorage.setItem('theme', select.value);
+    this.localStorage.setItem('theme', select.value);
     document.body.setAttribute('data-theme', select.value);
   }
 
