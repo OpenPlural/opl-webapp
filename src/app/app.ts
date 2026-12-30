@@ -18,6 +18,8 @@ import { forgetRememberedSearch } from '../util/RememberSearch';
 import { IconButton } from '../components/icon-button/icon-button';
 import { VerticalCenter } from '../components/vertical-center/vertical-center';
 import { forgetRememberedFriendUserInfo } from '../util/RememberFriend';
+import { getLocalStorage, StorageProxy } from '../util/proxy/StorageProxy';
+import { NativeService } from '../services/NativeService';
 
 @Component({
   selector: 'app-root',
@@ -31,6 +33,7 @@ export class App implements OnInit {
   private readonly currentFrontNotifyService = inject(CurrentFrontNotifyService);
   private readonly errorService = inject(ErrorService);
   private readonly localStorageService = inject(LocalStorageService);
+  private readonly nativeService = inject(NativeService);
   private readonly settingsService = inject(SettingsService);
   private readonly syncService = inject(SyncService);
   private readonly toastService = inject(ToastService);
@@ -57,7 +60,11 @@ export class App implements OnInit {
 
   private initialSyncTriggered = false;
 
+  private localStorage: StorageProxy;
+
   constructor() {
+    this.localStorage = getLocalStorage(this.nativeService);
+
     hookOnDataDeletion(async () => {
       this.languageSelected.set(false);
     });
@@ -97,7 +104,7 @@ export class App implements OnInit {
       this.storagePersistRequested.set(true);
     });
 
-    const lang = localStorage.getItem('languageSelected');
+    const lang = this.localStorage.getItem('languageSelected');
     if (lang && lang === 'true') {
       this.languageSelected.set(true);
     }
@@ -113,10 +120,10 @@ export class App implements OnInit {
         .catch((_) => {});
     }
 
-    let theme = localStorage.getItem('theme');
+    let theme = this.localStorage.getItem('theme');
     if (!theme) {
       theme = 'dim';
-      localStorage.setItem('theme', theme);
+      this.localStorage.setItem('theme', theme);
     }
     document.body.setAttribute('data-theme', theme);
   }
@@ -144,7 +151,7 @@ export class App implements OnInit {
 
   protected chooseLanguage(id: string) {
     this.settingsService.changeLanguage(id);
-    localStorage.setItem('languageSelected', 'true');
+    this.localStorage.setItem('languageSelected', 'true');
     this.languageSelected.set(true);
   }
 

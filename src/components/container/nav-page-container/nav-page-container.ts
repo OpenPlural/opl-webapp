@@ -12,6 +12,7 @@ import { openDialog } from '../../../util/CommonFunctions';
 import { LocalStorageService } from '../../../services/LocalStorageService';
 import {NgClass} from '@angular/common';
 import {SettingsService} from '../../../services/SettingsService';
+import { NativeService } from '../../../services/NativeService';
 
 @Component({
   selector: 'app-nav-page-container',
@@ -23,6 +24,7 @@ export class NavPageContainer implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly accountService = inject(AccountService);
   private readonly localStorageService = inject(LocalStorageService);
+  private readonly nativeService = inject(NativeService);
   private readonly settingsService = inject(SettingsService);
   private readonly webService = inject(WebService);
 
@@ -110,7 +112,7 @@ export class NavPageContainer implements OnInit {
       await this.webService.invalidateCurrentSession();
     }
     this.accountService.logout();
-    await deleteLocalData(this.accountService, this.localStorageService, this.router);
+    await deleteLocalData(this.accountService, this.localStorageService, this.nativeService, this.router);
   }
 
   protected readonly openDialog = openDialog;

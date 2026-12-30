@@ -24,6 +24,7 @@ import { Ids } from '../../../components/ids/ids';
 import { IconButton } from '../../../components/icon-button/icon-button';
 import { Badge } from '../../../components/badge/badge';
 import { getBadgeById, UserBadge } from '../../../services/model/Badge';
+import { NativeService } from '../../../services/NativeService';
 
 @Component({
   selector: 'app-account-settings',
@@ -49,6 +50,7 @@ export class AccountSettings implements OnInit {
   private readonly router = inject(Router);
   private readonly accountService = inject(AccountService);
   private readonly localStorageService = inject(LocalStorageService);
+  private readonly nativeService = inject(NativeService);
   private readonly settingsService = inject(SettingsService);
   private readonly webService = inject(WebService);
 
@@ -208,7 +210,7 @@ export class AccountSettings implements OnInit {
       openDialog('accountError');
       return;
     }
-    await deleteLocalData(this.accountService, this.localStorageService, this.router);
+    await deleteLocalData(this.accountService, this.localStorageService, this.nativeService, this.router);
   }
 
   protected async changePassword(event: SubmitEvent) {

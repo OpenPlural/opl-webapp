@@ -7,12 +7,15 @@ import { hookOnDataDeletion } from '../util/LocalDataDeletion';
 import {toSignal} from '@angular/core/rxjs-interop';
 import {UTCDate} from '@date-fns/utc';
 import {Location} from '@angular/common';
+import { getLocalStorage, StorageProxy } from '../util/proxy/StorageProxy';
+import { NativeService } from './NativeService';
 
 @Injectable({providedIn: 'root'})
 export class SettingsService {
   private readonly translate = inject(TranslateService);
   private readonly location = inject(Location);
   private readonly router = inject(Router);
+  private readonly nativeService = inject(NativeService);
 
   private readonly timeAm = toSignal<string>(this.translate.getStreamOnTranslationChange('format.time.am'), {
     initialValue: null,
@@ -26,8 +29,11 @@ export class SettingsService {
   readonly settings: Signal<Settings>;
   readonly ready = computed(() => this.storage() !== null);
 
+  private localStorage: StorageProxy;
+
   constructor() {
-    const storage = localStorage.getItem("settings");
+    this.localStorage = getLocalStorage(this.nativeService);
+    const storage = this.localStorage.getItem("settings");
     let settings: Settings;
     if (storage) {
       settings = fromJson(storage);
@@ -147,7 +153,7 @@ export class SettingsService {
       updater(updatedSettings);
       return updatedSettings;
     });
-    localStorage.setItem("settings", toJson(this.storage()));
+    this.localStorage.setItem("settings", toJson(this.storage()));
   }
 }
 
