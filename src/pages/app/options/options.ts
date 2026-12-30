@@ -109,6 +109,11 @@ export class Options implements AfterViewInit {
   }
 
   protected getThemeName(theme: string): string {
+    if (theme === 'simplyplural-dark') {
+      return 'Simply Plural (Dark)';
+    } else if (theme === 'simplyplural-light') {
+      return 'Simply Plural (Light)';
+    }
     return theme.charAt(0).toUpperCase() + theme.slice(1);
   }
 
@@ -117,7 +122,7 @@ export class Options implements AfterViewInit {
 }
 
 const THEMES = [
-  'abyss', 'aqua', 'business', 'dark', 'dim', 'dracula', 'halloween', 'night', 'sunset', 'synthwave',
+  'abyss', 'aqua', 'business', 'dark', 'dim', 'dracula', 'halloween', 'night', 'simplyplural-dark', 'sunset', 'synthwave',
   null,
-  'corporate', 'emerald', 'fantasy', 'garden', 'retro'
+  'corporate', 'emerald', 'fantasy', 'garden', 'retro', 'simplyplural-light'
 ];

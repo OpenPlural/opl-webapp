@@ -4,6 +4,54 @@
   themes: dim --default, dracula, dark, sunset, emerald, corporate, synthwave, retro, halloween, garden, aqua, fantasy, business, night, abyss;
 }
 
+@plugin "daisyui/theme" {
+  name: "simplyplural-dark";
+  default: false;
+  prefersdark: true;
+  color-scheme: "dark";
+  --color-base-100: #242731;
+  --color-base-200: #22242d;
+  --color-base-300: #1f222a;
+  --color-base-content: #bcc0c4;
+  --color-accent: #cba863;
+  --color-accent-content: #fdfefe;
+  --color-neutral: #1a1c21;
+  --color-neutral-content: #b5b5ba;
+  --radius-selector: 2rem;
+  --radius-field: 1rem;
+  --radius-box: 0.5rem;
+  --depth: 1;
+}
+
+@plugin "daisyui/theme" {
+  name: "simplyplural-light";
+  default: false;
+  prefersdark: false;
+  color-scheme: "light";
+  --color-base-100: #e6e6e6;
+  --color-base-200: #d1d1d1;
+  --color-base-300: #c8c8c8;
+  --color-base-content: #1b1b1b;
+  --color-accent: #a85d42;
+  --color-accent-content: #210700;
+  --color-neutral: #e6e6e6;
+  --color-neutral-content: #1b1b1b;
+  --radius-selector: 2rem;
+  --radius-field: 1rem;
+  --radius-box: 0.5rem;
+  --depth: 1;
+}
+
+[data-theme="simplyplural-dark"] .btn-soft,
+[data-theme="simplyplural-light"] .btn-soft {
+  --btn-bg: var(--color-base-100);
+}
+
+[data-theme="simplyplural-dark"] .privacyPreview,
+[data-theme="simplyplural-light"] .privacyPreview {
+  @apply badge-soft;
+}
+
 .fieldset {
   @apply text-base;
 }
