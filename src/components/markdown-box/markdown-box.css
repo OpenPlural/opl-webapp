@@ -57,6 +57,11 @@ div.markdown ::ng-deep .centered > table {
   @apply mx-auto;
 }
 
+div.markdown ::ng-deep .row,
+div.markdown ::ng-deep .row > * {
+  @apply flex flex-row items-start gap-2;
+}
+
 div.markdown ::ng-deep .censored:not([data-uncensored="true"]) {
   @apply bg-neutral text-neutral;
   @apply select-none;
