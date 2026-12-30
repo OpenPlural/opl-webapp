@@ -13,12 +13,13 @@
         <input type="checkbox" class="checkbox" name="write" (change)="toggleSelectAll($event)">
       </label>
     </div>
-    @let selectAll = this.selectAll();
+    @let selectedFolders = this.selectedFolders();
+    @let selectedMembers = this.selectedMembers();
     @for (folder of folders(); track folder.id) {
-      <app-folder-list-item [folder]="folder" [selectable]="true" [selected]="selectAll" (selectionStatus)="setFolderSelected(folder, $event)" />
+      <app-folder-list-item [folder]="folder" [selectable]="true" [selected]="selectedFolders.includes(folder.id)" (selectionStatus)="setFolderSelected(folder, $event)" />
     }
     @for (member of members(); track member.id) {
-      <app-member-list-item [member]="member" [editable]="false" [selectable]="true" [selected]="selectAll" (selectionStatus)="setMemberSelected(member, $event)" />
+      <app-member-list-item [member]="member" [editable]="false" [selectable]="true" [selected]="selectedMembers.includes(member.id)" (selectionStatus)="setMemberSelected(member, $event)" />
     }
   </main>
 </app-nav-page-container>
