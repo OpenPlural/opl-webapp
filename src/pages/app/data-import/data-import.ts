@@ -1,4 +1,4 @@
-import {Component, inject, OnDestroy, OnInit, signal} from '@angular/core';
+import {Component, computed, inject, OnDestroy, OnInit, signal} from '@angular/core';
 import {NavPageContainer} from '../../../components/container/nav-page-container/nav-page-container';
 import {TranslatePipe} from '@ngx-translate/core';
 import {ImportFlags, ImportService} from '../../../services/ImportService';
@@ -21,6 +21,22 @@ export class DataImport implements OnInit, OnDestroy {
   protected readonly importFormat = signal<string | null>(null);
   protected readonly importing = signal<boolean>(false);
 
+  protected readonly supportedFlags = computed(() => {
+    const format = this.importFormat();
+    if (!format) return [];
+
+    switch (format) {
+      case 'simplyPlural':
+        return ['folders', 'members', 'customFront', 'customFields', 'privacyBuckets', 'userProfile'];
+      case 'berryTree':
+        return ['folders', 'members', 'customFront', 'customFields', 'polls', 'privacyBuckets', 'userProfile'];
+      case 'openPlural':
+        return ['folders', 'members', 'customFront', 'customFields', 'polls', 'privacyBuckets', 'userProfile'];
+      default:
+        return [];
+    }
+  });
+
   ngOnInit() {
     this.subscription.set(
       this.route.data.subscribe((data) => {
@@ -31,6 +47,10 @@ export class DataImport implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     this.subscription()?.unsubscribe();
+  }
+
+  protected supportsFlag(flag: string): boolean {
+    return this.supportedFlags().includes(flag);
   }
 
   protected importData(event: SubmitEvent) {
@@ -74,6 +94,9 @@ export class DataImport implements OnInit, OnDestroy {
       switch (this.importFormat()) {
         case 'simplyPlural':
           await this.importService.importFromSimplyPlural(fileContent, flags);
+          break;
+        case 'berryTree':
+          await this.importService.importFromBerryTree(fileContent, flags);
           break;
         case 'openPlural':
           await this.importService.importFromOpenPlural(fileContent, flags);

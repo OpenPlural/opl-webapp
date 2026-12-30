@@ -2,8 +2,9 @@ import {inject, Injectable} from '@angular/core';
 import {nullableField} from '../util/NullString';
 import {toColorInt} from '../util/ColorConvert';
 import {WebService} from './WebService';
-import {CUSTOM_FIELD_DATA_TYPE_DATETIME, CUSTOM_FIELD_DATA_TYPE_TEXT} from './model/Field';
+import { CUSTOM_FIELD_DATA_TYPE_DATE, CUSTOM_FIELD_DATA_TYPE_DATETIME, CUSTOM_FIELD_DATA_TYPE_TEXT} from './model/Field';
 import { truncateDate } from '../util/DateTruncate';
+import { POLL_VALIDITY_PERIOD } from './model/Poll';
 
 @Injectable({ providedIn: 'root' })
 export class ImportService {
@@ -55,6 +56,168 @@ export class ImportService {
       gallery,
       user,
       cdn: obj.cdn || null,
+      truncate: flags.truncate,
+    });
+  }
+
+  async importFromBerryTree(input: string, flags: ImportFlags) {
+    const obj = JSON.parse(input);
+
+    let fields: any[] | null = null;
+
+    let folders: any[] | null = null;
+    if (flags.folders && 'folders' in obj) {
+      folders = obj.folders.map((folder: any) => ({
+        id: folder.id,
+        parentId: folder.parent_id || null,
+        name: folder.name,
+        description: nullableField(folder.description),
+        emoji: nullableField(folder.emoji),
+        color: toColorInt(folder.color),
+        sort: 0n,
+        privacy: []
+      }));
+    }
+
+    let members: any[] | null = null;
+    if (flags.members && 'members' in obj) {
+      members = obj.members.map((member: any) => {
+        let fieldValues = {};
+        if (flags.customFields) {
+          const memberFields = member.custom_fields || [];
+          fields = fields || [];
+          fields.push(...memberFields.map((field: any) => {
+            let dataType: string;
+            if (field.type === 'date') {
+              dataType = CUSTOM_FIELD_DATA_TYPE_DATE;
+            } else {
+              dataType = CUSTOM_FIELD_DATA_TYPE_TEXT;
+            }
+            return {
+              id: field.label.toLowerCase(),
+              sort: 0n,
+              name: field.label,
+              dataType,
+              config: null,
+              privacy: [],
+            }
+          }).filter((field: any) => !fields!.some((f: any) => f.id === field.id)));
+          fieldValues = memberFields.reduce((acc: any, field: any) => {
+            acc[field.label.toLowerCase()] = field.type === 'date' ? Date.parse(field.value).toString() : field.value;
+            return acc;
+          }, {});
+        }
+
+        let folders = [];
+        if (flags.folders) {
+          if ('folder_ids' in member && Array.isArray(member.folder_ids)) {
+            folders = member.folder_ids.map((id: any) => id);
+          } else if ('folder_id' in member && member.folder_id) {
+            folders = [member.folder_id];
+          }
+        }
+
+        return {
+          id: member.id,
+          pkId: member.external_source === 'pluralkit' ? nullableField(member.external_id) : null,
+          name: member.name,
+          pronouns: nullableField(member.pronouns),
+          avatar: nullableField(member.avatar),
+          description: nullableField(member.description),
+          color: toColorInt(member.color),
+          archived: member.archived || false,
+          custom: false,
+          sort: 0n,
+          folders,
+          fields: fieldValues,
+          privacy: [],
+        };
+      });
+    }
+    if (flags.customFront && 'custom_statuses' in obj) {
+      members = members || [];
+      members.push(...obj.custom_statuses.map((status: any) => ({
+        id: status.id,
+        name: status.name,
+        pronouns: null,
+        avatar: nullableField(status.image_url),
+        description: nullableField(status.description),
+        color: toColorInt(status.color),
+        archived: false,
+        custom: true,
+        sort: 0n,
+        folders: [],
+        fields: {},
+        privacy: [],
+      })));
+    }
+
+    let privacy: any[] | null = null;
+    if (flags.privacyBuckets && 'privacy_buckets' in obj) {
+      privacy = obj.privacy_buckets.map((bucket: any) => {
+        if (flags.members && 'member_ids' in bucket) {
+          const member = members?.find((m) => m.id === bucket.member_ids[0]);
+          if (member) {
+            member.privacy.push(bucket.id);
+          }
+        }
+
+        return {
+          id: bucket.id,
+          sort: 0n,
+          name: bucket.name,
+          description: null,
+          emoji: null,
+          color: toColorInt(bucket.color),
+        };
+      });
+    }
+
+    let polls: any[] | null = null;
+    if (flags.polls && 'polls' in obj) {
+      polls = obj.polls.map((poll: any) => {
+        const options: any[] = poll.options || [];
+
+        return {
+          name: poll.question,
+          description: null,
+          allowAbstain: false,
+          allowVeto: false,
+          openUntil: truncateDate(new Date(Date.parse(poll.created_at) + POLL_VALIDITY_PERIOD)),
+          customOptions: options.length > 0 ? options.map((o: any) => o.text) : null,
+          answers: options.flatMap((o: any) => o.votes.map((v: any) => {
+            const answer = options.findIndex(opt => opt.text === o.text);
+            return {
+              memberId: v,
+              answer,
+              comment: null,
+            };
+          })) || [],
+        };
+      });
+    }
+
+    let user = null;
+    if (flags.userProfile && 'system' in obj && 'user_settings' in obj) {
+      user = {
+        name: obj.system.username,
+        email: obj.system.email,
+        avatar: obj.user_settings.system_avatar,
+        description: obj.user_settings.system_description,
+        color: 16777215,
+        system: true,
+      };
+    }
+
+    await this.webService.import({
+      privacy,
+      fields,
+      folders,
+      members,
+      polls,
+      gallery: null,
+      user,
+      cdn: null,
       truncate: flags.truncate,
     });
   }

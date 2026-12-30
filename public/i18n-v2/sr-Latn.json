@@ -542,6 +542,7 @@
     },
     "labels": {
       "simplyPlural": "Uvezi iz Simply Plural-a",
+      "berryTree": "Uvezi iz BerryTree-a",
       "openPlural": "Uvezi iz Open Plural-a",
       "file": "Fajl (.json)",
       "flags": "Opcije",
