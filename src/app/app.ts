@@ -45,6 +45,13 @@ export class App implements OnInit {
   protected readonly update = signal<string | null>(null);
   protected readonly updating = signal(false);
 
+  protected readonly accentColor = computed(() => {
+    const settings = this.settingsService.settings();
+    return {
+      accentColor: settings.accentColorEnabled ? settings.accentColor : null,
+      accentColorContent: settings.accentColorEnabled ? settings.accentColorContent : null,
+    }
+  });
   protected readonly installed = computed(() => !!('serviceWorker' in navigator && navigator.serviceWorker.controller));
   protected readonly ready = computed(() => this.storagePersistRequested() && this.initialSyncDone() && this.localStorageService.ready());
   protected readonly toasts = computed(() => this.toastService.toasts());

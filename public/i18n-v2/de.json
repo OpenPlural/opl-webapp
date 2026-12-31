@@ -480,6 +480,7 @@
       "theme": "Theme",
       "lightThemes": "Helle Themen",
       "darkThemes": "Dunkle Themen",
+      "accentColorEnabled": "Benutzerdefinierte Akzentfarbe",
       "dateFormat": "Datumsformat",
       "dateFormatExample": "Das Beispieldatum ist der 1. November 2024",
       "timeFormat": "Uhrzeitformat",
