@@ -196,12 +196,40 @@ export class FolderPage implements OnInit {
   protected async moveFolder(newParent: FolderId | null) {
     const folder = this.folder();
     if (!folder) return;
+    if (newParent === folder.id) {
+      return;
+    }
 
-    await this.localStorageService.updateFolder({
+    const newFolder = {
       ...folder,
       parentId: newParent,
       updatedAt: truncateCurrentDate(),
+    };
+
+    // Ensure valid path to root
+    const folders = [...this.allFolders()].map((f) => {
+      if (f.id === folder.id) {
+        return newFolder;
+      } else {
+        return f;
+      }
     });
+    const visited = new Set<FolderId>();
+    let currentParent = newParent;
+    while (currentParent) {
+      if (visited.has(currentParent)) {
+        return;
+      }
+      visited.add(currentParent);
+
+      const parentFolder = folders.find((f) => f.id === currentParent);
+      if (!parentFolder) {
+        return;
+      }
+      currentParent = parentFolder.parentId;
+    }
+
+    await this.localStorageService.updateFolder(newFolder);
     this.syncService.fullSync();
     this.moving.set(false);
   }
