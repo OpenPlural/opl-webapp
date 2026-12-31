@@ -33,6 +33,17 @@
             }
           }
         </select>
+
+        <label class="w-full label flex justify-between pt-1">
+          <app-vertical-center>
+            <span class="font-medium text-wrap text-base-content">{{'options.labels.accentColorEnabled' | translate}}</span>
+          </app-vertical-center>
+          <app-vertical-center>
+            <input type="checkbox" class="toggle" [class.text-success]="settings.accentColorEnabled" [checked]="settings.accentColorEnabled" (change)="toggleSetting('accentColorEnabled', !settings.accentColorEnabled)">
+          </app-vertical-center>
+        </label>
+        <app-color-input dialogId="accentColorPicker" [initialValue]="toColorInt(settings.accentColor) || BigInt(0)" [editable]="true" (selectColor)="changeAccentColor('accentColor', $event)" />
+        <app-color-input dialogId="accentColorContentPicker" [initialValue]="toColorInt(settings.accentColorContent) || BigInt(0)" [editable]="true" (selectColor)="changeAccentColor('accentColorContent', $event)" />
       </fieldset>
 
       <fieldset class="fieldset">

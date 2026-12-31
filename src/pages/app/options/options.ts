@@ -9,10 +9,13 @@ import {PushService} from '../../../services/PushService';
 import {NativeService} from '../../../services/NativeService';
 import {AccountService} from '../../../services/AccountService';
 import { getLocalStorage, StorageProxy } from '../../../util/proxy/StorageProxy';
+import { ColorInput } from '../../../components/color-input/color-input';
+import { toColor, toColorInt } from '../../../util/ColorConvert';
+import { VerticalCenter } from '../../../components/vertical-center/vertical-center';
 
 @Component({
   selector: 'app-options',
-  imports: [NavPageContainer, TranslatePipe, ToggleSetting],
+  imports: [NavPageContainer, TranslatePipe, ToggleSetting, ColorInput, VerticalCenter],
   templateUrl: './options.html',
 })
 export class Options implements AfterViewInit {
@@ -117,8 +120,14 @@ export class Options implements AfterViewInit {
     return theme.charAt(0).toUpperCase() + theme.slice(1);
   }
 
+  protected changeAccentColor(name: keyof Settings, color: bigint) {
+    this.settingsService.changeStringSetting(name, toColor(color));
+  }
+
   protected readonly getLanguages = getLanguages;
   protected readonly THEMES = THEMES;
+  protected readonly toColorInt = toColorInt;
+  protected readonly BigInt = BigInt;
 }
 
 const THEMES = [

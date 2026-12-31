@@ -170,6 +170,9 @@ export interface Settings {
   hideRootMembers: boolean;
   currentFrontNotify: boolean;
   renameFriendsToContacts: boolean;
+  accentColorEnabled: boolean;
+  accentColor: string;
+  accentColorContent: string;
   showIds: boolean;
 }
 
@@ -187,6 +190,9 @@ function makeDefaultSettings(): Settings {
     hideRootMembers: false,
     currentFrontNotify: false,
     renameFriendsToContacts: false,
+    accentColorEnabled: false,
+    accentColor: '#000000',
+    accentColorContent: '#ffffff',
     showIds: false,
   }
 }

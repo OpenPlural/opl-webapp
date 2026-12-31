@@ -1,6 +1,9 @@
 <div [lang]="languageCode()">
   <div class="min-h-screen h-full w-screen bg-black">
-    <div class="min-h-screen h-full max-w-[900px] mx-auto bg-base-300">
+    @let accentColor = this.accentColor();
+    <div class="min-h-screen h-full max-w-[900px] mx-auto bg-base-300"
+         [style.--color-accent]="accentColor.accentColor"
+         [style.--color-accent-content]="accentColor.accentColorContent">
       @if (ready()) {
         @if (languageSelected()) {
           <router-outlet />
