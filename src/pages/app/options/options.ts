@@ -26,7 +26,7 @@ export class Options implements AfterViewInit {
   protected readonly requestingNotificationPermissions = signal<boolean>(false);
 
   protected readonly settings = computed(() => this.settingsService.settings());
-
+  protected readonly isNative = computed(() => this.nativeService.isNativeApp());
   protected readonly appRoutes = computed(() => {
     const system = this.accountService.account()?.user.system;
     return appRoutes.filter((route) => {
