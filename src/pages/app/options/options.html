@@ -98,7 +98,7 @@
             }
           }
         </button>
-        @if (permissionStatus === 'granted') {
+        @if (permissionStatus === 'granted' || (permissionStatus === 'default' && isNative())) {
           <app-toggle-setting name="options.labels.currentFrontNotify" [toggled]="settings.currentFrontNotify" (toggle)="toggleSetting('currentFrontNotify', $event)" />
         }
       } @else {
