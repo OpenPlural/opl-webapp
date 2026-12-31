@@ -542,6 +542,7 @@
     },
     "labels": {
       "simplyPlural": "Von Simply Plural importieren",
+      "berryTree": "Von BerryTree importieren",
       "openPlural": "Von Open Plural importieren",
       "file": "Datei (.json)",
       "flags": "Optionen",

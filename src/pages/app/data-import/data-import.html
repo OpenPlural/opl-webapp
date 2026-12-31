@@ -9,31 +9,31 @@
       <fieldset class="fieldset border-base-100 rounded-box w-full border-2 p-4">
         <legend class="fieldset-legend">{{'dataImport.labels.flags' | translate}}</legend>
         <label class="label">
-          <input name="folders" type="checkbox" class="checkbox" checked />
+          <input name="folders" type="checkbox" class="checkbox" [disabled]="!supportsFlag('folders')" [checked]="supportsFlag('folders')" />
           {{'dataImport.labels.folders' | translate}}
         </label>
         <label class="label">
-          <input name="members" type="checkbox" class="checkbox" checked />
+          <input name="members" type="checkbox" class="checkbox" [disabled]="!supportsFlag('members')" [checked]="supportsFlag('members')" />
           {{'dataImport.labels.members' | translate}}
         </label>
         <label class="label">
-          <input name="customFront" type="checkbox" class="checkbox" checked />
+          <input name="customFront" type="checkbox" class="checkbox" [disabled]="!supportsFlag('customFront')" [checked]="supportsFlag('customFront')" />
           {{'dataImport.labels.customFront' | translate}}
         </label>
         <label class="label">
-          <input name="customFields" type="checkbox" class="checkbox" checked />
+          <input name="customFields" type="checkbox" class="checkbox" [disabled]="!supportsFlag('customFields')" [checked]="supportsFlag('customFields')" />
           {{'dataImport.labels.customFields' | translate}}
         </label>
         <label class="label">
-          <input name="polls" type="checkbox" class="checkbox" checked />
+          <input name="polls" type="checkbox" class="checkbox" [disabled]="!supportsFlag('polls')" [checked]="supportsFlag('polls')" />
           {{'dataImport.labels.polls' | translate}}
         </label>
         <label class="label">
-          <input name="privacyBuckets" type="checkbox" class="checkbox" checked />
+          <input name="privacyBuckets" type="checkbox" class="checkbox" [disabled]="!supportsFlag('privacyBuckets')" [checked]="supportsFlag('privacyBuckets')" />
           {{'dataImport.labels.privacyBuckets' | translate}}
         </label>
         <label class="label">
-          <input name="userProfile" type="checkbox" class="checkbox" checked />
+          <input name="userProfile" type="checkbox" class="checkbox" [disabled]="!supportsFlag('userProfile')" [checked]="supportsFlag('userProfile')" />
           {{'dataImport.labels.userProfile' | translate}}
         </label>
         <label class="label">

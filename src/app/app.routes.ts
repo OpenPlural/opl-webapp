@@ -138,6 +138,10 @@ export const appRoutes: Routes = [
     component: DataImport,
     data: { name: 'navigation.dataImport', format: 'simplyPlural' }
   }, {
+    path: 'data-import/berryTree',
+    component: DataImport,
+    data: { name: 'navigation.dataImport', format: 'berryTree' }
+  }, {
     path: 'data-import/openPlural',
     component: DataImport,
     data: { name: 'navigation.dataImport', format: 'openPlural' }

@@ -8,6 +8,8 @@ export type PollAnswerId = bigint;
 export const POLL_DELETION_TYPE = 'poll';
 export const POLL_ANSWER_DELETION_TYPE = 'poll-answer';
 
+export const POLL_VALIDITY_PERIOD = 1209600000; // 14 days in milliseconds
+
 export interface Poll {
   id: PollId;
   remoteId: PollId | null;
@@ -38,7 +40,7 @@ export function makePoll(name: string, allowAbstain: boolean, allowVeto: boolean
     description: null,
     allowAbstain,
     allowVeto,
-    openUntil: truncateDate(new Date(Date.now() + 1209600000)), // 14 days from now
+    openUntil: truncateDate(new Date(Date.now() + POLL_VALIDITY_PERIOD)),
     updatedAt: truncateCurrentDate(),
     customOptions,
   };

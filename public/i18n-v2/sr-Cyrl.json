@@ -542,6 +542,7 @@
     },
     "labels": {
       "simplyPlural": "Увези из Simply Plural-а",
+      "berryTree": "Увези из BerryTree-а",
       "openPlural": "Увези из Open Plural-а",
       "file": "Фајл (.json)",
       "flags": "Опције",
