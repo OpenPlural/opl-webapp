@@ -106,6 +106,25 @@ marked.use({
         const nestedHtml = marked.parseInline(token["text"]) as string;
         return `<span class="censored">${nestedHtml}</span>`;
       }
+    }, {
+      name: 'row',
+      level: 'block',
+      start(src) { return src.indexOf('<row>'); },
+      tokenizer(src) {
+        const match = src.match(/^<row>([\s\S]*?)<\/row>/);
+        if (match) {
+          return {
+            type: 'row',
+            raw: match[0],
+            text: match[1],
+          }
+        }
+        return undefined;
+      },
+      renderer(token) {
+        const nestedHtml = marked.parse(token["text"]) as string;
+        return `<div class="row">${nestedHtml}</div>`;
+      }
     }
   ]
 });
