@@ -80,32 +80,59 @@ export class ImportService {
     }
 
     let members: any[] | null = null;
+    let gallery: any[] | null = null;
     if (flags.members && 'members' in obj) {
       members = obj.members.map((member: any) => {
-        let fieldValues = {};
+        let fieldValues: any = {};
         if (flags.customFields) {
           const memberFields = member.custom_fields || [];
           fields = fields || [];
-          fields.push(...memberFields.map((field: any) => {
-            let dataType: string;
-            if (field.type === 'date') {
-              dataType = CUSTOM_FIELD_DATA_TYPE_DATE;
+
+          for (const field of memberFields) {
+            if (field.type === 'block' && field.value.length > 0 && field.value[0].type === 'gallery') {
+              const galleryField = field.value[0];
+              gallery = gallery || [];
+              gallery.push({
+                memberId: member.id,
+                sort: 0n,
+                name: field.label,
+                description: null,
+                photoUrls: galleryField.uris,
+                privacy: [],
+              });
             } else {
-              dataType = CUSTOM_FIELD_DATA_TYPE_TEXT;
+              const id: string = field.label.toLowerCase();
+              let dataType: string;
+              if (field.type === 'date') {
+                dataType = CUSTOM_FIELD_DATA_TYPE_DATE;
+              } else {
+                dataType = CUSTOM_FIELD_DATA_TYPE_TEXT;
+              }
+              if (!fields.some((f: any) => f.id === id)) {
+                fields.push({
+                  id,
+                  sort: 0n,
+                  name: field.label,
+                  dataType,
+                  config: null,
+                  privacy: [],
+                });
+              }
+
+              switch (field.type) {
+                case 'date':
+                  fieldValues[id] = Date.parse(field.value).toString();
+                  break;
+                case 'block':
+                  const text = field.value.map((o: any) => o.text) as string[];
+                  fieldValues[id] = text.join('\n');
+                  break;
+                case 'markdown':
+                  fieldValues[id] = field.value;
+                  break;
+              }
             }
-            return {
-              id: field.label.toLowerCase(),
-              sort: 0n,
-              name: field.label,
-              dataType,
-              config: null,
-              privacy: [],
-            }
-          }).filter((field: any) => !fields!.some((f: any) => f.id === field.id)));
-          fieldValues = memberFields.reduce((acc: any, field: any) => {
-            acc[field.label.toLowerCase()] = field.type === 'date' ? Date.parse(field.value).toString() : field.value;
-            return acc;
-          }, {});
+          }
         }
 
         let folders = [];
@@ -114,6 +141,13 @@ export class ImportService {
             folders = member.folder_ids.map((id: any) => id);
           } else if ('folder_id' in member && member.folder_id) {
             folders = [member.folder_id];
+          }
+        }
+
+        for (const fieldName of Object.keys(fieldValues)) {
+          const fieldValue = nullableField(fieldValues[fieldName]);
+          if (fieldValue === null) {
+            delete fieldValues[fieldName];
           }
         }
 
@@ -215,7 +249,7 @@ export class ImportService {
       folders,
       members,
       polls,
-      gallery: null,
+      gallery,
       user,
       cdn: null,
       truncate: flags.truncate,
