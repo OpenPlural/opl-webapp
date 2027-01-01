@@ -1,4 +1,4 @@
-import {Component, computed, ElementRef, input, model, output, signal, ViewChild} from '@angular/core';
+import { AfterViewInit, Component, computed, ElementRef, input, model, output, signal, ViewChild} from '@angular/core';
 import {parseMarkdown} from '../../util/Markdown';
 
 @Component({
@@ -7,7 +7,7 @@ import {parseMarkdown} from '../../util/Markdown';
   templateUrl: './markdown-box.html',
   styleUrl: './markdown-box.css',
 })
-export class MarkdownBox {
+export class MarkdownBox implements AfterViewInit {
   readonly textareaName = input.required<string>();
   readonly editable = input.required<boolean>();
   readonly useTextarea = input<boolean>(true);
@@ -24,6 +24,23 @@ export class MarkdownBox {
   @ViewChild('markdownEditor') set textarea(ref: ElementRef) {
     if (ref) {
       ref.nativeElement.focus();
+    }
+  }
+
+  ngAfterViewInit() {
+    for (const div of document.getElementsByClassName("markdown")) {
+      this.replaceMarkdownComponents(div);
+    }
+  }
+
+  private replaceMarkdownComponents(element: Element) {
+    if (element.tagName === 'A' && element.hasAttribute('href')) {
+      element.setAttribute('target', '_blank');
+      element.setAttribute('rel', 'noreferrer');
+    }
+
+    for (const child of Array.from(element.children)) {
+      this.replaceMarkdownComponents(child);
     }
   }
 
