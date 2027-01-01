@@ -171,6 +171,7 @@ export interface Settings {
   hideRootMembers: boolean;
   currentFrontNotify: boolean;
   renameFriendsToContacts: boolean;
+  showPrivacyPreviews: boolean;
   accentColorEnabled: boolean;
   accentColor: string;
   accentColorContent: string;
@@ -192,6 +193,7 @@ function makeDefaultSettings(): Settings {
     hideRootMembers: false,
     currentFrontNotify: false,
     renameFriendsToContacts: false,
+    showPrivacyPreviews: true,
     accentColorEnabled: false,
     accentColor: '#000000',
     accentColorContent: '#ffffff',

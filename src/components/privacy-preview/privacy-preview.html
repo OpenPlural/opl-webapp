@@ -1,4 +1,6 @@
-@let dynamicSize = this.dynamicSize();
-<div class="badge privacyPreview text-nowrap" [class.sm:badge-xl]="dynamicSize" [class.px-2]="dynamicSize">
-  {{privacyPreview()}}
-</div>
+@if (show()) {
+  @let dynamicSize = this.dynamicSize();
+  <div class="badge privacyPreview text-nowrap" [class.sm:badge-xl]="dynamicSize" [class.px-2]="dynamicSize">
+    {{privacyPreview()}}
+  </div>
+}
