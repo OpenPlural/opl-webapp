@@ -167,6 +167,7 @@ export interface Settings {
   showSyncToast: boolean;
   useNavMenu: boolean;
   customSortEditor: boolean;
+  bigMemberBox: boolean;
   hideRootMembers: boolean;
   currentFrontNotify: boolean;
   renameFriendsToContacts: boolean;
@@ -187,6 +188,7 @@ function makeDefaultSettings(): Settings {
     showSyncToast: false,
     useNavMenu: true,
     customSortEditor: false,
+    bigMemberBox: false,
     hideRootMembers: false,
     currentFrontNotify: false,
     renameFriendsToContacts: false,

@@ -82,6 +82,7 @@
 
       <div class="divider">{{'options.titles.member' | translate}}</div>
       <app-toggle-setting name="options.labels.customSortEditor" [toggled]="settings.customSortEditor" (toggle)="toggleSetting('customSortEditor', $event)" />
+      <app-toggle-setting name="options.labels.bigMemberBox" [toggled]="settings.bigMemberBox" (toggle)="toggleSetting('bigMemberBox', $event)" />
 
       <div class="divider">{{'options.titles.group' | translate}}</div>
       <app-toggle-setting name="options.labels.hideRootMembers" [toggled]="settings.hideRootMembers" (toggle)="toggleSetting('hideRootMembers', $event)" />
