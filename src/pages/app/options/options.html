@@ -42,8 +42,13 @@
             <input type="checkbox" class="toggle" [class.text-success]="settings.accentColorEnabled" [checked]="settings.accentColorEnabled" (change)="toggleSetting('accentColorEnabled', !settings.accentColorEnabled)">
           </app-vertical-center>
         </label>
-        <app-color-input dialogId="accentColorPicker" [initialValue]="toColorInt(settings.accentColor) || BigInt(0)" [editable]="true" (selectColor)="changeAccentColor('accentColor', $event)" />
-        <app-color-input dialogId="accentColorContentPicker" [initialValue]="toColorInt(settings.accentColorContent) || BigInt(0)" [editable]="true" (selectColor)="changeAccentColor('accentColorContent', $event)" />
+        <app-color-input dialogId="accentColorPicker" [initialValue]="toColorInt(settings.accentColor) || BigInt(0)" [editable]="true" (selectColor)="changeColorSettings('accentColor', $event)" />
+        <app-color-input dialogId="accentColorContentPicker" [initialValue]="toColorInt(settings.accentColorContent) || BigInt(0)" [editable]="true" (selectColor)="changeColorSettings('accentColorContent', $event)" />
+      </fieldset>
+
+      <fieldset class="fieldset">
+        <legend class="fieldset-legend">{{'options.labels.defaultColor' | translate}}</legend>
+        <app-color-input dialogId="defaultItemColorPicker" [initialValue]="toColorInt(settings.defaultItemColor) || BigInt(0)" [editable]="true" (selectColor)="changeColorSettings('defaultItemColor', $event)" />
       </fieldset>
 
       <fieldset class="fieldset">

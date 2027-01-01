@@ -24,6 +24,7 @@ import { MemberSelector } from '../selector/member-selector/member-selector';
 import { truncateCurrentDate } from '../../util/DateTruncate';
 import { SyncService } from '../../services/SyncService';
 import { SearchFlags } from '../search-options/search-options';
+import { toColorInt } from '../../util/ColorConvert';
 
 @Component({
   selector: 'app-member-folder-view',
@@ -202,7 +203,7 @@ export class MemberFolderView implements OnInit {
     if (name.length === 0) {
       return;
     }
-    const member = makeMember(name, this.custom());
+    const member = makeMember(name, this.custom(), toColorInt(this.settingsService.settings().defaultItemColor));
     await this.localStorageService.addMember(member);
     this.router.navigate(['app', 'member', member.id]);
   }
@@ -211,7 +212,7 @@ export class MemberFolderView implements OnInit {
     if (name.length === 0) {
       return;
     }
-    const folder = makeFolder(name, this.currentFolder());
+    const folder = makeFolder(name, this.currentFolder(), toColorInt(this.settingsService.settings().defaultItemColor));
     await this.localStorageService.addFolder(folder);
     this.router.navigate(['app', 'folder', folder.id]);
   }

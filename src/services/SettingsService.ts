@@ -175,6 +175,7 @@ export interface Settings {
   accentColorEnabled: boolean;
   accentColor: string;
   accentColorContent: string;
+  defaultItemColor: string;
   showIds: boolean;
 }
 
@@ -197,6 +198,7 @@ function makeDefaultSettings(): Settings {
     accentColorEnabled: false,
     accentColor: '#000000',
     accentColorContent: '#ffffff',
+    defaultItemColor: '#ffffff',
     showIds: false,
   }
 }

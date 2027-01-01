@@ -11,6 +11,8 @@ import { compareCustomSort } from '../../../util/CustomSort';
 import { openDialog } from '../../../util/CommonFunctions';
 import {ToggleIconButton} from '../../../components/toggle-icon-button/toggle-icon-button';
 import {VerticalCenter} from '../../../components/vertical-center/vertical-center';
+import { SettingsService } from '../../../services/SettingsService';
+import { toColorInt } from '../../../util/ColorConvert';
 
 @Component({
   selector: 'app-privacy-buckets',
@@ -20,6 +22,7 @@ import {VerticalCenter} from '../../../components/vertical-center/vertical-cente
 })
 export class PrivacyBuckets implements OnInit {
   private readonly router = inject(Router);
+  private readonly settingsService = inject(SettingsService);
   private readonly webService = inject(WebService);
 
   protected readonly reorder = signal<boolean>(false);
@@ -67,7 +70,7 @@ export class PrivacyBuckets implements OnInit {
       }
     }
 
-    const bucket = makePrivacyBucket(name, lastSortId + 1n);
+    const bucket = makePrivacyBucket(name, lastSortId + 1n, toColorInt(this.settingsService.settings().defaultItemColor));
     bucket.id = await this.webService.createPrivacyBucket(bucket);
     this.gotoPrivacyBucket(bucket.id);
   }

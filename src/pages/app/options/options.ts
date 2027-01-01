@@ -84,6 +84,10 @@ export class Options implements AfterViewInit {
     this.settingsService.changeBooleanSetting(name, state);
   }
 
+  protected changeColorSettings(name: keyof Settings, color: bigint) {
+    this.settingsService.changeStringSetting(name, toColor(color));
+  }
+
   protected isNativeApp() {
     return this.nativeService.isNativeApp();
   }
@@ -118,10 +122,6 @@ export class Options implements AfterViewInit {
       return 'Simply Plural (Light)';
     }
     return theme.charAt(0).toUpperCase() + theme.slice(1);
-  }
-
-  protected changeAccentColor(name: keyof Settings, color: bigint) {
-    this.settingsService.changeStringSetting(name, toColor(color));
   }
 
   protected readonly getLanguages = getLanguages;

@@ -30,7 +30,7 @@ export interface ExtendedMember {
   hasGallery: boolean;
 }
 
-export function makeMember(name: string, custom: boolean): Member {
+export function makeMember(name: string, custom: boolean, color: bigint): Member {
   const currentDate = truncateCurrentDate();
   return {
     id: generateLocalId(),
@@ -41,7 +41,7 @@ export function makeMember(name: string, custom: boolean): Member {
     pronouns: null,
     avatar: null,
     description: null,
-    color: 16777215n,
+    color,
     archived: false,
     custom,
     privacyPreview: null,

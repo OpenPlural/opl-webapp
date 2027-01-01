@@ -24,14 +24,14 @@ export interface SimplePrivacyBucket {
   color: bigint;
 }
 
-export function makePrivacyBucket(name: string, sort: bigint): PrivacyBucket {
+export function makePrivacyBucket(name: string, sort: bigint, color: bigint): PrivacyBucket {
   return {
     id: 0n,
     sort,
     name,
     description: null,
     emoji: null,
-    color: 16777215n,
+    color,
     folders: [],
     members: [],
     friends: []
