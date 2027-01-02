@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, output, signal } from '@angular/core';
+import { Component, computed, inject, input, OnInit, output, signal } from '@angular/core';
 import { Member } from '../../../services/model/Member';
 import { LocalStorageService } from '../../../services/LocalStorageService';
 import { compareCustomSort } from '../../../util/CustomSort';
@@ -12,12 +12,13 @@ import { truncateCurrentDate } from '../../../util/DateTruncate';
   imports: [CustomFieldValue, IconButton],
   templateUrl: './member-custom-fields-page.html',
 })
-export class MemberCustomFieldsPage {
+export class MemberCustomFieldsPage implements OnInit {
   private readonly localStorageService = inject(LocalStorageService);
 
   readonly member = input.required<Member>();
+  readonly pendingUpdates = input.required<CustomFieldDataUpdate[] | null>();
   readonly editingData = output<boolean>();
-  readonly fieldUpdates = output<CustomFieldDataUpdate[]>()
+  readonly fieldUpdates = output<CustomFieldDataUpdate[]>();
 
   protected readonly editing = signal<boolean>(false);
   protected readonly updatedFields = signal<CustomFieldDataUpdate[] | null>(null);
@@ -44,6 +45,10 @@ export class MemberCustomFieldsPage {
       return { field, value };
     });
   });
+
+  ngOnInit() {
+    this.updatedFields.set(this.pendingUpdates());
+  }
 
   protected toggleEdit() {
     this.editing.update((b) => !b);

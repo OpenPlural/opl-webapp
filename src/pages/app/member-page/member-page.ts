@@ -62,8 +62,6 @@ export class MemberPage {
   protected readonly updatedMemberFolders = signal<FolderId[] | null>(null);
   protected readonly editingCustomFieldData = signal<boolean>(false);
   protected readonly updatedCustomFieldData = signal<CustomFieldDataUpdate[] | null>(null);
-  protected readonly updatedArchived = signal<boolean | null>(null);
-  protected readonly updatedPkId = signal<string | null>(null);
 
   protected readonly id = toSignal(
     this.route.paramMap.pipe(
@@ -97,6 +95,20 @@ export class MemberPage {
     return gallery.sort(compareCustomSort);
   })
 
+  protected async updatedMemberField(name: keyof Member, value: any) {
+    const member = this.member();
+    if (!member) return;
+
+    this.updatedMemberProfile.update((updated) => {
+      if (!updated) {
+        updated = Object.assign({}, member);
+      }
+      // @ts-ignore
+      updated[name] = value;
+      return updated;
+    });
+  }
+
   protected async delete() {
     const member = this.member();
     if (!member) return;
@@ -115,22 +127,6 @@ export class MemberPage {
     let updatedMember = this.updatedMemberProfile();
     if (!updatedMember && !member.remoteId) {
       updatedMember = member;
-    }
-
-    const updatedArchived = this.updatedArchived();
-    if (updatedArchived !== null) {
-      if (!updatedMember) {
-        updatedMember = member;
-      }
-      updatedMember.archived = updatedArchived;
-    }
-
-    const updatedPkId = this.updatedPkId();
-    if (updatedPkId !== null) {
-      if (!updatedMember) {
-        updatedMember = member;
-      }
-      updatedMember.pkId = nullableField(updatedPkId);
     }
 
     const folderUpdates = this.updatedMemberFolders();
