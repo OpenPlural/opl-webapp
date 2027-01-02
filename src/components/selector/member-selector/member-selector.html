@@ -1,7 +1,7 @@
 @let members = this.members();
 @let multiple = this.selectMultiple();
 <app-selector [dialogId]="dialogId()" [title]="title()" [canSubmit]="multiple" (submitSelection)="submitSelection.emit(this.updatedSelection())" (forceClose)="forceClose.emit()">
-  <div class="text-right -mt-15">
+  <div class="selector-actions">
     <app-toggle-icon-button name="members.labels.archived" icon="fa-archive" [toggled]="showArchived()" (toggle)="toggleShowArchived()" />
   </div>
   @let selection = this.updatedSelection();

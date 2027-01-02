@@ -1,9 +1,11 @@
 import { Component, input, output } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
+import { ToggleIconButton } from '../../toggle-icon-button/toggle-icon-button';
+import { IconButton } from '../../icon-button/icon-button';
 
 @Component({
   selector: 'app-selector',
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, ToggleIconButton, IconButton],
   templateUrl: './selector.html',
 })
 export class Selector {
