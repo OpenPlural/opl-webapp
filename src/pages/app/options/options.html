@@ -135,7 +135,7 @@
         <button class="btn btn-soft w-full" [disabled]="syncing()" (click)="triggerSync()">
           {{'sync.trigger' | translate}}
         </button>
-        <button class="btn btn-error w-full" [disabled]="syncing()">
+        <button class="btn btn-error w-full" [disabled]="syncing()" (click)="openDialog('forceSyncPrompt')">
           {{'sync.force' | translate}}
         </button>
       </div>
