@@ -4,6 +4,10 @@
   <div class="selector-actions">
     <app-toggle-icon-button name="members.labels.archived" icon="fa-archive" [toggled]="showArchived()" (toggle)="toggleShowArchived()" />
   </div>
+  <label class="input w-full">
+    <i class="fa fa-search"></i>
+    <input type="search" class="grow" [value]="searchQuery()" (input)="searchQuery.set($any($event).target.value)">
+  </label>
   @let selection = this.updatedSelection();
   @for (member of members; track member.id) {
     <app-member-list-item [member]="member" [editable]="false" [selectable]="multiple" [selected]="selection.includes(member.id)" (selectionStatus)="setSelected(member.id, $event)" (action)="setSelected(member.id, true)" />
