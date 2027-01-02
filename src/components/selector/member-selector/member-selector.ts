@@ -24,41 +24,35 @@ export class MemberSelector implements OnInit {
   readonly forceClose = output();
 
   readonly updatedSelection = signal<MemberId[]>([]);
+  readonly searchQuery = signal<string | null>(null);
   readonly showArchived = signal<boolean>(false);
 
   readonly members = computed(() => {
     const frontingFirst = this.frontingFirst();
     const front = this.localStorageService.ongoingFront();
     const custom = this.custom();
+    const searchQuery = this.searchQuery();
     const showArchived = this.showArchived();
-    if (custom === undefined) {
-      return this.localStorageService.members()
-        .filter((member) => showArchived || !member.archived)
-        .sort((a, b) => {
-          if (frontingFirst) {
-            const aFronting = front.some((entry) => entry.member === a.id);
-            const bFronting = front.some((entry) => entry.member === b.id);
-            if (aFronting && !bFronting) return -1;
-            if (!aFronting && bFronting) return 1;
-          }
-          if (!a.custom && b.custom) return -1;
-          if (a.custom && !b.custom) return 1;
-          return compareCustomSort(a, b);
-        });
-    } else {
-      return this.localStorageService.members()
-        .filter((member) => showArchived || !member.archived)
-        .filter((member) => member.custom === custom)
-        .sort((a, b) => {
-          if (frontingFirst) {
-            const aFronting = front.some((entry) => entry.member === a.id);
-            const bFronting = front.some((entry) => entry.member === b.id);
-            if (aFronting && !bFronting) return -1;
-            if (!aFronting && bFronting) return 1;
-          }
-          return compareCustomSort(a, b);
-        });
+
+    let members = this.localStorageService.members().filter((m) => showArchived || !m.archived);
+    if (custom !== undefined) {
+      members = members.filter((m) => m.custom === custom);
     }
+    if (searchQuery) {
+      const lowerQuery = searchQuery.toLowerCase();
+      members = members.filter((m) => m.name.toLowerCase().includes(lowerQuery));
+    }
+    return members.sort((a, b) => {
+      if (frontingFirst) {
+        const aFronting = front.some((entry) => entry.member === a.id);
+        const bFronting = front.some((entry) => entry.member === b.id);
+        if (aFronting && !bFronting) return -1;
+        if (!aFronting && bFronting) return 1;
+      }
+      if (!a.custom && b.custom) return -1;
+      if (a.custom && !b.custom) return 1;
+      return compareCustomSort(a, b);
+    });
   });
 
   ngOnInit() {
