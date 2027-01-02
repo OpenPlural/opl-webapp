@@ -42,8 +42,13 @@
             <input type="checkbox" class="toggle" [class.text-success]="settings.accentColorEnabled" [checked]="settings.accentColorEnabled" (change)="toggleSetting('accentColorEnabled', !settings.accentColorEnabled)">
           </app-vertical-center>
         </label>
-        <app-color-input dialogId="accentColorPicker" [initialValue]="toColorInt(settings.accentColor) || BigInt(0)" [editable]="true" (selectColor)="changeAccentColor('accentColor', $event)" />
-        <app-color-input dialogId="accentColorContentPicker" [initialValue]="toColorInt(settings.accentColorContent) || BigInt(0)" [editable]="true" (selectColor)="changeAccentColor('accentColorContent', $event)" />
+        <app-color-input dialogId="accentColorPicker" [initialValue]="toColorInt(settings.accentColor) || BigInt(0)" [editable]="true" (selectColor)="changeColorSettings('accentColor', $event)" />
+        <app-color-input dialogId="accentColorContentPicker" [initialValue]="toColorInt(settings.accentColorContent) || BigInt(0)" [editable]="true" (selectColor)="changeColorSettings('accentColorContent', $event)" />
+      </fieldset>
+
+      <fieldset class="fieldset">
+        <legend class="fieldset-legend">{{'options.labels.defaultColor' | translate}}</legend>
+        <app-color-input dialogId="defaultItemColorPicker" [initialValue]="toColorInt(settings.defaultItemColor) || BigInt(0)" [editable]="true" (selectColor)="changeColorSettings('defaultItemColor', $event)" />
       </fieldset>
 
       <fieldset class="fieldset">
@@ -79,9 +84,12 @@
       <app-toggle-setting name="options.labels.showSyncToast" [toggled]="settings.showSyncToast" (toggle)="toggleSetting('showSyncToast', $event)" />
       <app-toggle-setting name="options.labels.useNavMenu" [toggled]="settings.useNavMenu" (toggle)="toggleSetting('useNavMenu', $event)" />
       <app-toggle-setting name="options.labels.renameFriendsToContacts" [toggled]="settings.renameFriendsToContacts" (toggle)="toggleSetting('renameFriendsToContacts', $event)" />
+      <app-toggle-setting name="options.labels.showPrivacyPreviews" [toggled]="settings.showPrivacyPreviews" (toggle)="toggleSetting('showPrivacyPreviews', $event)" />
 
       <div class="divider">{{'options.titles.member' | translate}}</div>
       <app-toggle-setting name="options.labels.customSortEditor" [toggled]="settings.customSortEditor" (toggle)="toggleSetting('customSortEditor', $event)" />
+      <app-toggle-setting name="options.labels.bigMemberBox" [toggled]="settings.bigMemberBox" (toggle)="toggleSetting('bigMemberBox', $event)" />
+      <app-toggle-setting name="options.labels.bigGroupTag" [toggled]="settings.bigGroupTag" (toggle)="toggleSetting('bigGroupTag', $event)" />
 
       <div class="divider">{{'options.titles.group' | translate}}</div>
       <app-toggle-setting name="options.labels.hideRootMembers" [toggled]="settings.hideRootMembers" (toggle)="toggleSetting('hideRootMembers', $event)" />
@@ -123,6 +131,17 @@
 
       <div class="divider">{{'options.titles.advanced' | translate}}</div>
       <app-toggle-setting name="options.labels.showIds" [toggled]="settings.showIds" (toggle)="toggleSetting('showIds', $event)" />
+      <div class="mt-2 grid xs:grid-cols-2 gap-2">
+        <button class="btn btn-soft w-full" [disabled]="syncing()" (click)="triggerSync()">
+          {{'sync.trigger' | translate}}
+        </button>
+        <button class="btn btn-error w-full" [disabled]="syncing()">
+          {{'sync.force' | translate}}
+        </button>
+      </div>
     </div>
   </main>
 </app-nav-page-container>
+<app-popup-confirm dialogId="forceSyncPrompt" title="sync.force" (confirm)="forceSync()">
+  {{'sync.forcePrompt' | translate }}
+</app-popup-confirm>

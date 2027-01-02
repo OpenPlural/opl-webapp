@@ -19,7 +19,7 @@ export interface Folder {
   updatedAt: string;
 }
 
-export function makeFolder(name: string, parentId: FolderId | null): Folder {
+export function makeFolder(name: string, parentId: FolderId | null, color: bigint): Folder {
   const currentDate = truncateCurrentDate();
   return {
     id: generateLocalId(),
@@ -29,7 +29,7 @@ export function makeFolder(name: string, parentId: FolderId | null): Folder {
     name,
     description: null,
     emoji: null,
-    color: 16777215n,
+    color,
     privacyPreview: null,
     createdAt: currentDate,
     updatedAt: currentDate

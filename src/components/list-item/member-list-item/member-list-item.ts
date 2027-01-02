@@ -14,6 +14,7 @@ import { NotificationService } from '../../../services/NotificationService';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { firstValueFrom } from 'rxjs';
 import { PrivacyPreview } from '../../privacy-preview/privacy-preview';
+import { SettingsService } from '../../../services/SettingsService';
 
 @Component({
   selector: 'app-member-list-item',
@@ -25,6 +26,7 @@ export class MemberListItem {
   private readonly currentFrontNotifyService = inject(CurrentFrontNotifyService);
   private readonly localStorageService = inject(LocalStorageService);
   private readonly notificationService = inject(NotificationService);
+  private readonly settingsService = inject(SettingsService);
   private readonly syncService = inject(SyncService);
 
   private readonly messageBoardNotificationTitle = toSignal<string>(
@@ -45,7 +47,7 @@ export class MemberListItem {
   readonly action = output();
 
   protected readonly cssColor = computed(() => toColor(this.member().color));
-
+  protected readonly bigMemberBoxCss = computed(() => this.settingsService.settings().bigMemberBox ? 'py-1.5' : '');
   protected readonly fronting = computed(() => {
     const memberId = this.member().id;
     return this.localStorageService.ongoingFront().find((entry) => entry.member === memberId);

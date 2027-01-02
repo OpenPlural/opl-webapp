@@ -18,7 +18,9 @@
       "finished": "Successfully synced front with the server",
       "retry": "Front sync incomplete. Retrying…"
     },
-    "trigger": "Sync now"
+    "trigger": "Sync now",
+    "force": "Force sync",
+    "forcePrompt": "Force syncing will overwrite all local data with the server data. Are you sure you want to do this?"
   },
   "error": {
     "misrouted": "The resource with this ID could not be found."
@@ -481,6 +483,7 @@
       "lightThemes": "Light themes",
       "darkThemes": "Dark themes",
       "accentColorEnabled": "Custom Accent Color",
+      "defaultColor": "Default Color",
       "dateFormat": "Date Format",
       "dateFormatExample": "The example date is the 1st of November 2024",
       "timeFormat": "Time Format",
@@ -507,9 +510,21 @@
         "name": "Rename friends to contacts",
         "description": "When enabled, the app replaces friend terminology with contacts"
       },
+      "showPrivacyPreviews": {
+        "name": "Show privacy previews",
+        "description": "When enabled, you will see a preview of the privacy buckets of folders, members, etc."
+      },
       "customSortEditor": {
         "name": "Show custom sort editor",
         "description": "When enabled, you will be able to reorder folders and members by changing their sorting values"
+      },
+      "bigMemberBox": {
+        "name": "Bigger member boxes",
+        "description": "When enabled, member boxes in the member list will be slightly bigger"
+      },
+      "bigGroupTag": {
+        "name": "Bigger group tags",
+        "description": "When enabled, the group tags on member profiles will have more padding"
       },
       "hideRootMembers": {
         "name": "Hide members from the root folder if they are part of a folder",

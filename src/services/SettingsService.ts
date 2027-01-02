@@ -167,12 +167,16 @@ export interface Settings {
   showSyncToast: boolean;
   useNavMenu: boolean;
   customSortEditor: boolean;
+  bigMemberBox: boolean;
+  bigGroupTag: boolean;
   hideRootMembers: boolean;
   currentFrontNotify: boolean;
   renameFriendsToContacts: boolean;
+  showPrivacyPreviews: boolean;
   accentColorEnabled: boolean;
   accentColor: string;
   accentColorContent: string;
+  defaultItemColor: string;
   showIds: boolean;
 }
 
@@ -187,12 +191,16 @@ function makeDefaultSettings(): Settings {
     showSyncToast: false,
     useNavMenu: true,
     customSortEditor: false,
+    bigMemberBox: false,
+    bigGroupTag: false,
     hideRootMembers: false,
     currentFrontNotify: false,
     renameFriendsToContacts: false,
+    showPrivacyPreviews: true,
     accentColorEnabled: false,
     accentColor: '#000000',
     accentColorContent: '#ffffff',
+    defaultItemColor: '#ffffff',
     showIds: false,
   }
 }
