@@ -12,22 +12,28 @@ import { getLocalStorage, StorageProxy } from '../../../util/proxy/StorageProxy'
 import { ColorInput } from '../../../components/color-input/color-input';
 import { toColor, toColorInt } from '../../../util/ColorConvert';
 import { VerticalCenter } from '../../../components/vertical-center/vertical-center';
+import { LocalStorageService } from '../../../services/LocalStorageService';
+import { SyncService } from '../../../services/SyncService';
+import { PopupConfirm } from '../../../components/popup-confirm/popup-confirm';
 
 @Component({
   selector: 'app-options',
-  imports: [NavPageContainer, TranslatePipe, ToggleSetting, ColorInput, VerticalCenter],
+  imports: [NavPageContainer, TranslatePipe, ToggleSetting, ColorInput, VerticalCenter, PopupConfirm],
   templateUrl: './options.html',
 })
 export class Options implements AfterViewInit {
   private readonly accountService = inject(AccountService);
+  private readonly localStorageService = inject(LocalStorageService);
   private readonly nativeService = inject(NativeService);
   private readonly pushService = inject(PushService);
   private readonly settingsService = inject(SettingsService);
+  private readonly syncService = inject(SyncService);
 
   protected readonly selectedTheme = signal<string>('');
   protected readonly permissionStatus = signal<string>('default');
   protected readonly requestingNotificationPermissions = signal<boolean>(false);
 
+  protected readonly syncing = computed(() => this.syncService.syncInProgress());
   protected readonly settings = computed(() => this.settingsService.settings());
   protected readonly isNative = computed(() => this.nativeService.isNativeApp());
   protected readonly appRoutes = computed(() => {
@@ -122,6 +128,17 @@ export class Options implements AfterViewInit {
       return 'Simply Plural (Light)';
     }
     return theme.charAt(0).toUpperCase() + theme.slice(1);
+  }
+
+  protected async triggerSync() {
+    this.localStorageService.markDirty();
+    await this.syncService.fullSync();
+  }
+
+  protected async forceSync() {
+    await this.localStorageService.clear();
+    this.localStorageService.markDirty();
+    await this.syncService.fullSync();
   }
 
   protected readonly getLanguages = getLanguages;

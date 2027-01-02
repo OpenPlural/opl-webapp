@@ -131,6 +131,17 @@
 
       <div class="divider">{{'options.titles.advanced' | translate}}</div>
       <app-toggle-setting name="options.labels.showIds" [toggled]="settings.showIds" (toggle)="toggleSetting('showIds', $event)" />
+      <div class="mt-2 grid xs:grid-cols-2 gap-2">
+        <button class="btn btn-soft w-full" [disabled]="syncing()" (click)="triggerSync()">
+          {{'sync.trigger' | translate}}
+        </button>
+        <button class="btn btn-error w-full" [disabled]="syncing()">
+          {{'sync.force' | translate}}
+        </button>
+      </div>
     </div>
   </main>
 </app-nav-page-container>
+<app-popup-confirm dialogId="forceSyncPrompt" title="sync.force" (confirm)="forceSync()">
+  {{'sync.forcePrompt' | translate }}
+</app-popup-confirm>
