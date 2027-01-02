@@ -18,35 +18,38 @@
     </app-pager>
     <div class="scroll-container flex flex-col">
       <div class="pt-10 p-5 overflow-y-auto" cdkScrollable>
+        @let updatedMemberProfile = this.updatedMemberProfile() || member;
         @switch (tab) {
           @case ('profile') {
-            <app-member-profile-page [member]="member" [folders]="folders()" [editable]="true"
+            <app-member-profile-page [member]="updatedMemberProfile" [folders]="folders()" [editable]="true"
                                      [showGalleryOption]="true" [editSelectableFolders]="allFolders()"
-                                     (updateMember)="updatedMemberProfile.set($event)"
+                                     (updateMember)="this.updatedMemberProfile.set($event)"
                                      (updateFolders)="updatedMemberFolders.set($event)"
                                      (openGallery)="selectedTab.set('gallery')"/>
           }
           @case ('gallery') {
-            <app-member-gallery [memberId]="member.id" [gallery]="gallery()" [editable]="true"
+            <app-member-gallery [memberId]="updatedMemberProfile.id" [gallery]="gallery()" [editable]="true"
                                 (closeGallery)="selectedTab.set('profile')" />
           }
           @case ('customFields') {
-            <app-member-custom-fields-page [member]="member"
+            <app-member-custom-fields-page [member]="updatedMemberProfile"
+                                           [pendingUpdates]="updatedCustomFieldData()"
                                            (fieldUpdates)="updatedCustomFieldData.set($event)"
                                            (editingData)="editingCustomFieldData.set($event)" />
           }
           @case ('messageBoard') {
-            <app-member-message-board-page [member]="member" />
+            <app-member-message-board-page [member]="updatedMemberProfile" />
           }
           @case ('frontHistory') {
-            <app-member-front-history-page [member]="member" />
+            <app-member-front-history-page [member]="updatedMemberProfile" />
           }
           @case ('notes') {
-            <app-member-notes-page [member]="member" />
+            <app-member-notes-page [member]="updatedMemberProfile" />
           }
           @case ('options') {
-            <app-member-options-page [member]="member" (updateArchived)="updatedArchived.set($event)"
-            (updatePkId)="updatedPkId.set($event)"/>
+            <app-member-options-page [member]="updatedMemberProfile"
+                                     (updateArchived)="updatedMemberField('archived', $event)"
+                                     (updatePkId)="updatedMemberField('pkId', $event)"/>
           }
         }
       </div>
