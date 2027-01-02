@@ -15,6 +15,7 @@ import { VerticalCenter } from '../../../components/vertical-center/vertical-cen
 import { LocalStorageService } from '../../../services/LocalStorageService';
 import { SyncService } from '../../../services/SyncService';
 import { PopupConfirm } from '../../../components/popup-confirm/popup-confirm';
+import { openDialog } from '../../../util/CommonFunctions';
 
 @Component({
   selector: 'app-options',
@@ -145,6 +146,7 @@ export class Options implements AfterViewInit {
   protected readonly THEMES = THEMES;
   protected readonly toColorInt = toColorInt;
   protected readonly BigInt = BigInt;
+  protected readonly openDialog = openDialog;
 }
 
 const THEMES = [
