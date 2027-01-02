@@ -38,7 +38,7 @@ export class MemberProfilePage implements OnInit {
   protected readonly customSortEditor = computed(
     () => this.settingsService.settings().customSortEditor,
   );
-  protected readonly loadAvatars = computed(() => this.settingsService.settings().loadAvatars);
+  protected readonly settings = computed(() => this.settingsService.settings());
 
   protected readonly avatarUrl = signal<string | null>(null);
   protected readonly description = signal<string>('');

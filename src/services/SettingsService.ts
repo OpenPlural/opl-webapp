@@ -168,6 +168,7 @@ export interface Settings {
   useNavMenu: boolean;
   customSortEditor: boolean;
   bigMemberBox: boolean;
+  bigGroupTag: boolean;
   hideRootMembers: boolean;
   currentFrontNotify: boolean;
   renameFriendsToContacts: boolean;
@@ -191,6 +192,7 @@ function makeDefaultSettings(): Settings {
     useNavMenu: true,
     customSortEditor: false,
     bigMemberBox: false,
+    bigGroupTag: false,
     hideRootMembers: false,
     currentFrontNotify: false,
     renameFriendsToContacts: false,

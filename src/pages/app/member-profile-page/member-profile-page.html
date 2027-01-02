@@ -1,11 +1,12 @@
 @let member = this.member();
 @let editable = this.editable();
+@let settings = this.settings();
 @let avatarUrl = this.avatarUrl();
 <div class="mx-auto my-2 w-fit text-center" [class.cursor-pointer]="editable">
   <app-profile-picture [avatarUrl]="avatarUrl || member.avatar" size="w-48" fallbackSize="fa-5x" [roundPfp]="false" (click)="openAvatarPrompt()" />
   @if (showGalleryOption()) {
     <div class="mt-2">
-      <button class="w-full btn btn-soft" [disabled]="!loadAvatars()" (click)="viewGallery()">
+      <button class="w-full btn btn-soft" [disabled]="!settings.loadAvatars" (click)="viewGallery()">
         <i class="fa fa-picture-o"></i>
         {{'members.actions.gallery.open' | translate}}
       </button>
@@ -53,7 +54,13 @@
     } @else {
       <div class="wrap-break-word max-w-full">
         @for (folder of folders; track folder.id) {
-          <div class="inline-block max-w-full border-b-2 rounded-sm mx-1" [style]="'border-color:' + toColor(folder.color)">{{(folder.emoji ? folder.emoji + ' ' : '') + folder.name}}</div>
+          <div class="inline-block max-w-full border-b-2 rounded-sm"
+               [class.mx-1]="!settings.bigGroupTag"
+               [class.mx-3]="settings.bigGroupTag"
+               [class.my-1]="settings.bigGroupTag"
+               [style]="'border-color:' + toColor(folder.color)">
+            {{(folder.emoji ? folder.emoji + ' ' : '') + folder.name}}
+          </div>
         }
       </div>
       @if (editable) {
