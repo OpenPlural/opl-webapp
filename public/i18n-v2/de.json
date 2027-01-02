@@ -18,7 +18,9 @@
       "finished": "Front erfolgreich synchronisiert",
       "retry": "Front-Synchronisation unvollständig. Wird erneut versucht…"
     },
-    "trigger": "Jetzt synchronisieren"
+    "trigger": "Jetzt synchronisieren",
+    "force": "Synchronisation erzwingen",
+    "forcePrompt": "Das Erzwingen der Synchronisation wird alle lokalen Daten mit den Serverdaten überschreiben. Bist du dir sicher, dass du das tun willst?"
   },
   "error": {
     "misrouted": "Die Ressource mit dieser ID konnte nicht gefunden werden."
@@ -481,6 +483,7 @@
       "lightThemes": "Helle Themen",
       "darkThemes": "Dunkle Themen",
       "accentColorEnabled": "Benutzerdefinierte Akzentfarbe",
+      "defaultColor": "Standardfarbe",
       "dateFormat": "Datumsformat",
       "dateFormatExample": "Das Beispieldatum ist der 1. November 2024",
       "timeFormat": "Uhrzeitformat",
@@ -507,9 +510,21 @@
         "name": "Freunde zu Kontakte umbenennen",
         "description": "Wenn diese Option aktiviert ist, ersetzt die App die Bezeichnung \"Freunde\" durch \"Kontakte\""
       },
+      "showPrivacyPreviews": {
+        "name": "Privatsphäre-Vorschau anzeigen",
+        "description": "Wenn diese Option aktiviert ist, siehst du eine Vorschau der Privatsphäre-Buckets von Ordnern, Mitgliedern, etc."
+      },
       "customSortEditor": {
         "name": "Sortierwert Editor anzeigen",
         "description": "Wenn diese Option aktiviert ist, kannst du Ordner und Mitglieder beliebig ordnen, indem du deren Sortierwerte änderst"
+      },
+      "bigMemberBox": {
+        "name": "Größere Mitgliederboxen",
+        "description": "Wenn diese Option aktiviert ist, werden die Mitgliederboxen in der Mitgliederliste etwas größer angezeigt"
+      },
+      "bigGroupTag": {
+        "name": "Größere Gruppentags",
+        "description": "Wenn diese Option aktiviert ist, haben die Gruppentags auf Mitgliederprofilen mehr Abstand zueinander"
       },
       "hideRootMembers": {
         "name": "Mitglieder eines Ordners nicht im Stammordner anzeigen",

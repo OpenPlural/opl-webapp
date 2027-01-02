@@ -18,7 +18,9 @@
       "finished": "Uspješno sinkronizirano front",
       "retry": "Sinkronizacija fronta nije dovršena. Ponavljanje…"
     },
-    "trigger": "Sinkroniraj"
+    "trigger": "Sinkroniraj",
+    "force": "Prisilno sinkroniziraj",
+    "forcePrompt": "Prisilno sinkroniziranje će prepisati sve lokalne podatke s podacima servera. Jeste li sigurni da to želite učiniti?"
   },
   "error": {
     "misrouted": "Resurs s ovim ID-om nije pronađen."
@@ -324,8 +326,8 @@
       "pull": "Uvezi iz PluralKit-a"
     },
     "prompts": {
-      "push": "Želite li zaista izvesti članove u PluralKit? Ovo će prebrisati postojeće profile na PluralKit-u.",
-      "pull": "Želite li zaista uvesti članove iz PluralKit-a? Ovo će prebrisati postojeće profile na Open Plural-u."
+      "push": "Želite li zaista izvesti članove u PluralKit? Ovo će prepisati postojeće profile na PluralKit-u.",
+      "pull": "Želite li zaista uvesti članove iz PluralKit-a? Ovo će prepisati postojeće profile na Open Plural-u."
     },
     "labels": {
       "token": "PluralKit Token",
@@ -481,6 +483,7 @@
       "lightThemes": "Svijetle teme",
       "darkThemes": "Tamne teme",
       "accentColorEnabled": "Prilagođena akcentna boja",
+      "defaultColor": "Standardna boja",
       "dateFormat": "Format datuma",
       "dateFormatExample": "Primjer datuma je 1. novembar 2024",
       "timeFormat": "Format vremena",
@@ -507,9 +510,21 @@
         "name": "Preimenuj prijatelje u kontakte",
         "description": "Kada je aktivirano, aplikacija zamjenjuje terminologiju prijatelja s kontaktima"
       },
+      "showPrivacyPreviews": {
+        "name": "Prikaži pregled privatnosti",
+        "description": "Kada je aktivirano, vidjet ćete pregled privatnosti za mape, članove, itd."
+      },
       "customSortEditor": {
         "name": "Prikaži urednik za sortiranje",
         "description": "Kada je aktivirano, moći ćete promijeniti redoslijed mapa i članova promjenom njihovih brojeva za sortiranje"
+      },
+      "bigMemberBox": {
+        "name": "Veće boxove članova",
+        "description": "Kada je aktivirano, boxovi članova u listi članova će biti malo veći"
+      },
+      "bigGroupTag": {
+        "name": "Veće oznake grupe",
+        "description": "Kada je aktivirano, oznake grupe na profilima članova će biti dalje udaljene jedna od druge"
       },
       "hideRootMembers": {
         "name": "Sakrij članove iz korijena ako su dio mape",
